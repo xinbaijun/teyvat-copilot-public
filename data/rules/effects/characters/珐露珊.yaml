@@ -1,0 +1,39 @@
+# 珐露珊：大招给全队风伤加成、减风抗，固有天赋按基础攻击力给风伤加算；风系主 C 的辅助。
+role: 加伤
+build: {stat: enerRech_, er: 2.5, weapon: base_atk}  # 大招 80 能量很缺充能；加算只看基础攻击（武器）
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  charge:  # 疾风示现下的飓烈箭 + 风压坍陷风涡
+    - {talent: auto, label: 满蓄力瞄准射击}
+    - {talent: skill, label: 风压坍陷风涡伤害}
+  burst: [{talent: burst, label: 技能伤害}]
+effects:
+  - id: faruzan_q_anemo
+    text: burst
+    target: team
+    stat: anemo_dmg_
+    talent: {kind: burst, label: 风元素伤害加成}
+    uptime: 0.9  # 大招 12 秒，每 4 秒刷新；循环约 15 秒
+  - id: faruzan_q_shred
+    target: enemy
+    stat: res
+    element: 风
+    value: 0.3  # 参数表「风元素抗性降低」各等级都是 30%；引擎的减抗不读技能参数
+    talent: {kind: burst, label: 风元素抗性降低}
+    uptime: 0.9
+  - id: faruzan_p2
+    passive: 2
+    target: team
+    stat: flat_dmg
+    only: {hit_element: [风]}
+    from: {stat: base_atk, of: owner, ratio: 0.32}
+    uptime: 0.9  # 每 0.8 秒至多一次；风系主 C 的出手间隔接近，按大多数段都吃到算
+  - {id: faruzan_c4, cons: 4, note: 风涡回能，只影响充能}
+  - id: faruzan_c6
+    cons: 6
+    target: team
+    stat: critDMG_
+    only: {hit_element: [风]}
+    value: 0.4
+    uptime: 0.9
+sources: ["Snap.Metadata Avatar/10000076.json", "https://keqingmains.com/faruzan/"]

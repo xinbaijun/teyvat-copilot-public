@@ -1,0 +1,48 @@
+{
+  "_note": "胡桃数据库 homa 接口返回的结构样例：2026-11-09 真实返回精简而来，只保留结构，数字和角色都改过。键是接口路径。",
+  "Statistics/Overview": {
+    "data": {"ScheduleId": 124, "RecordTotal": 900, "SpiralAbyssTotal": 400, "SpiralAbyssFullStar": 300,
+             "SpiralAbyssPassed": 350, "SpiralAbyssStarTotal": 7000, "SpiralAbyssBattleTotal": 5000,
+             "Timestamp": 1794204302764, "TimeTotal": 2000.5, "TimeAverage": 3.1},
+    "retcode": 0, "code": 0, "message": "获取深渊统计数据成功"
+  },
+  "Statistics/Avatar/AttendanceRate": {
+    "data": [
+      {"Floor": 11, "Ranks": [{"Item": 10000046, "Rate": 0.2}, {"Item": 10000025, "Rate": 0.3}]},
+      {"Floor": 12, "Ranks": [{"Item": 10000046, "Rate": 0.25}, {"Item": 10000025, "Rate": 0.35},
+                               {"Item": 10000060, "Rate": 0.5}, {"Item": 10000030, "Rate": 0.4},
+                               {"Item": 10000005, "Rate": 0.05}]}
+    ],
+    "retcode": 0, "code": 0, "message": "ok"
+  },
+  "Statistics/Avatar/UtilizationRate": {
+    "data": [
+      {"Floor": 11, "Ranks": [{"Item": 10000046, "Rate": 0.4}, {"Item": 10000025, "Rate": 0.45}]},
+      {"Floor": 12, "Ranks": [{"Item": 10000046, "Rate": 0.5}, {"Item": 10000025, "Rate": 0.6},
+                               {"Item": 10000060, "Rate": 0.7}, {"Item": 10000030, "Rate": 0.55}]}
+    ],
+    "retcode": 0, "code": 0, "message": "ok"
+  },
+  "Statistics/Avatar/HoldingRate": {
+    "data": [
+      {"HoldingRate": 0.5, "Constellations": [{"Item": 1, "Rate": 0.1}, {"Item": 0, "Rate": 0.8}, {"Item": 2, "Rate": 0.05},
+                                               {"Item": 3, "Rate": 0}, {"Item": 4, "Rate": 0}, {"Item": 5, "Rate": 0},
+                                               {"Item": 6, "Rate": 0.05}], "AvatarId": 10000046},
+      {"HoldingRate": 0.9, "Constellations": [{"Item": 0, "Rate": 0.1}, {"Item": 6, "Rate": 0.9}], "AvatarId": 10000025}
+    ],
+    "retcode": 0, "code": 0, "message": "ok"
+  },
+  "Statistics/Team/Combination": {
+    "data": [
+      {"Floor": 12,
+       "Up": [{"Item": "10000025,10000030,10000046,10000060", "Rate": 20}, {"Item": "10000005,10000025,10000030,10000046", "Rate": 3}],
+       "Down": [{"Item": "10000030,10000060,10000025,10000046", "Rate": 8}]}
+    ],
+    "retcode": 0, "code": 0, "message": "ok"
+  },
+  "RoleCombat/Statistics": {
+    "data": {"ScheduleId": 31, "RecordTotal": 1700, "Timestamp": 1794204602031,
+             "BackupAvatarRates": [{"Item": 10000046, "Rate": 0.3}, {"Item": 10000060, "Rate": 0.6}]},
+    "retcode": 0, "code": 0, "message": "ok"
+  }
+}

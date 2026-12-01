@@ -1,0 +1,89 @@
+# 茜特菈莉（Citlali）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Citlali
+name: 茜特菈莉
+element: 冰
+weapon_type: 法器
+status: complete
+game_version: '6.6'
+updated: '2026-11-09'
+roles:
+- 辅助
+- 护盾
+builds:
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 烬城勇者绘卷
+  - pieces: 4
+    sets:
+    - 教官
+  - pieces: 4
+    sets:
+    - 千岩牢固
+  main_stats:
+    sands:
+    - eleMas
+    - enerRech_
+    - atk_
+    goblet:
+    - eleMas
+    - atk_
+    circlet:
+    - eleMas
+    - critRate_
+    - atk_
+  sub_weights:
+    eleMas: 1.0
+    enerRech_: 0.6
+    critRate_: 0.6
+    atk_: 0.6
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 0.0
+  weapons:
+    best:
+    - 祭星者之望
+    good:
+    - 尘光七谕
+    - 讨龙英杰谭
+    - 祭礼残章
+  weights_note: 元素充能效率（满足需求前）按条件词条 ×0.6；暴击率（西风秘典）按条件词条 ×0.6；攻击力百分比（尘光七谕）按条件词条 ×0.6
+er:
+  median: 1.9
+  min: 1.4
+  max: 2.3
+  n: 20
+reference:
+  eleMas:
+    median: 600.0
+    min: 350.0
+    max: 1100.0
+    n: 18
+  critRate_:
+    median: 0.4
+    min: 0.4
+    max: 0.6
+    n: 5
+links: []
+sources:
+- name: 原神 BWIKI「茜特菈莉/攻略」
+  url: https://wiki.biligame.com/ys/%E8%8C%9C%E7%89%B9%E8%8F%88%E8%8E%89/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '6.6'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（19 篇：七七、丝柯克、嘉明、夜兰、宵宫、恰斯卡、旅行者/火、林尼、枫原万叶、洛恩、玛拉妮、玛薇卡…）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

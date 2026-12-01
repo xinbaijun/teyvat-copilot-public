@@ -1,0 +1,41 @@
+# 坎蒂丝：大招给场上角色普攻元素伤害增伤（按生命值再加），近战角色水附魔。
+role: 加伤
+build: {stat: hp, er: 1.6}  # 固有天赋 2 按生命值
+actions:
+  skill: [{talent: skill, label: 基础伤害}]
+  "skill(hold)": [{talent: skill, label: 蓄力完成伤害}]
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 水波冲击伤害}  # 换人登场时触发，按一次算
+effects:
+  - id: candace_q_normal
+    text: burst
+    target: team
+    stat: all_dmg_
+    only: {attack: [normal], hit_element: [火, 水, 草, 雷, 冰, 风, 岩]}  # 普攻造成元素伤害时
+    talent: {kind: burst, label: 伤害加成}
+    uptime: 0.8  # 9 秒，只给场上角色
+  - id: candace_q_infusion
+    text: burst
+    target: team
+    only: {weapon: [单手剑, 双手剑, 长柄武器]}
+    stat: infusion
+    element: 水
+    check: false  # 附魔没有数值；引擎里附魔整个循环生效（物理主 C 的普攻会被转成水）
+  - id: candace_p2
+    passive: 2
+    target: team
+    stat: all_dmg_
+    only: {attack: [normal], hit_element: [火, 水, 草, 雷, 冰, 风, 岩]}
+    from: {stat: hp, of: owner, ratio: 0.000005}  # 每 1000 点生命值 0.5%
+    uptime: 0.8
+    check: ["0.5%"]
+  - id: candace_c2
+    cons: 2
+    stat: hp_
+    value: 0.2
+    uptime: 0.8  # E 命中后 15 秒
+  - id: candace_c6
+    cons: 6
+    unmodeled: 场上角色普攻元素伤害时追加衍潮冲击（15% 生命值上限，每 2.3 秒一次），是坎蒂丝跟随队友普攻的协同攻击，倍率不在参数表里
+sources: ["Snap.Metadata Avatar/10000072.json", "https://keqingmains.com/candace/"]

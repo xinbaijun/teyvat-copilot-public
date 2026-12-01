@@ -1,0 +1,22 @@
+# 雷国家队：雷电将军 E 给全队加爆发伤害、大招期间站场；行秋 / 夜兰和香菱后台挂水挂火打蒸发和超载，班尼特加攻。
+id: raiden_national
+name: 雷国家队
+reactions: [蒸发, 超载]
+slots:
+  - {any_of: [雷电将军], role: 主C}
+  - {any_of: [行秋, 夜兰], role: 副C}
+  - {any_of: [香菱], role: 副C, reactions: {蒸发: 0.45}}  # 旋火轮打在挂水的敌人身上，约一半蒸发
+  - {any_of: [班尼特], role: 加攻}
+rotation:  # slot 从 0 开始；time 是这一步的耗时（秒）；procs：这一步里后台队员的协同攻击触发几次
+  - {slot: 0, do: [skill], time: 1.0, note: 先挂 E}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [burst, skill], time: 2.0}
+  - {slot: 2, do: [burst, skill], time: 2.5}
+  - {slot: 0, do: [burst, "attack(7)"], time: 9.0, note: 梦想一心期间普攻和重击, procs: {1: 7}}
+transformative:  # 剧变反应：触发者槽位、每个循环几次
+  - {reaction: 超载, by: 0, count: 3}
+note: 21 秒左右一轮；雷电将军大招期间的普攻带出行秋剑雨，香菱、班尼特在后台吃到加攻后挂火。
+sources:
+  - https://keqingmains.com/raiden/
+  - https://keqingmains.com/xiangling/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-reactions

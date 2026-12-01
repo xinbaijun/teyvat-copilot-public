@@ -1,0 +1,29 @@
+# 魈：大招期间风附魔（见 characters.yaml）、普攻 / 重击 / 下落增伤，靠高空下落攻击输出。
+role: 主C
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  burst: []  # 大招本身没有伤害
+  jump: [{talent: auto, param: 13, type: plunging}]  # 「低空/高空坠地冲击伤害」的高空那一项（param13）
+effects:
+  - id: xiao_q_bonus
+    text: burst
+    stat: [normal_dmg_, charged_dmg_, plunging_dmg_]
+    talent: {kind: burst, label: 普通攻击/重击/下落攻击伤害提升}
+    # 普攻 / 重击 / 下落只在大招期间打，按全程算
+  - id: xiao_p1
+    passive: 1
+    stat: all_dmg_
+    value: 0.05
+    stacks: 3  # 5% 起，每 3 秒 +5%，至多 25%；15 秒大招平均约 15%
+  - id: xiao_p2
+    passive: 2
+    stat: skill_dmg_
+    value: 0.15
+    uptime: 0.5  # 两次 E 连放，第二次吃到一层
+  - id: xiao_c4
+    cons: 4
+    note: 低血量时防御力提升，不影响伤害
+  - id: xiao_c6
+    cons: 6
+    unmodeled: 下落命中 2 个以上敌人时刷新 E，单体不触发；多目标时 E 次数会增加
+sources: ["Snap.Metadata Avatar/10000026.json", "https://keqingmains.com/xiao/"]

@@ -1,0 +1,30 @@
+# 雷泽：物理主C，大招期间雷狼协同普攻。
+role: 主C
+actions:
+  skill: [{talent: skill, label: 点按技能伤害}]
+  "skill(hold)": [{talent: skill, label: 长按技能伤害}]
+  burst: [{talent: burst, label: 爆发伤害}]
+effects:
+  - id: razor_q_wolf
+    text: burst
+    unmodeled: 大招期间雷狼按普攻伤害的一定比例协同攻击（「狼魂伤害」按普攻伤害计，引擎算不了），普攻攻速 +40% 也没算
+  - id: razor_c1
+    cons: 1
+    stat: all_dmg_
+    value: 0.1
+    uptime: 0.7  # 拾取元素微粒后 8 秒
+  - id: razor_c2
+    cons: 2
+    stat: critRate_
+    value: 0.1
+    uptime: 0.3  # 敌人生命值低于 30% 的时段
+  - id: razor_c4
+    cons: 4
+    target: enemy
+    stat: def_red
+    value: 0.15
+    uptime: 0.8  # 点按 E 后 7 秒，E 冷却短
+  - id: razor_c6
+    cons: 6
+    unmodeled: 每 10 秒普攻引发 100% 攻击力的落雷，固定倍率的额外伤害段没法写进 actions
+sources: ["Snap.Metadata Avatar/10000020.json", "https://keqingmains.com/razor/"]

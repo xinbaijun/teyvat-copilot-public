@@ -1,0 +1,50 @@
+# 枫原万叶：聚怪、扩散，按精通给全队被扩散元素的伤害加成（风套减抗在套装表里）。
+role: 加伤
+build: {stat: eleMas, er: 1.6}  # 固有天赋按精通给增伤，充能保证大招
+actions:
+  skill:  # 点按 E + 乱岚拨止（高空下落，转为风元素）
+    - {talent: skill, label: 点按技能伤害}
+    - {talent: auto, param: 12, type: plunging, element: 风}
+  "skill(hold)":
+    - {talent: skill, label: 长按技能伤害}
+    - {talent: auto, param: 12, type: plunging, element: 风}
+  burst:
+    - {talent: burst, label: 斩击伤害}
+    - {talent: burst, label: 持续伤害, n: 4}  # 领域 8 秒，约每 2 秒一跳
+effects:
+  - id: kazuha_q_absorb
+    text: burst
+    unmodeled: 流风秋野转化后的附加元素伤害（附加元素伤害 × 4 跳）元素取决于队伍，actions 里没法写「被扩散的元素」
+  - id: kazuha_p1
+    passive: 1
+    unmodeled: 乱岚拨止附加 200% 攻击力的转化元素伤害；倍率不在参数表里、元素取决于队伍
+  - id: kazuha_p2
+    passive: 2
+    target: team
+    stat: [pyro_dmg_, hydro_dmg_, electro_dmg_, cryo_dmg_]  # 每种被扩散的元素各一份；只有对应元素的伤害段吃得到，
+      # 所以对四种元素都加等价于「对被扩散的元素加」（队里没有的元素不会有伤害段）
+    from: {stat: eleMas, of: owner, ratio: 0.0004}
+    uptime: 0.7  # 扩散后 8 秒，E / Q 各扩散一次，循环约 15 秒
+  - id: kazuha_c2_self
+    cons: 2
+    stat: eleMas
+    value: 200
+    uptime: 0.6  # 领域 8 秒内；也会抬高固有天赋 2 的增伤
+  - id: kazuha_c2_field
+    cons: 2
+    target: others
+    stat: eleMas
+    value: 200
+    uptime: 0.4  # 只给站在领域里的场上角色
+  - id: kazuha_c6_infusion
+    cons: 6
+    stat: infusion
+    element: 风
+    check: false  # 附魔没有数值；实际只在 E / Q 后 5 秒
+  - id: kazuha_c6
+    cons: 6
+    stat: all_dmg_
+    only: {attack: [normal, charged, plunging]}
+    from: {stat: eleMas, of: self, ratio: 0.002}
+    uptime: 0.8  # E / Q 后 5 秒内的下落攻击基本都吃到
+sources: ["Snap.Metadata Avatar/10000047.json", "https://keqingmains.com/kazuha/"]

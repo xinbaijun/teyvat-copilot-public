@@ -1,0 +1,161 @@
+# 流浪者（Wanderer）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Wanderer
+name: 流浪者
+element: 风
+weapon_type: 法器
+status: complete
+game_version: '6.6'
+updated: '2026-11-09'
+roles:
+- 主C
+builds:
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 沙上楼阁史话
+  - pieces: 4
+    sets:
+    - 追忆之注连
+  - pieces: 4
+    sets:
+    - 来歆余响
+  main_stats:
+    sands:
+    - atk_
+    goblet:
+    - anemo_dmg_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    atk_: 0.75
+    enerRech_: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 0.6
+    burst: 0.3
+  weapons:
+    best:
+    - 图莱杜拉的回忆
+    - 真语秘匣
+    good:
+    - 冲浪时光
+    - 神乐之真意
+    - 流浪乐章
+- label: 输出 2
+  sets:
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  - pieces: 4
+    sets:
+    - 沙上楼阁史话
+  - pieces: 4
+    sets:
+    - 来歆余响
+  main_stats:
+    sands:
+    - atk_
+    goblet:
+    - anemo_dmg_
+    - atk_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    atk_: 0.75
+    enerRech_: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 0.6
+    burst: 0.3
+  weapons:
+    best:
+    - 金流监督
+    good:
+    - 图莱杜拉的回忆
+    - 溢彩心念
+    - 纯水流华
+- label: 输出 3
+  sets:
+  - pieces: 4
+    sets:
+    - 沙上楼阁史话
+  - pieces: 4
+    sets:
+    - 来歆余响
+  main_stats:
+    sands:
+    - atk_
+    goblet:
+    - anemo_dmg_
+    - atk_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    atk_: 0.75
+    enerRech_: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 0.6
+    burst: 0.3
+  weapons:
+    best:
+    - 图莱杜拉的回忆
+    - 真语秘匣
+    good:
+    - 溢彩心念
+    - 冲浪时光
+    - 流浪乐章
+er:
+  median: 1.1
+  min: 1.1
+  max: 1.1
+  n: 1
+reference:
+  critRate_:
+    median: 0.8
+    min: 0.7
+    max: 0.85
+    n: 4
+  critDMG_:
+    median: 1.6
+    min: 1.5
+    max: 1.7
+    n: 4
+  atk:
+    median: 1900.0
+    min: 1700.0
+    max: 2500.0
+    n: 4
+links: []
+sources:
+- name: 原神 BWIKI「流浪者/攻略」
+  url: https://wiki.biligame.com/ys/%E6%B5%81%E6%B5%AA%E8%80%85/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '6.6'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（1 篇：流浪者）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

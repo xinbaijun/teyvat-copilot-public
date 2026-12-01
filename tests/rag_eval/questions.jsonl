@@ -1,0 +1,65 @@
+{"id": "hutao-e", "type": "技能机制", "q": "胡桃开E之后攻击力是怎么提升的", "character": ["胡桃"], "expect": [{"id": "game:10000046:skill1"}], "fixture": true}
+{"id": "hutao-passive-fire", "type": "技能机制", "q": "胡桃血量低于一半时有什么加成", "character": ["胡桃"], "expect": [{"id": "game:10000046:passive1"}], "fixture": true}
+{"id": "yelan-q", "type": "技能机制", "q": "夜兰大招的协同攻击怎么触发", "character": ["夜兰"], "expect": [{"id": "game:10000060:burst"}]}
+{"id": "zhongli-shield", "type": "技能机制", "q": "钟离的护盾会降低敌人抗性吗", "character": ["钟离"], "expect": [{"id": "game:10000030:skill1"}, {"id": "game:10000030:passive0"}]}
+{"id": "furina-fanfare", "type": "技能机制", "q": "芙宁娜的气氛值是怎么积累的", "character": ["芙宁娜"], "expect": [{"id": "game:10000089:burst"}]}
+{"id": "nahida-seed", "type": "技能机制", "q": "纳西妲的蕴种印有什么效果", "character": ["纳西妲"], "expect": [{"id": "game:10000073:skill1"}]}
+{"id": "raiden-resolve", "type": "技能机制", "q": "雷电将军元素爆发的愿力怎么叠层", "character": ["雷电将军"], "expect": [{"id": "game:10000052:burst"}]}
+{"id": "kazuha-swirl-buff", "type": "技能机制", "q": "万叶扩散后给队友加多少元素伤害", "expect": [{"id": "game:10000047:passive1"}]}
+{"id": "bennett-q", "type": "技能机制", "q": "班尼特大招的攻击力加成是怎么算的", "character": ["班尼特"], "expect": [{"id": "game:10000032:burst"}]}
+{"id": "xingqiu-raincutter", "type": "技能机制", "q": "行秋的雨帘剑能减伤吗", "character": ["行秋"], "expect": [{"id": "game:10000025:skill1"}], "fixture": true}
+{"id": "neuvillette-ca", "type": "技能机制", "q": "那维莱特重击为什么会扣血", "character": ["那维莱特"], "expect": [{"id": "game:10000087:skill0"}, {"id": "game:10000087:passive0"}, {"id": "game:10000087:passive1"}]}
+{"id": "xianyun-plunge", "type": "技能机制", "q": "闲云怎么提高下落攻击伤害", "character": ["闲云"], "expect": [{"id": "game:10000093:burst"}, {"id": "game:10000093:passive1"}, {"id": "game:10000093:skill1"}]}
+{"id": "hutao-c1", "type": "命座效果", "q": "胡桃一命有什么用", "character": ["胡桃"], "expect": [{"id": "game:10000046:c1"}], "fixture": true}
+{"id": "yelan-c2", "type": "命座效果", "q": "夜兰2命的额外水箭", "character": ["夜兰"], "expect": [{"id": "game:10000060:c2"}]}
+{"id": "raiden-c2", "type": "命座效果", "q": "雷电将军二命无视防御", "character": ["雷电将军"], "expect": [{"id": "game:10000052:c2"}]}
+{"id": "furina-c1", "type": "命座效果", "q": "芙宁娜1命提高气氛值上限多少", "character": ["芙宁娜"], "expect": [{"id": "game:10000089:c1"}]}
+{"id": "nahida-c2", "type": "命座效果", "q": "纳西妲2命的效果", "character": ["纳西妲"], "expect": [{"id": "game:10000073:c2"}]}
+{"id": "xingqiu-c6", "type": "命座效果", "q": "行秋六命效果", "character": ["行秋"], "expect": [{"id": "game:10000025:c6"}], "fixture": true}
+{"id": "xiangling-c1", "type": "命座效果", "q": "香菱几命能给敌人减火抗", "character": ["香菱"], "expect": [{"id": "game:10000023:c1"}]}
+{"id": "bennett-c6", "type": "命座效果", "q": "班尼特6命的火元素附魔", "expect": [{"id": "game:10000032:c6"}]}
+{"id": "hutao-team", "type": "配队", "q": "胡桃深渊怎么配队", "character": ["胡桃"], "expect": [{"id_prefix": "bwiki:胡桃/攻略#阵容搭配"}], "fixture": true}
+{"id": "yelan-team", "type": "配队", "q": "夜兰适合和谁一起组队", "character": ["夜兰"], "expect": [{"id_prefix": "bwiki:夜兰/攻略#阵容搭配"}]}
+{"id": "raiden-team", "type": "配队", "q": "雷电将军国家队怎么搭配", "character": ["雷电将军"], "expect": [{"id_prefix": "bwiki:雷电将军/攻略#阵容搭配"}]}
+{"id": "neuvillette-team", "type": "配队", "q": "那维莱特配队推荐", "character": ["那维莱特"], "expect": [{"id_prefix": "bwiki:那维莱特/攻略#阵容搭配"}]}
+{"id": "nahida-team", "type": "配队", "q": "纳西妲草系队伍搭配", "character": ["纳西妲"], "expect": [{"id_prefix": "bwiki:纳西妲/攻略#阵容搭配"}]}
+{"id": "xiangling-team", "type": "配队", "q": "香菱国家队阵容", "character": ["香菱"], "expect": [{"id_prefix": "bwiki:香菱/攻略#阵容搭配"}]}
+{"id": "xingqiu-team", "type": "配队", "q": "行秋适合什么配队", "character": ["行秋"], "expect": [{"id_prefix": "bwiki:行秋/攻略#阵容搭配"}], "fixture": true}
+{"id": "xianyun-team", "type": "配队", "q": "闲云下落攻击队伍怎么组", "character": ["闲云"], "expect": [{"id_prefix": "bwiki:闲云/攻略#阵容搭配"}]}
+{"id": "ganyu-team", "type": "配队", "q": "甘雨融化队和冻结队怎么配", "character": ["甘雨"], "expect": [{"id_prefix": "bwiki:甘雨/攻略#阵容搭配"}]}
+{"id": "baizhu-team", "type": "配队", "q": "白术配队", "expect": [{"id_prefix": "bwiki:白术/攻略#阵容搭配"}]}
+{"id": "hutao-artifact", "type": "配装", "q": "胡桃圣遗物主词条怎么选", "character": ["胡桃"], "expect": [{"id_prefix": "bwiki:胡桃/攻略#配装推荐"}], "fixture": true}
+{"id": "hutao-4star-weapon", "type": "武器选择", "q": "胡桃用什么四星武器", "character": ["胡桃"], "expect": [{"id_prefix": "bwiki:胡桃/攻略#配装推荐"}], "fixture": true}
+{"id": "raiden-weapon", "type": "武器选择", "q": "雷电将军武器推荐", "character": ["雷电将军"], "expect": [{"id_prefix": "bwiki:雷电将军/攻略#配装推荐"}]}
+{"id": "zhongli-artifact", "type": "配装", "q": "钟离带什么圣遗物", "character": ["钟离"], "expect": [{"id_prefix": "bwiki:钟离/攻略#配装推荐"}]}
+{"id": "furina-weapon", "type": "武器选择", "q": "芙宁娜毕业武器是什么", "character": ["芙宁娜"], "expect": [{"id_prefix": "bwiki:芙宁娜/攻略#配装推荐"}]}
+{"id": "keqing-artifact", "type": "配装", "q": "刻晴圣遗物推荐", "character": ["刻晴"], "expect": [{"id_prefix": "bwiki:刻晴/攻略#配装推荐"}]}
+{"id": "shinobu-build", "type": "配装", "q": "久岐忍堆精通怎么配装", "character": ["久岐忍"], "expect": [{"id_prefix": "bwiki:久岐忍/攻略#配装推荐"}]}
+{"id": "xilonen-build", "type": "配装", "q": "希诺宁配装", "expect": [{"id_prefix": "bwiki:希诺宁/攻略#配装推荐"}]}
+{"id": "xingqiu-weapon", "type": "武器选择", "q": "行秋武器选祭礼剑还是别的", "character": ["行秋"], "expect": [{"id_prefix": "bwiki:行秋/攻略#配装推荐"}], "fixture": true}
+{"id": "xiangling-er", "type": "配装", "q": "香菱充能要堆多少", "character": ["香菱"], "expect": [{"id_prefix": "bwiki:香菱/攻略#配装推荐"}, {"id_prefix": "bwiki:香菱/攻略#角色定位"}]}
+{"id": "hutao-lunar", "type": "版本差异", "q": "胡桃月感电配队", "character": ["胡桃"], "expect": [{"id_prefix": "bwiki:胡桃/攻略#阵容搭配"}]}
+{"id": "hutao-new-set", "type": "版本差异", "q": "胡桃能用穹境示现之夜吗", "character": ["胡桃"], "expect": [{"id_prefix": "bwiki:胡桃/攻略#"}]}
+{"id": "yelan-columbina", "type": "版本差异", "q": "有哥伦比娅之后夜兰怎么配队", "character": ["夜兰"], "expect": [{"id_prefix": "bwiki:夜兰/攻略#阵容搭配"}]}
+{"id": "xingqiu-still", "type": "版本差异", "q": "现在行秋还值得练吗", "character": ["行秋"], "expect": [{"id_prefix": "bwiki:行秋/攻略#"}], "fixture": true}
+{"id": "xiangling-still", "type": "版本差异", "q": "香菱现在还能用吗，有什么替代", "character": ["香菱"], "expect": [{"id_prefix": "bwiki:香菱/攻略#"}]}
+{"id": "hutao-furina-vs-xingqiu", "type": "版本差异", "q": "胡桃带芙宁娜还是行秋", "character": ["胡桃"], "expect": [{"id_prefix": "bwiki:胡桃/攻略#阵容搭配"}], "fixture": true}
+{"id": "homa-who", "type": "武器适用角色", "q": "护摩之杖适合哪些角色", "expect": [{"id_prefix": "bwiki:护摩之杖#角色推荐"}], "fixture": true}
+{"id": "sacrificial-sword-who", "type": "武器适用角色", "q": "祭礼剑给谁用比较好", "expect": [{"id_prefix": "bwiki:祭礼剑#角色推荐"}]}
+{"id": "favonius-lance-who", "type": "武器适用角色", "q": "西风长枪推荐给哪些角色", "expect": [{"id_prefix": "bwiki:西风长枪#角色推荐"}]}
+{"id": "catch-who", "type": "武器适用角色", "q": "渔获除了香菱还有谁能用", "expect": [{"id_prefix": "bwiki:「渔获」#角色推荐"}]}
+{"id": "skyward-atlas-who", "type": "武器适用角色", "q": "天空之卷哪些法器角色能用", "expect": [{"id_prefix": "bwiki:天空之卷#角色推荐"}]}
+{"id": "mistsplitter-who", "type": "武器适用角色", "q": "雾切之回光除了绫华还有谁适合", "expect": [{"id_prefix": "bwiki:雾切之回光#角色推荐"}]}
+{"id": "deathmatch-hutao", "type": "武器适用角色", "q": "决斗之枪胡桃能用吗", "character": ["胡桃"], "expect": [{"id_prefix": "bwiki:决斗之枪#角色推荐"}, {"id_prefix": "bwiki:胡桃/攻略#配装推荐"}], "fixture": true}
+{"id": "homa-effect", "type": "武器特效", "q": "护摩之杖的武器特效是什么", "expect": [{"id": "bwiki:护摩之杖#基本信息:0"}, {"id": "game:weapon:13501"}], "fixture": true}
+{"id": "sacrificial-sword-cd", "type": "武器特效", "q": "祭礼剑特效多久能触发一次", "expect": [{"id": "bwiki:祭礼剑#基本信息:0"}, {"id": "game:weapon:11403"}]}
+{"id": "favonius-sword-substat", "type": "武器特效", "q": "西风剑的副属性是什么", "expect": [{"id": "bwiki:西风剑#基本信息:0"}]}
+{"id": "shimenawa-who", "type": "套装适用角色", "q": "追忆之注连适合哪些角色", "expect": [{"id_prefix": "bwiki:追忆之注连#角色推荐"}], "fixture": true}
+{"id": "emblem-who", "type": "套装适用角色", "q": "绝缘之旗印给谁用", "expect": [{"id_prefix": "bwiki:绝缘之旗印#角色推荐"}]}
+{"id": "tenacity-who", "type": "套装适用角色", "q": "千岩牢固适合什么角色", "expect": [{"id_prefix": "bwiki:千岩牢固#角色推荐"}]}
+{"id": "deepwood-who", "type": "套装适用角色", "q": "深林的记忆推荐给哪些草角色", "expect": [{"id_prefix": "bwiki:深林的记忆#角色推荐"}]}
+{"id": "vv-who", "type": "套装适用角色", "q": "翠绿之影除了万叶还能给谁带", "expect": [{"id_prefix": "bwiki:翠绿之影#角色推荐"}]}
+{"id": "troupe-effect", "type": "套装效果", "q": "黄金剧团四件套效果", "expect": [{"id": "bwiki:黄金剧团#基本信息:0"}, {"id": "game:set:15032"}]}
+{"id": "husk-source", "type": "套装效果", "q": "华馆梦醒形骸记在哪里刷", "expect": [{"id": "bwiki:华馆梦醒形骸记#基本信息:0"}]}
+{"id": "abyss-tips", "type": "深渊剧诗", "q": "深渊怎么刷星，有什么技巧", "expect": [{"id_prefix": "bwiki:深境螺旋#提示"}], "fixture": true}
+{"id": "theater-rules", "type": "深渊剧诗", "q": "幻想真境剧诗的助演角色和特邀角色是什么规则", "expect": [{"id_prefix": "bwiki:幻想真境剧诗#玩法说明"}]}

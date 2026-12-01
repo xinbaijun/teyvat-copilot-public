@@ -1,0 +1,20 @@
+# 托马：护盾；大招期间当前角色普攻触发炽火崩破，后台挂火（烈绽放 / 超载 / 蒸发队）。
+role: 护盾
+build: {stat: hp, er: 2.0}
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  burst: [{talent: burst, label: 技能伤害}]
+  proc: [{talent: burst, label: 炽火崩破伤害}]  # 当前角色普攻时触发，每秒至多一次；原型手法的 procs 写触发几次
+effects:
+  - id: thoma_p2
+    passive: 2
+    stat: flat_dmg
+    only: {attack: [burst]}  # 只该加在炽火崩破上；大招首段也是爆发伤害，会多加一次（量很小）
+    from: {stat: hp, of: self, ratio: 0.022}
+  - id: thoma_c6
+    cons: 6
+    target: team
+    stat: [normal_dmg_, charged_dmg_, plunging_dmg_]
+    value: 0.15
+    uptime: 0.9  # 大招期间炽火崩破不断刷新护盾，基本常驻
+sources: ["Snap.Metadata Avatar/10000050.json", "https://keqingmains.com/thoma/"]

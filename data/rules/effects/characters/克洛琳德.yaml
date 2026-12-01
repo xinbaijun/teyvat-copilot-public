@@ -1,0 +1,51 @@
+# 克洛琳德：雷主C，E 进入夜巡状态后普攻变铳枪射击、E 变突进剑击（都算普攻伤害、雷元素），队友触发雷反应给她加算伤害。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核（GO 把 2 命的上限当成了固有天赋 1 的值，这里拆开）；
+# 出招按原型 overload 的 [skill, attack(8), burst]：E 段按夜巡期间 4 次贯夜·契令（每次 3 段，参数表「贯夜伤害」第三个数 *3），attack 按驰猎射击。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 主C
+actions:
+  skill:
+    - {talent: skill, param: 7, type: normal, n: 12}  # 贯夜·契令（生命之契 ≥ 100%）每次 3 段，夜巡 7.5 秒内约 4 次
+  attack:
+    time: 1.6  # 驰猎一发约 0.5 秒，和贯夜交替，按 1.6 秒一组折算
+    hits: [{talent: skill, label: 驰猎伤害, type: normal}]
+  burst: [{talent: burst, label: 技能伤害}]
+effects:
+  - id: clorinde_p1
+    passive: 1
+    stat: flat_dmg
+    only: {attack: [normal, burst], hit_element: [雷]}
+    from: {stat: atk, of: self, ratio: 0.6, cap: 1800}  # 每层 20% 攻击力，3 层
+    check: ["20%", "1800"]
+    uptime: 0.9  # 队伍里有火 / 水后台时 15 秒内很容易叠满
+  - id: clorinde_c2
+    cons: 2
+    stat: flat_dmg
+    only: {attack: [normal, burst], hit_element: [雷]}
+    from: {stat: atk, of: self, ratio: 0.3, cap: 900}  # 2 命把每层提到 30%、上限 2700：在固有天赋 1 的基础上再加 10% × 3 层
+    check: ["30%", "2700"]
+    uptime: 0.9
+  - id: clorinde_p2
+    passive: 2
+    stat: critRate_
+    value: 0.1
+    stacks: 2
+    uptime: 0.8  # 生命之契满 100% 后每次变动叠一层，夜巡里频繁变动
+  - id: clorinde_c1
+    cons: 1
+    unmodeled: 夜巡期间普攻命中后夜巡之影两次 30% 攻击力的协同攻击（每 1.2 秒一次），没写进 actions
+  - id: clorinde_c4
+    cons: 4
+    unmodeled: 大招按生命之契百分比加伤（每 1% 加 2%，至多 200%），GO 写法没能自动转换
+  - id: clorinde_c6_cr
+    cons: 6
+    stat: critRate_
+    value: 0.1
+    uptime: 0.7  # E 后 12 秒，冷却 16 秒
+  - id: clorinde_c6_cd
+    cons: 6
+    stat: critDMG_
+    value: 0.7
+    uptime: 0.7
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Clorinde/index.tsx",
+          "Snap.Metadata Avatar/10000098.json", "https://keqingmains.com/clorinde/"]

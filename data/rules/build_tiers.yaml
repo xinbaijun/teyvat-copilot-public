@@ -1,0 +1,47 @@
+# 体系规划：没拥有的角色按哪种练度估算（docs/TEAM_SYSTEM_PLANNER.md §2.4）。已有角色一律用实际练度。
+#
+# 每个角色按这里的档位合成一份 GOOD 档案，再走和配队推荐一样的面板 / 伤害计算（advisor/profile.py）：
+# - 等级、天赋、命座：直接写；
+# - 武器：weapon=four_star 取培养方向（data/rules/builds/）武器列表里第一把四星，没有就用 fallback 里同类型的；
+#         weapon=signature 取「毕业武器」列表里第一把（五星优先，通常是专武），没有就用 fallback；
+# - 圣遗物：5 件满级五星。套装取培养方向的第一个 4 件套方案；主词条取培养方向每个部位的第一个
+#   （没有培养方向时：沙漏 = 技能缩放属性，杯 = 本元素伤害，头 = 暴击率）；
+# - 副词条按「有效词条条数」分配，单次数值用 KQM 标准的五星平均档（暴击率 3.31%、暴伤 6.62%、攻击 / 生命 4.96%、
+#   防御 6.2%、精通 19.82、充能 5.51%）：
+#   1) 先补充能到 er（培养方向 er 统计的 min / median，没有时按 er_default），最多 er_max_rolls 条；
+#   2) 剩下的：培养方向副词条权重里双暴 ≥ 0.5 的输出角色，按 crit_rate / crit_dmg / scaling 比例分给暴击率、暴伤和
+#      缩放属性（缩放属性 = 权重最高的非双暴、非充能词条）；辅助角色全部给缩放属性。单项最多 max_per_stat 条。
+# 数字是项目自己定的口径（「标准」≈ 常见的 KQM 标准配装、「毕业」≈ 专武 + 较好的圣遗物），不是攻略原文。
+tiers:
+  standard:
+    label: 标准练度
+    note: Lv90、天赋 9/9/9、0 命、四星武器 R1、满级五星圣遗物（有效副词条约 20 条）
+    level: 90
+    talents: 9
+    talents_minor: 6  # 「按需升级」的天赋（培养方向权重 0 < w < 0.6）；只用在「练度提升加入养成计划」（同 rating.yaml talent_target_low）
+    constellation: 0
+    weapon: four_star
+    refinement: 1
+    rolls: 20
+    er: min
+  graduate:
+    label: 毕业练度
+    note: Lv90、天赋 10/10/10、0 命、毕业武器（多为专武）R1、满级五星圣遗物（有效副词条约 30 条）
+    level: 90
+    talents: 10
+    talents_minor: 8
+    constellation: 0
+    weapon: signature
+    refinement: 1
+    rolls: 30
+    er: median
+
+split: {crit_rate: 0.4, crit_dmg: 0.45, scaling: 0.15}
+max_per_stat: 14
+er_default: 1.2
+er_max_rolls: 8
+roll_values: {critRate_: 3.31, critDMG_: 6.62, atk_: 4.96, hp_: 4.96, def_: 6.2, eleMas: 19.82, enerRech_: 5.51}
+
+fallback:
+  four_star: {单手剑: 西风剑, 双手剑: 西风大剑, 长柄武器: 西风长枪, 法器: 西风秘典, 弓: 西风猎弓}
+  signature: {单手剑: 天空之刃, 双手剑: 天空之傲, 长柄武器: 天空之脊, 法器: 天空之卷, 弓: 天空之翼}

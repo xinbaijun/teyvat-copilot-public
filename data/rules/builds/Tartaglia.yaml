@@ -1,0 +1,88 @@
+# 达达利亚（Tartaglia）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Tartaglia
+name: 达达利亚
+element: 水
+weapon_type: 弓
+status: complete
+game_version: '5.5'
+updated: '2026-11-09'
+roles:
+- 主C
+builds:
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 水仙之梦
+  - pieces: 2
+    sets:
+    - 沉沦之心
+    - 水仙之梦
+    - 流浪大地的乐团
+    - 角斗士的终幕礼
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  main_stats:
+    sands:
+    - atk_
+    goblet:
+    - hydro_dmg_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    atk_: 0.75
+    eleMas: 0.5
+    enerRech_: 0.25
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.6
+    skill: 1.0
+    burst: 1.0
+  weapons:
+    best:
+    - 冬极白星
+    good:
+    - 若水
+    - 苍翠猎弓
+    - 碎链
+er: null
+reference:
+  critRate_:
+    median: 0.7
+    min: 0.7
+    max: 0.7
+    n: 1
+  critDMG_:
+    median: 1.4
+    min: 1.4
+    max: 1.4
+    n: 1
+  eleMas:
+    median: 150.0
+    min: 150.0
+    max: 150.0
+    n: 1
+links: []
+sources:
+- name: 原神 BWIKI「达达利亚/攻略」
+  url: https://wiki.biligame.com/ys/%E8%BE%BE%E8%BE%BE%E5%88%A9%E4%BA%9A/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '5.5'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（1 篇：达达利亚）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

@@ -1,0 +1,48 @@
+# 迪希雅：火副C / 主C，E 的净焰剑狱领域按攻击力 + 生命值后台协同攻击，大招连续炽鬃拳；领域替站场角色分担伤害。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 副C
+build: {stat: atk, er: 1.4}
+actions:
+  skill:
+    - {talent: skill, label: 净焰昂藏伤害}
+    - {talent: skill, param: 3, plus: [{param: 4, stat: hp}], n: 4}  # 领域协同攻击每 2.5 秒至多一次，一轮里约 4 次
+  "skill(hold)":
+    - {talent: skill, label: 净焰昂藏伤害}
+    - {talent: skill, param: 3, plus: [{param: 4, stat: hp}], n: 4}
+  burst:
+    - {talent: burst, param: 1, plus: [{param: 2, stat: hp}], n: 10}  # 炽鬃拳：4 秒内约 10 拳（连打加速）
+    - {talent: burst, param: 3, plus: [{param: 4, stat: hp}]}  # 焚落踢
+effects:
+  - id: dehya_c1
+    cons: 1
+    stat: hp_
+    value: 0.2
+    panel: true
+  - id: dehya_c1_skill
+    cons: 1
+    stat: flat_dmg
+    only: {attack: [skill]}
+    from: {stat: hp, of: self, ratio: 0.036}
+  - id: dehya_c1_burst
+    cons: 1
+    stat: flat_dmg
+    only: {attack: [burst]}
+    from: {stat: hp, of: self, ratio: 0.06}
+  - id: dehya_c2
+    cons: 2
+    unmodeled: 领域内场上角色受击后下次协同攻击 +50%，取决于受击频率
+  - id: dehya_c6_cr
+    cons: 6
+    stat: critRate_
+    only: {attack: [burst]}
+    value: 0.1
+  - id: dehya_c6_cd
+    cons: 6
+    stat: critDMG_
+    only: {attack: [burst]}
+    value: 0.15
+    stacks: 4
+    uptime: 0.6  # 炽鬃拳暴击后逐层叠加，平均约 2~3 层
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Dehya/index.tsx",
+          "Snap.Metadata Avatar/10000079.json", "https://keqingmains.com/dehya/"]

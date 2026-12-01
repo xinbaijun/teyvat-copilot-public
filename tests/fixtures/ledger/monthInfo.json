@@ -1,0 +1,239 @@
+{
+ "11": {
+  "retcode": 0,
+  "message": "OK",
+  "data": {
+   "uid": 100000001,
+   "region": "cn_gf01",
+   "account_id": 10001,
+   "nickname": "旅行者",
+   "date": "2026-11-11",
+   "month": 11,
+   "optional_month": [
+    9,
+    10,
+    11
+   ],
+   "data_month": 11,
+   "day_data": {
+    "current_primogems": 60,
+    "current_mora": 48900,
+    "last_primogems": 180,
+    "last_mora": 103600
+   },
+   "month_data": {
+    "current_primogems": 2130,
+    "current_mora": 1206540,
+    "last_primogems": 5820,
+    "last_mora": 3105300,
+    "current_primogems_level": 2,
+    "primogem_rate": -64,
+    "mora_rate": -62,
+    "group_by": [
+     {
+      "action_id": 1,
+      "action": "每日奖励",
+      "num": 660,
+      "percent": 31
+     },
+     {
+      "action_id": 2,
+      "action": "活动奖励",
+      "num": 800,
+      "percent": 38
+     },
+     {
+      "action_id": 3,
+      "action": "深境螺旋奖励",
+      "num": 0,
+      "percent": 0
+     },
+     {
+      "action_id": 4,
+      "action": "冒险奖励",
+      "num": 250,
+      "percent": 12
+     },
+     {
+      "action_id": 5,
+      "action": "任务奖励",
+      "num": 180,
+      "percent": 8
+     },
+     {
+      "action_id": 6,
+      "action": "邮件奖励",
+      "num": 180,
+      "percent": 8
+     },
+     {
+      "action_id": 7,
+      "action": "其他",
+      "num": 60,
+      "percent": 3
+     }
+    ]
+   },
+   "data_last_month": 10,
+   "lantern": false
+  }
+ },
+ "10": {
+  "retcode": 0,
+  "message": "OK",
+  "data": {
+   "uid": 100000001,
+   "region": "cn_gf01",
+   "account_id": 10001,
+   "nickname": "旅行者",
+   "date": "2026-11-11",
+   "month": 10,
+   "optional_month": [
+    9,
+    10,
+    11
+   ],
+   "data_month": 10,
+   "day_data": {
+    "current_primogems": 0,
+    "current_mora": 0,
+    "last_primogems": 0,
+    "last_mora": 0
+   },
+   "month_data": {
+    "current_primogems": 5820,
+    "current_mora": 3105300,
+    "last_primogems": 6510,
+    "last_mora": 3520800,
+    "current_primogems_level": 2,
+    "primogem_rate": -11,
+    "mora_rate": -12,
+    "group_by": [
+     {
+      "action_id": 1,
+      "action": "每日奖励",
+      "num": 1860,
+      "percent": 32
+     },
+     {
+      "action_id": 2,
+      "action": "活动奖励",
+      "num": 1820,
+      "percent": 31
+     },
+     {
+      "action_id": 3,
+      "action": "深境螺旋奖励",
+      "num": 800,
+      "percent": 14
+     },
+     {
+      "action_id": 4,
+      "action": "冒险奖励",
+      "num": 580,
+      "percent": 10
+     },
+     {
+      "action_id": 5,
+      "action": "任务奖励",
+      "num": 300,
+      "percent": 5
+     },
+     {
+      "action_id": 6,
+      "action": "邮件奖励",
+      "num": 360,
+      "percent": 6
+     },
+     {
+      "action_id": 7,
+      "action": "其他",
+      "num": 100,
+      "percent": 2
+     }
+    ]
+   },
+   "data_last_month": 9,
+   "lantern": false
+  }
+ },
+ "9": {
+  "retcode": 0,
+  "message": "OK",
+  "data": {
+   "uid": 100000001,
+   "region": "cn_gf01",
+   "account_id": 10001,
+   "nickname": "旅行者",
+   "date": "2026-11-11",
+   "month": 9,
+   "optional_month": [
+    9,
+    10,
+    11
+   ],
+   "data_month": 9,
+   "day_data": {
+    "current_primogems": 0,
+    "current_mora": 0,
+    "last_primogems": 0,
+    "last_mora": 0
+   },
+   "month_data": {
+    "current_primogems": 6510,
+    "current_mora": 3520800,
+    "last_primogems": 4980,
+    "last_mora": 2850000,
+    "current_primogems_level": 3,
+    "primogem_rate": 30,
+    "mora_rate": 23,
+    "group_by": [
+     {
+      "action_id": 1,
+      "action": "每日奖励",
+      "num": 1800,
+      "percent": 28
+     },
+     {
+      "action_id": 2,
+      "action": "活动奖励",
+      "num": 2100,
+      "percent": 32
+     },
+     {
+      "action_id": 3,
+      "action": "深境螺旋奖励",
+      "num": 800,
+      "percent": 12
+     },
+     {
+      "action_id": 4,
+      "action": "冒险奖励",
+      "num": 700,
+      "percent": 11
+     },
+     {
+      "action_id": 5,
+      "action": "任务奖励",
+      "num": 600,
+      "percent": 9
+     },
+     {
+      "action_id": 6,
+      "action": "邮件奖励",
+      "num": 420,
+      "percent": 6
+     },
+     {
+      "action_id": 7,
+      "action": "其他",
+      "num": 90,
+      "percent": 1
+     }
+    ]
+   },
+   "data_last_month": 8,
+   "lantern": false
+  }
+ }
+}

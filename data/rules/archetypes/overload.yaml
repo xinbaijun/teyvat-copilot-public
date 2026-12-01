@@ -1,0 +1,25 @@
+# 超载：雷 C 站场，香菱、班尼特挂火加攻，菲谢尔后台补雷；超载主要在火雷交替时出。
+id: overload
+name: 超载
+reactions: [超载]
+slots:
+  - {any_of: [克洛琳德, 刻晴, 雷泽], role: 主C}
+  - {any_of: [香菱], role: 副C}
+  - {any_of: [班尼特], role: 加攻}
+  - {any_of: [菲谢尔, 北斗, 九条裟罗], role: 副C}
+rotation:
+  - {slot: 3, do: [skill], time: 1.0}
+  - {slot: 2, do: [burst, skill], time: 2.0}
+  - {slot: 1, do: [burst, skill], time: 2.5}
+  - {slot: 0, do: [skill, "attack(8)", burst], time: 11.0}
+transformative:
+  # 旋火轮约 1 秒挂一次火，主 C 雷附着按 ICD 约 2.5 秒一次，循环里约 5 次超载
+  - {reaction: 超载, by: 0, count: 5}
+  # 奥兹约 1 秒一发，ICD 下约 2.5 秒挂一次雷，约 3 次
+  - {reaction: 超载, by: 3, count: 3}
+note: 约 16.5 秒一轮；超载会把敌人炸开，单体木桩数值好看，实战聚怪差。
+sources:
+  - https://keqingmains.com/clorinde/
+  - https://keqingmains.com/xiangling/
+  - https://keqingmains.com/fischl/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions

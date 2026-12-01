@@ -1,0 +1,39 @@
+# 云堇：大招给全队「飞云旗阵」，普攻伤害按云堇的防御力加算（每人 30 次），普攻主 C 的辅助。
+role: 加伤
+build: {stat: def, er: 1.6}
+actions:
+  skill: [{talent: skill, label: 点按伤害}]
+  "skill(hold)": [{talent: skill, label: 二段蓄力伤害}]
+  burst: [{talent: burst, label: 技能伤害}]
+effects:
+  - id: yunjin_q_flat
+    text: burst
+    target: team
+    stat: flat_dmg
+    only: {attack: [normal]}
+    from: {stat: def, of: owner}
+    talent: {kind: burst, label: 伤害值提升}
+    hits_cap: 30  # 参数表「生效次数」：每人单独计 30 次
+  - id: yunjin_p2
+    passive: 2
+    target: team
+    stat: flat_dmg
+    only: {attack: [normal]}
+    from: {stat: def, of: owner, ratio: 0.075}
+    hits_cap: 30
+    # 队里 1/2/3/4 种元素对应 2.5%/5%/7.5%/11.5%，引擎没有「队伍元素种类数」条件，按常见的 3 种写
+  - id: yunjin_c2
+    cons: 2
+    target: team
+    stat: normal_dmg_
+    value: 0.15
+    uptime: 0.7  # 大招后 12 秒，循环约 15~18 秒
+  - id: yunjin_c4
+    cons: 4
+    stat: def_
+    value: 0.2
+    uptime: 0.5  # 云堇自己触发结晶后 12 秒
+  - id: yunjin_c6
+    cons: 6
+    unmodeled: 「飞云旗阵」状态下普攻攻速 +12%，引擎没有攻速
+sources: ["Snap.Metadata Avatar/10000064.json", "https://keqingmains.com/yun-jin/"]

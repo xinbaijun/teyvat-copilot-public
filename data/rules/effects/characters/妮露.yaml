@@ -1,0 +1,62 @@
+# 妮露：纯水草队里完成三段舞步后，绽放改为丰穰之核，并按生命值大幅提高丰穰之核伤害。
+role: 加伤
+build: {stat: hp, er: 1.2}  # 丰穰之核加成按生命值超过 30000 的部分
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  attack:  # 翩转状态下的剑舞步（视为战技伤害），第三步放出水月
+    time: 2.0
+    hits:
+      - {talent: skill, label: 剑舞步/旋舞步一段伤害, type: skill}
+      - {talent: skill, label: 剑舞步/旋舞步二段伤害, type: skill}
+      - {talent: skill, label: 水月/水轮伤害, type: skill}
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 永世流沔伤害}
+effects:
+  - id: nilou_p1
+    passive: 1
+    target: team
+    stat: eleMas
+    value: 100
+    uptime: 0.9  # 受草元素攻击后 10 秒；只在全队水 / 草时生效，引擎不判断队伍元素构成
+  - id: nilou_p2
+    passive: 2
+    target: team
+    stat: bloom_dmg_
+    from: {stat: hp, of: owner, offset: 30000, ratio: 0.00009, cap: 4.0}  # 每 1000 点 9%，至多 400%
+    check: ["9%", "400%"]
+  - id: nilou_c1
+    cons: 1
+    unmodeled: 水月伤害 +65%；引擎的增伤只能按攻击类型（水月和其他舞步同为战技），不能只对某一段
+  - id: nilou_c2_hydro
+    cons: 2
+    target: enemy
+    stat: res
+    element: 水
+    value: 0.35
+    uptime: 0.9  # 金杯状态下水伤命中后 10 秒
+  - id: nilou_c2_dendro
+    cons: 2
+    target: enemy
+    stat: res
+    element: 草
+    value: 0.35
+    uptime: 0.9  # 绽放后 10 秒；丰穰之核按草抗算
+  - id: nilou_c4
+    cons: 4
+    stat: burst_dmg_
+    value: 0.5
+    uptime: 1.0  # 第三段舞步后 8 秒内放大招
+  - id: nilou_c6_cr
+    panel: true
+    cons: 6
+    stat: critRate_
+    from: {stat: hp, of: self, ratio: 0.000006, cap: 0.3}
+    check: ["0.6%", "30%"]
+  - id: nilou_c6_cd
+    panel: true
+    cons: 6
+    stat: critDMG_
+    from: {stat: hp, of: self, ratio: 0.000012, cap: 0.6}
+    check: ["1.2%", "60%"]
+sources: ["Snap.Metadata Avatar/10000070.json", "https://keqingmains.com/nilou/"]

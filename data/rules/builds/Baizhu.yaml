@@ -1,0 +1,178 @@
+# 白术（Baizhu）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Baizhu
+name: 白术
+element: 草
+weapon_type: 法器
+status: complete
+game_version: '5.8'
+updated: '2026-11-09'
+roles:
+- 辅助
+- 治疗
+- 护盾
+builds:
+- label: 治疗
+  sets:
+  - pieces: 4
+    sets:
+    - 教官
+  - pieces: 4
+    sets:
+    - 深林的记忆
+  - pieces: 4
+    sets:
+    - 海染砗磲
+  main_stats:
+    sands:
+    - enerRech_
+    - hp_
+    goblet:
+    - hp_
+    circlet:
+    - hp_
+    - heal_
+    - critRate_
+  sub_weights:
+    enerRech_: 1.0
+    hp_: 1.0
+    critRate_: 0.6
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 1.0
+  weapons:
+    best:
+    - 西风秘典
+    - 讨龙英杰谭
+    - 祭星者之望
+    good:
+    - 白辰之环
+    - 千夜浮梦
+    - 碧落之珑
+  weights_note: 暴击率（西风秘典）按条件词条 ×0.6
+- label: 治疗 2
+  sets:
+  - pieces: 4
+    sets:
+    - 深林的记忆
+  - pieces: 4
+    sets:
+    - 海染砗磲
+  - pieces: 4
+    sets:
+    - 乐园遗落之花
+  main_stats:
+    sands:
+    - enerRech_
+    - hp_
+    - eleMas
+    goblet:
+    - hp_
+    - eleMas
+    circlet:
+    - hp_
+    - heal_
+    - critRate_
+    - eleMas
+  sub_weights:
+    enerRech_: 1.0
+    hp_: 1.0
+    critRate_: 0.6
+    eleMas: 0.6
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 1.0
+  weapons:
+    best:
+    - 西风秘典
+    - 祭星者之望
+    - 千夜浮梦
+    good:
+    - 碧落之珑
+    - 乘浪的回旋
+    - 试作金珀
+  weights_note: 暴击率（西风秘典）按条件词条 ×0.6；元素精通（主绽放）按条件词条 ×0.6；元素精通（非主绽放）按条件词条 ×0.6
+- label: 治疗 3
+  sets:
+  - pieces: 4
+    sets:
+    - 昔时之歌
+  - pieces: 4
+    sets:
+    - 海染砗磲
+  - pieces: 4
+    sets:
+    - 烬城勇者绘卷
+  main_stats:
+    sands:
+    - enerRech_
+    - hp_
+    goblet:
+    - hp_
+    circlet:
+    - hp_
+    - heal_
+    - critRate_
+  sub_weights:
+    enerRech_: 1.0
+    hp_: 1.0
+    critRate_: 0.6
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 1.0
+  weapons:
+    best:
+    - 西风秘典
+    - 碧落之珑
+    - 试作金珀
+    good:
+    - 乘浪的回旋
+    - 祭星者之望
+    - 讨龙英杰谭
+  weights_note: 暴击率（西风秘典）按条件词条 ×0.6
+er:
+  median: 1.8
+  min: 1.8
+  max: 2.2
+  n: 9
+reference:
+  hp:
+    median: 35000.0
+    min: 25000.0
+    max: 45000.0
+    n: 11
+  critRate_:
+    median: 0.4
+    min: 0.4
+    max: 0.6
+    n: 8
+  critDMG_:
+    median: 1.0
+    min: 1.0
+    max: 1.0
+    n: 1
+links: []
+sources:
+- name: 原神 BWIKI「白术/攻略」
+  url: https://wiki.biligame.com/ys/%E7%99%BD%E6%9C%AF/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '5.8'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（9 篇：八重神子、刻晴、哥伦比娅、妮露、白术、砂糖、赛索斯、赛诺、雷电将军）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

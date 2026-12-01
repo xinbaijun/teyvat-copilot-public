@@ -1,0 +1,26 @@
+# 八重神子：三株杀生樱后台落雷，大招引爆杀生樱打天狐霆雷，再立即重种。
+role: 副C
+actions:
+  skill: [{talent: skill, label: 杀生樱伤害·叁阶, n: 5}]  # 一株杀生樱 14 秒，约每 3 秒落雷一次；三株都在时为叁阶
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 天狐霆雷伤害, n: 3}  # 引爆三株杀生樱
+effects:
+  - id: yae_p2
+    passive: 2
+    stat: all_dmg_
+    only: {attack: [skill]}  # 杀生樱是八重唯一的战技伤害
+    from: {stat: eleMas, of: self, ratio: 0.0015}
+  - id: yae_c2
+    cons: 2
+    unmodeled: 杀生樱初始贰阶、上限肆阶，actions 按叁阶写死
+  - id: yae_c4
+    cons: 4
+    target: team
+    stat: electro_dmg_
+    value: 0.2
+    uptime: 0.8  # 落雷命中后 5 秒，杀生樱在场时几乎常驻
+  - id: yae_c6
+    cons: 6
+    unmodeled: 杀生樱无视 60% 防御；引擎的无视防御只能按整个敌人设，不能只对某些伤害段
+sources: ["Snap.Metadata Avatar/10000058.json", "https://keqingmains.com/yae-miko/"]

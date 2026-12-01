@@ -1,0 +1,29 @@
+# 莱依拉：冰护盾，E 护盾期间产生晚星、发射飞星（按生命值加伤），大招的星光弹按生命值上限。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 护盾
+build: {stat: hp, er: 1.4}
+actions:
+  skill:
+    - {talent: skill, label: 技能伤害}
+    - {talent: skill, label: 飞星伤害, n: 8}  # 护盾 12 秒内两轮各 4 枚
+  burst: [{talent: burst, label: 星光弹伤害, n: 8}]
+effects:
+  - id: layla_p1
+    passive: 1
+    note: 护盾强效 +6% × 4，只影响护盾
+  - id: layla_p2
+    passive: 2
+    stat: flat_dmg
+    only: {attack: [skill]}
+    from: {stat: hp, of: self, ratio: 0.015}
+    hits_cap: 8
+  - id: layla_c4
+    cons: 4
+    target: team
+    stat: flat_dmg
+    only: {attack: [normal, charged]}
+    from: {stat: hp, of: owner, ratio: 0.05}
+    uptime: 0.3  # 开始发射飞星后 3 秒
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Layla/index.tsx",
+          "Snap.Metadata Avatar/10000074.json", "https://keqingmains.com/layla/"]

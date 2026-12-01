@@ -1,0 +1,34 @@
+# 诺艾尔：岩主C，大招期间岩附魔、按防御力提高攻击力，靠大剑普攻输出。
+role: 主C
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  burst:
+    - {talent: burst, label: 爆发伤害}
+    - {talent: burst, label: 技能伤害}
+effects:
+  - id: noelle_q_atk
+    text: burst
+    stat: atk
+    from: {stat: def, of: self}
+    talent: {kind: burst, label: 攻击力提高}
+    # 普攻都在大招期间打，按全程算
+  - id: noelle_q_infusion
+    text: burst
+    stat: infusion
+    element: 岩
+    check: false  # 附魔没有数值
+  - id: noelle_c2
+    cons: 2
+    stat: charged_dmg_
+    value: 0.15
+  - id: noelle_c4
+    cons: 4
+    stat: flat_dmg
+    only: {attack: [skill]}
+    from: {stat: atk, of: self, ratio: 4.0}
+    hits_cap: 1  # 护心铠结束 / 破碎时 400% 攻击力，借加算伤害每个循环加一次（伤害类型按战技估）
+  - id: noelle_c6
+    cons: 6
+    stat: atk
+    from: {stat: def, of: self, ratio: 0.5}
+sources: ["Snap.Metadata Avatar/10000034.json", "https://keqingmains.com/noelle/"]

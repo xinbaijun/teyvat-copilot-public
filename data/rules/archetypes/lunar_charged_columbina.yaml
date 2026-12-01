@@ -1,0 +1,25 @@
+# 月感电（伊涅芙 + 哥伦比娅）：两个月兆角色凑满辉，伊涅芙的薇尔琪塔后台放电挂雷，哥伦比娅的引力涟漪跟随场上角色持续挂水，
+# 雷暴云约 2 秒落一次月感电；第 3 位是站场的雷 / 其他输出，第 4 位是砂糖这类给精通、满辉加成的辅助。
+# KQM gcsim 库里最常见的月反应组合（伊涅芙 哥伦比娅 + 砂糖 / 雷电 / 菲谢尔 / 杜林 / 尼可……）。
+id: lunar_charged_columbina
+name: 月感电（伊涅芙哥伦比娅）
+reactions: [月感电]
+slots:
+  - {any_of: [伊涅芙], role: 副C}
+  - {any_of: [哥伦比娅], role: 挂元素}
+  - {any_of: [菲林斯, 雷电将军, 菲谢尔, 欧洛伦, 克洛琳德, 刻晴, 瓦雷莎, 北斗, 雷泽, 伊安珊], role: 主C}
+  - {any_of: [砂糖, 菲谢尔, 尼可, 杜林, 芙宁娜, 雅珂达, 爱诺, 枫原万叶, 夜兰, 行秋, 希诺宁], role: 加伤}
+rotation:
+  - {slot: 0, do: [skill, burst], time: 2.5, note: 护盾 + 薇尔琪塔}
+  - {slot: 1, do: [skill, burst], time: 2.5, note: 引力涟漪 + 月之领域}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: [skill, burst, "attack(8)"], time: 11.0, note: 站场输出，引力涟漪跟着挂水}
+transformative:
+  # 雷暴云雷击 7.7 次 / 18.5 秒：KQM gcsim 库 20 条月感电队结果的中位数（扣掉哥伦比娅 33% 额外雷击），见 lunar_charged.yaml
+  - {reaction: 月感电, count: 7.7}
+note: 约 18.5 秒一轮；第 3 位按站场雷 C 写，换成别的元素也能打（雷暴云靠伊涅芙和哥伦比娅维持）。
+sources:
+  - https://keqingmains.com/ineffa/
+  - "KQM gcsim 库（game/bundled/community/kqm_teams.json）：伊涅芙 哥伦比娅 砂糖 雷电将军、伊涅芙 哥伦比娅 杜林 菲谢尔 等"
+  - "gcsim pkg/reactable/lunarcharged.go（a284a499b336）"
+  - "KQM gcsim 库结果（db.kqm.gg/api/share/db/<id>）：kp9BJTmmcFhR、zNTLKdDb9tGC、9BQwChfkdkbq 等 20 条的雷击次数"

@@ -1,0 +1,42 @@
+# 伊涅芙：月感电队的辅助，E 召唤薇尔琪塔后台放电、护盾，大招按攻击力给精通；主要收益在月感电。
+# 2026-11-17 补月感电（calc 支持月反应后）：月兆、天赋 3 的基础伤害提升、1 命的月感电加成、天赋 1 / 2 命 / 6 命的视为月感电伤害，
+# 数值按 GO（Ineffa/index.tsx）和元数据文本，其余条目没动。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, reviewed: "2026-11-17", lunar_patch: "2026-11-17"}
+moonsign: true  # 月兆角色（天赋 3「此外，伊涅芙在队伍中时，队伍的月兆将会上升一级」）
+role: 副C
+actions:
+  skill:
+    - {talent: skill, label: 技能伤害}
+    - {talent: skill, label: 薇尔琪塔放电伤害, n: 8}  # 薇尔琪塔 20 秒，按一个循环约 8 次放电估计
+    # 天赋 1：有雷暴云（月感电在持续）时每次放电额外一击，65% 攻击力，视为月感电伤害
+    - {value: 0.65, stat: atk, passive: 1, reaction: 月感电, n: 8}
+    # 6 命：载流复合期间雷暴云雷击后追加 135% 攻击力的月感电伤害，每 3.5 秒至多一次，一轮约 5 次
+    - {value: 1.35, stat: atk, cons: 6, reaction: 月感电, n: 5}
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {value: 3, stat: atk, cons: 2, reaction: 月感电}  # 2 命：惩戒敕谕 300% 攻击力，视为月感电伤害
+effects:
+  - id: ineffa_moonsign
+    passive: 3
+    target: team
+    stat: lunarcharged_baseDmg_
+    from: {stat: atk, of: owner, ratio: 0.00007, cap: 0.14}  # 每 100 攻击力 0.7%，至多 14%
+    check: ["0.7%", "14%"]
+  - id: ineffa_p2
+    passive: 2
+    target: team  # 伊涅芙自己和场上角色
+    stat: eleMas
+    from: {stat: atk, of: owner, ratio: 0.06}
+    uptime: 0.9  # 大招后 20 秒
+  - id: ineffa_c1
+    cons: 1
+    target: team
+    stat: lunarcharged_dmg_
+    from: {stat: atk, of: owner, ratio: 0.00025, cap: 0.5}  # 每 100 攻击力 2.5%，至多 50%
+    check: ["2.5%", "50%"]
+    uptime: 1.0  # 展开护盾时给 20 秒，E 冷却 16 秒
+  - {id: ineffa_c2, cons: 2, note: 惩戒敕谕的月感电伤害写在 actions.burst}
+  - {id: ineffa_c4, cons: 4, note: 月感电回能，只影响充能}
+  - {id: ineffa_c6, cons: 6, note: 雷暴云追击的月感电伤害写在 actions.skill}
+sources: ["Snap.Metadata Avatar/10000116.json", "https://keqingmains.com/ineffa/",
+          "https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Ineffa/index.tsx"]

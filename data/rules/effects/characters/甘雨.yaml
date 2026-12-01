@@ -1,0 +1,37 @@
+# 甘雨：二段蓄力霜华矢为主要输出，大招领域给场上角色冰伤并持续落冰棱。
+role: 主C
+actions:
+  charge:  # 二段蓄力：霜华矢命中 + 霜华绽发（弓的蓄力射击按角色元素算）
+    - {talent: auto, label: 霜华矢命中伤害}
+    - {talent: auto, label: 霜华矢·霜华绽发伤害}
+  skill: [{talent: skill, label: 技能伤害, n: 2}]  # 放下冰莲时一次、冰莲绽放时一次，同一倍率
+  burst: [{talent: burst, label: 冰棱伤害, n: 15}]  # 15 秒，单体约每秒命中一次冰棱
+effects:
+  - id: ganyu_p1
+    passive: 1
+    stat: critRate_
+    only: {attack: [charged]}
+    value: 0.2
+    uptime: 0.8  # 每次连射的第一发霜华矢吃不到
+  - id: ganyu_p2
+    passive: 2
+    target: team
+    stat: cryo_dmg_
+    value: 0.2
+    uptime: 0.8  # 领域 15 秒，只给领域内的场上角色
+  - id: ganyu_c1
+    cons: 1
+    target: enemy
+    stat: res
+    element: 冰
+    value: 0.15
+    uptime: 0.8  # 6 秒，持续打蓄力时基本常驻
+  - id: ganyu_c4
+    cons: 4
+    target: team
+    stat: all_dmg_
+    value: 0.15  # 敌人受到的伤害 5% 起每 3 秒 +5%，至多 25%，15 秒领域平均约 15%；近似成全队增伤
+    uptime: 0.8
+    check: ["5%", "25%"]
+  - {id: ganyu_c6, cons: 6, note: 第一发霜华矢无需蓄力，只影响手法时长}
+sources: ["Snap.Metadata Avatar/10000037.json", "https://keqingmains.com/ganyu/"]

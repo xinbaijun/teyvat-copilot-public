@@ -1,0 +1,25 @@
+# 凝光：岩主C，普攻攒星璇、重击打出；璇玑屏给穿过的角色加岩伤。
+role: 主C
+actions:
+  attack:  # 普攻只有一段，一般「普攻一下 + 重击」循环
+    time: 0.5
+    hits: [{talent: auto, label: 普通攻击伤害, type: normal}]
+  charge:
+    - {talent: auto, label: 重击伤害}
+    - {talent: auto, label: 星璇伤害, type: charged}  # 按 N1C 手法，每次重击带 1 枚星璇
+  skill: [{talent: skill, label: 技能伤害}]
+  burst: [{talent: burst, label: 宝石伤害, n: 12}]  # 6 枚宝石，璇玑屏在场时再发射 6 枚
+effects:
+  - id: ningguang_p2
+    passive: 2
+    target: team
+    stat: geo_dmg_
+    value: 0.12
+    uptime: 0.5  # 要穿过璇玑屏，多数是凝光自己穿
+  - id: ningguang_c4
+    cons: 4
+    note: 璇玑屏周围角色元素抗性提升，不影响伤害
+  - id: ningguang_c6
+    cons: 6
+    unmodeled: 大招后获得 7 枚星璇，下一次重击多打几枚星璇；charge 按 1 枚写死
+sources: ["Snap.Metadata Avatar/10000027.json", "https://keqingmains.com/ningguang/"]

@@ -1,0 +1,20 @@
+# 阿蕾奇诺蒸发：夜兰 / 行秋后台挂水，班尼特加攻，阿蕾奇诺收血契后普攻打反向蒸发。
+id: arlecchino_vape
+name: 阿蕾奇诺蒸发
+reactions: [蒸发]
+slots:
+  - {any_of: [阿蕾奇诺], role: 主C, reactions: {蒸发: 0.5}}  # 普攻火附着按标准 ICD，水位挂水频率决定，约一半能蒸发
+  - {any_of: [夜兰, 行秋], role: 副C}
+  - {any_of: [班尼特, 芙宁娜], role: 加攻}
+  - {any_of: [枫原万叶, 钟离, 芙宁娜], role: 减抗}
+rotation:
+  - {slot: 0, do: [skill], time: 1.0, note: 先挂血债勒令}
+  - {slot: 3, do: ["skill(hold)", burst], time: 2.5}
+  - {slot: 2, do: [burst, skill], time: 2.0}
+  - {slot: 1, do: [burst, skill], time: 2.5}
+  - {slot: 0, do: [charge, "attack(9)", burst], time: 11.0, note: 重击收血契进入赤死之宴后普攻, procs: {1: 9}}
+note: 约 19 秒一轮；阿蕾奇诺不吃治疗，生存靠大招回血，普攻带出夜兰协同挂水。
+sources:
+  - https://keqingmains.com/arlecchino/
+  - https://keqingmains.com/yelan/
+  - https://keqingmains.com/bennett/

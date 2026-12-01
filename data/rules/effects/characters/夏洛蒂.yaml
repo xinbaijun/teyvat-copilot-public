@@ -1,0 +1,35 @@
+# 夏洛蒂：冰治疗，E 给敌人挂「瞬时剪影」后间歇冰伤，大招范围治疗；固有天赋按队友是不是枫丹角色给治疗加成或冰伤。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核（GO 按队伍国籍计数的写法没能自动转换，这里手写）。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 治疗
+build: {stat: atk, er: 1.8}  # 治疗受益于攻击力，大招 80 能量
+actions:
+  skill:
+    - {talent: skill, label: 点按拍照伤害}
+    - {talent: skill, label: 「瞬时剪影」印记伤害, n: 4}  # 印记 6 秒、每 1.5 秒一次
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 相机伤害, n: 4}
+effects:
+  - id: charlotte_p2_cryo
+    passive: 2
+    stat: cryo_dmg_
+    value: 0.05
+    stacks: 3  # 队里每个非枫丹角色 5%，至多 15%
+    note: 按另外 3 名队友都不是枫丹角色算；有枫丹队友时冰伤减少、治疗加成增加
+  - id: charlotte_c2
+    cons: 2
+    stat: atk_
+    value: 0.1  # 单体命中 1 名敌人时 10%，3 名以上 30%
+    check: ["10%"]
+    uptime: 0.8  # E 命中后 12 秒
+  - id: charlotte_c4
+    cons: 4
+    stat: burst_dmg_
+    value: 0.1
+    uptime: 0.9  # 大招命中带印记的敌人
+  - id: charlotte_c6
+    cons: 6
+    unmodeled: 场上角色普攻 / 重击命中「聚焦印象」的敌人时 180% 攻击力协同攻击（每 6 秒一次），没写进 actions
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Charlotte/index.tsx",
+          "Snap.Metadata Avatar/10000088.json", "https://keqingmains.com/charlotte/"]

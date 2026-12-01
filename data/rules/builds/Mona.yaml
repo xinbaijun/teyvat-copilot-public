@@ -1,0 +1,172 @@
+# 莫娜（Mona）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Mona
+name: 莫娜
+element: 水
+weapon_type: 法器
+status: complete
+game_version: '6.6'
+updated: '2026-11-09'
+roles:
+- 主C
+- 辅助
+builds:
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 昔日宗室之仪
+  - pieces: 4
+    sets:
+    - 教官
+  - pieces: 4
+    sets:
+    - 烬城勇者绘卷
+  main_stats:
+    sands:
+    - enerRech_
+    goblet:
+    - hydro_dmg_
+    - eleMas
+    circlet:
+    - critRate_
+    - critDMG_
+    - heal_
+    - eleMas
+  sub_weights:
+    enerRech_: 1.0
+    critRate_: 0.75
+    critDMG_: 0.75
+    eleMas: 0.45
+    atk_: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.0
+    burst: 1.0
+  weapons:
+    best:
+    - 讨龙英杰谭
+    - 西风秘典
+    - 试作金珀
+    good:
+    - 白辰之环
+    - 流浪的晚星
+    - 千夜浮梦
+  weights_note: 元素精通（流浪的晚星）按条件词条 ×0.6
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 乐园遗落之花
+  - pieces: 2
+    sets:
+    - 饰金之梦
+    - 流浪大地的乐团
+  - pieces: 4
+    sets:
+    - 教官
+  main_stats:
+    sands:
+    - eleMas
+    goblet:
+    - eleMas
+    circlet:
+    - eleMas
+    - critRate_
+  sub_weights:
+    eleMas: 1.0
+    critRate_: 0.45
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.0
+    burst: 0.0
+  weapons:
+    best:
+    - 千夜浮梦
+    - 祭礼残章
+    - 乌髓孑灯
+    good:
+    - 祭星者之望
+    - 寝正月初晴
+    - 西风秘典
+  weights_note: 暴击率（西风秘典）按条件词条 ×0.6
+- label: 输出 2
+  sets:
+  - pieces: 4
+    sets:
+    - 风起之日
+  - pieces: 4
+    sets:
+    - 水仙之梦
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  main_stats:
+    sands:
+    - enerRech_
+    - atk_
+    - eleMas
+    goblet:
+    - hydro_dmg_
+    - atk_
+    - eleMas
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    enerRech_: 0.6
+    atk_: 0.75
+    eleMas: 0.45
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 0.6
+    burst: 1.0
+  weapons:
+    best:
+    - 真语秘匣
+    - 金流监督
+    good:
+    - 溢彩心念
+    - 流浪乐章
+    - 霜辰
+  weights_note: 元素充能效率（满足需求前）按条件词条 ×0.6；元素精通（蒸发）按条件词条 ×0.6
+er:
+  median: 2.0
+  min: 1.55
+  max: 2.5
+  n: 10
+reference:
+  critRate_:
+    median: 0.6
+    min: 0.5
+    max: 0.65
+    n: 7
+  critDMG_:
+    median: 1.525
+    min: 1.2
+    max: 1.85
+    n: 2
+links: []
+sources:
+- name: 原神 BWIKI「莫娜/攻略」
+  url: https://wiki.biligame.com/ys/%E8%8E%AB%E5%A8%9C/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '6.6'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（9 篇：伊法、娜维娅、法尔伽、洛恩、神里绫华、胡桃、芙宁娜、莫娜、菲林斯）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

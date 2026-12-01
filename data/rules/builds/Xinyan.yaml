@@ -1,0 +1,131 @@
+# 辛焱（Xinyan）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Xinyan
+name: 辛焱
+element: 火
+weapon_type: 双手剑
+status: complete
+game_version: '5.7'
+updated: '2026-11-09'
+roles:
+- 主C
+builds:
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 千岩牢固
+  - pieces: 4
+    sets:
+    - 昔日宗室之仪
+  - pieces: 2
+    sets:
+    - 华馆梦醒形骸记
+    - 守护之心
+    - 绝缘之旗印
+  main_stats:
+    sands:
+    - def_
+    - enerRech_
+    goblet:
+    - def_
+    circlet:
+    - def_
+    - critRate_
+  sub_weights:
+    def_: 1.0
+    enerRech_: 0.75
+    critRate_: 0.45
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 0.0
+  weapons:
+    best:
+    - 桂木斩长正
+    - 西风大剑
+    good:
+    - 白影剑
+    - 祭礼大剑
+  weights_note: 暴击率（二命以下西风大剑）按条件词条 ×0.6
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 苍白之火
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  - pieces: 2
+    sets:
+    - 染血的骑士道
+    - 苍白之火
+  main_stats:
+    sands:
+    - atk_
+    - def_
+    goblet:
+    - physical_dmg_
+    - atk_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critDMG_: 1.0
+    critRate_: 1.0
+    atk_: 0.75
+    def_: 0.75
+    enerRech_: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 0.3
+    burst: 0.6
+  weapons:
+    best:
+    - 赤角石溃杵
+    good:
+    - 苇海信标
+    - 螭骨剑
+    - 白影剑
+er:
+  median: 1.4
+  min: 1.4
+  max: 1.4
+  n: 1
+reference:
+  atk:
+    median: 1900.0
+    min: 1900.0
+    max: 1900.0
+    n: 2
+  critRate_:
+    median: 0.55
+    min: 0.5
+    max: 0.6
+    n: 2
+  critDMG_:
+    median: 1.65
+    min: 1.6
+    max: 1.7
+    n: 2
+links: []
+sources:
+- name: 原神 BWIKI「辛焱/攻略」
+  url: https://wiki.biligame.com/ys/%E8%BE%9B%E7%84%B1/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '5.7'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（1 篇：辛焱）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

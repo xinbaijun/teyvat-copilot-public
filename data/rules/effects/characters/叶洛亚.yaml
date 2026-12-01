@@ -1,0 +1,103 @@
+# 叶洛亚：岩辅助、月兆角色。大招「魇夜的莺歌」20 秒、21 层「夜莺之歌」（岩造物每个再 +5，至多 +15）：
+# 场上角色的岩伤每段消耗 1 层，按叶洛亚的精通加算；月结晶伤害再加更多。天赋 1 给其他人岩伤暴击，天赋 2 按队伍水 / 岩人数加强夜莺之歌。
+# 自动审核（按 GO 公式 + 元数据技能文本估覆盖率和命中次数，未经人工复核）。
+# 出招估计：原型一轮约 22.5 秒，E 点按 1 次、Q 1 次；夜莺之歌按 21 层，站场的兹白一轮岩伤约 26 段（普攻 16、飞踏 8、Q 2），
+# 层数基本用满。天赋 2 按原型典型队伍（兹白、莉奈娅、哥伦比娅、叶洛亚：水 / 岩 4 名，取 3 名档）写死。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17", reviewed: "2026-11-17",
+         review_source: 自动审核}
+moonsign: true  # 月兆角色（GO flags.isMoonsign）
+role: 加伤
+build: {stat: eleMas, er: 1.4}
+actions:
+  skill: [{talent: skill, param: 1, stat: eleMas, plus: [{param: 2, stat: def}]}]  # 点按
+  burst:
+    - {talent: burst, param: 1, stat: eleMas, plus: [{param: 2, stat: def}]}
+    # 2 命：每消耗 7 层夜莺之歌唤出阿咚，400% 精通 + 200% 防御力，视为元素爆发伤害；21 层约 3 次
+    - {value: 4, stat: eleMas, talent: burst, type: burst, cons: 2, n: 3}
+    - {value: 2, stat: def, talent: burst, type: burst, cons: 2, n: 3}
+effects:
+  - id: illuga_q
+    text: burst
+    target: team
+    only: {hit_element: [岩]}
+    stat: flat_dmg
+    talent: {kind: burst, label: 岩元素伤害增加}
+    from: {stat: eleMas, of: owner}
+    hits_cap: 21  # 夜莺之歌 21 层；只给场上角色，引擎按每个队员各自 21 段算，后台的露米也会吃到（略高估）
+    uptime: 0.9
+  - id: illuga_q_lunar
+    text: burst
+    target: team
+    stat: lunarcrystallize_directDmgInc
+    talent: {kind: burst, label: 月结晶反应伤害增加}
+    from: {stat: eleMas, of: owner}
+    # 只给场上角色的月结晶直伤（兹白一轮约 9 段）；引擎按属性加给全队的月结晶直伤，后台露米的加力重锤约 4.5 段也会算上，
+    # 按兹白占比 9 / 13.5 ≈ 0.65 折算
+    uptime: 0.65
+  - id: illuga_p1
+    passive: 1
+    target: others
+    only: {hit_element: [岩]}
+    stat: critRate_
+    value: 0.05
+    uptime: 1.0  # E / Q 后 20 秒，E 冷却 15 秒
+  - id: illuga_p1_cd
+    passive: 1
+    target: others
+    only: {hit_element: [岩]}
+    stat: critDMG_
+    value: 0.1
+    uptime: 1.0
+  - id: illuga_p1_gleam
+    passive: 1
+    target: others
+    moonsign: 2
+    stat: eleMas
+    value: 50
+    uptime: 1.0
+  - id: illuga_p2
+    passive: 2
+    target: team
+    only: {hit_element: [岩]}
+    stat: flat_dmg
+    from: {stat: eleMas, of: owner, ratio: 0.24}  # 水 / 岩 3 名档：夜莺之歌岩伤再 +24% 精通
+    hits_cap: 21
+    uptime: 0.9
+  - id: illuga_p2_lunar
+    passive: 2
+    target: team
+    stat: lunarcrystallize_directDmgInc
+    from: {stat: eleMas, of: owner, ratio: 1.6}  # 月结晶伤害 +160% 精通，同 illuga_q_lunar 折算
+    uptime: 0.65
+  - id: illuga_c4
+    cons: 4
+    target: team
+    stat: def
+    value: 200
+    uptime: 0.6  # 莺歌期间给场上角色：覆盖 0.9 × 兹白站场 0.65，按给全队写
+  - id: illuga_c6
+    cons: 6
+    target: others
+    only: {hit_element: [岩]}
+    stat: critRate_
+    value: 0.05  # 执灯之誓暴击率提高到 10%：在 5% 上补 5%
+    check: ["10%"]
+    uptime: 1.0
+  - id: illuga_c6_cd
+    cons: 6
+    target: others
+    only: {hit_element: [岩]}
+    stat: critDMG_
+    value: 0.2  # 暴伤提高到 30%：在 10% 上补 20%
+    check: ["30%"]
+    uptime: 1.0
+  - id: illuga_c6_gleam
+    cons: 6
+    target: others
+    moonsign: 2
+    stat: eleMas
+    value: 30  # 满辉精通提高到 80：在 50 上补 30
+    check: ["80"]
+    uptime: 1.0
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Illuga/index.tsx",
+          "Snap.Metadata Avatar/10000127.json"]

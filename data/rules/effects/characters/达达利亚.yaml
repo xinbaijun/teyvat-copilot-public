@@ -1,0 +1,27 @@
+# 达达利亚：GO 自动转换的草稿
+# 由 tc meta effects 从 Genshin Optimizer 转换（MIT License, Copyright (c) 2020-present frzyc）；review: draft 的条目不参与计算，
+# 人工确认覆盖率 / 条件后去掉 review。actions（出招和命中次数）GO 没有，要人工写，候选伤害段在文件末尾。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17"}
+review: draft  # 整份是草稿（没有出招、覆盖率没定），不参与计算；审核完删掉这一行
+role: 主C  # 按培养方向（主C）和给队友的效果推断
+effects: []
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Tartaglia/index.tsx"]
+# GO 的伤害段（actions 候选，按需挑选并写命中次数 n）：
+#   charged.aimed: {talent: auto, label: 瞄准射击, type: charged}
+#   charged.aimedCharged: {talent: auto, label: 满蓄力瞄准射击, type: charged, element: 水}
+#   charged.flashDmg: {talent: auto, label: 断流·闪 伤害, type: normal, element: 水}
+#   charged.burstDmg: {talent: auto, label: 断流·破 伤害, type: normal, element: 水}
+#   skill.stanceDmg: {talent: skill, label: 状态激发伤害}
+#   skill.normal1: 自定义公式 prod(subscript(input.total.skillIndex, dm.skill.normal1, {unit: '%'}), input.tot
+#   skill.normal2: 自定义公式 prod(subscript(input.total.skillIndex, dm.skill.normal2, {unit: '%'}), input.tot
+#   skill.normal3: 自定义公式 prod(subscript(input.total.skillIndex, dm.skill.normal3, {unit: '%'}), input.tot
+#   skill.normal4: 自定义公式 prod(subscript(input.total.skillIndex, dm.skill.normal4, {unit: '%'}), input.tot
+#   skill.normal5: 自定义公式 prod(subscript(input.total.skillIndex, dm.skill.normal5, {unit: '%'}), input.tot
+#   skill.normal61: 自定义公式 prod(subscript(input.total.skillIndex, dm.skill.normal61, {unit: '%'}), input.to
+#   skill.normal62: 自定义公式 prod(subscript(input.total.skillIndex, dm.skill.normal62, {unit: '%'}), input.to
+#   skill.charged1: 自定义公式 prod(subscript(input.total.skillIndex, dm.skill.charged1, {unit: '%'}), input.to
+#   skill.charged2: 自定义公式 prod(subscript(input.total.skillIndex, dm.skill.charged2, {unit: '%'}), input.to
+#   skill.riptideSlash: {talent: skill, label: 断流·斩 伤害}
+#   burst.meleeDmg: {talent: burst, label: 技能伤害·近战}
+#   burst.rangedDmg: {talent: burst, label: 技能伤害·远程}
+#   burst.riptideBlastDmg: {talent: burst, label: 断流·爆 伤害}

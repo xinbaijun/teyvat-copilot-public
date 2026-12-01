@@ -1,0 +1,52 @@
+{
+  "kind": "theater",
+  "schedule_id": 12,
+  "start": "2026-11-01 04:00",
+  "end": "2026-12-01 03:59",
+  "fetched_at": "2026-11-11 10:49",
+  "data": {
+    "detail": {
+      "rounds_data": [
+        {
+          "avatars": [
+            {"avatar_id": 1, "name": "火C", "element": "Pyro", "image": "", "level": 90, "rarity": 5, "avatar_type": 1},
+            {"avatar_id": 3, "name": "水辅", "element": "Hydro", "image": "", "level": 90, "rarity": 5, "avatar_type": 1},
+            {"avatar_id": 4, "name": "岩盾", "element": "Geo", "image": "", "level": 90, "rarity": 5, "avatar_type": 1},
+            {"avatar_id": 9, "name": "试用火", "element": "Pyro", "image": "", "level": 90, "rarity": 5, "avatar_type": 2}
+          ],
+          "choice_cards": [], "buffs": [], "is_get_medal": true, "round_id": 1, "finish_time": "1793500000",
+          "finish_date_time": {"year": 2026, "month": 11, "day": 1, "hour": 10, "minute": 40, "second": 0},
+          "enemies": [{"name": "火盾怪", "icon": "", "level": 95}],
+          "splendour_buff": null, "is_tarot": false, "tarot_serial_no": 0
+        },
+        {
+          "avatars": [
+            {"avatar_id": 5, "name": "奶妈", "element": "Hydro", "image": "", "level": 90, "rarity": 5, "avatar_type": 1},
+            {"avatar_id": 10, "name": "好友水", "element": "Hydro", "image": "", "level": 90, "rarity": 5, "avatar_type": 3},
+            {"avatar_id": 1, "name": "火C", "element": "Pyro", "image": "", "level": 90, "rarity": 5, "avatar_type": 1}
+          ],
+          "choice_cards": [], "buffs": [], "is_get_medal": false, "round_id": 2, "finish_time": "1793500600",
+          "finish_date_time": {"year": 2026, "month": 11, "day": 1, "hour": 10, "minute": 50, "second": 0},
+          "enemies": [{"name": "冰首领", "icon": "", "level": 100}],
+          "splendour_buff": null, "is_tarot": false, "tarot_serial_no": 0
+        }
+      ],
+      "detail_stat": {"difficulty_id": 3, "max_round_id": 2, "heraldry": 0, "get_medal_round_list": [],
+                      "medal_num": 1, "coin_num": 8, "avatar_bonus_num": 2, "rent_cnt": 1, "tarot_finished_cnt": 0},
+      "lineup_link": "",
+      "backup_avatars": [
+        {"avatar_id": 4, "name": "岩盾", "element": "Geo", "image": "", "level": 90, "rarity": 5, "avatar_type": 1}
+      ],
+      "fight_statisic": {"max_defeat_avatar": null, "max_damage_avatar": null, "max_take_damage_avatar": null,
+                         "total_coin_consumed": null, "shortest_avatar_list": [], "total_use_time": 0,
+                         "is_show_battle_stats": false}
+    },
+    "stat": {"difficulty_id": 3, "max_round_id": 2, "heraldry": 0, "get_medal_round_list": [],
+             "medal_num": 1, "coin_num": 8, "avatar_bonus_num": 2, "rent_cnt": 1, "tarot_finished_cnt": 0},
+    "schedule": {"start_time": "1793476800", "end_time": "1796068799", "schedule_type": 1, "schedule_id": 12,
+                 "start_date_time": {"year": 2026, "month": 11, "day": 1, "hour": 4, "minute": 0, "second": 0},
+                 "end_date_time": {"year": 2026, "month": 12, "day": 1, "hour": 3, "minute": 59, "second": 59}},
+    "has_data": true,
+    "has_detail_data": true
+  }
+}

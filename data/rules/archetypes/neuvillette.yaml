@@ -1,0 +1,23 @@
+# 那维莱特：芙宁娜加伤、万叶扩散水减抗、白术治疗回血（芙宁娜的增伤要掉血换气氛值）。
+id: neuvillette
+name: 那维莱特
+reactions: [扩散]
+slots:
+  - {any_of: [那维莱特], role: 主C}
+  - {any_of: [芙宁娜], role: 加伤}
+  - {any_of: [枫原万叶, 砂糖], role: 减抗}
+  - {any_of: [白术, 珊瑚宫心海, 希格雯, 钟离], role: 治疗}
+rotation:
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: ["skill(hold)", burst], time: 2.5, note: 扩散水}
+  - {slot: 0, do: [skill, burst, "charge(3)", "charge(3)", "charge(3)"], time: 12.0,
+     note: E 和大招生成源水之滴，吸收后三次满蓄力重击}
+transformative:
+  # 只有水可扩散，万叶 E + 大招约 3 次
+  - {reaction: 扩散, by: 2, element: 水, count: 3}
+note: 约 19.5 秒一轮；那维莱特重击衡平推裁是主要伤害，芙宁娜大招靠全队掉血 / 回血叠增伤。
+sources:
+  - https://keqingmains.com/neuvillette/
+  - https://keqingmains.com/furina/
+  - https://keqingmains.com/kazuha/

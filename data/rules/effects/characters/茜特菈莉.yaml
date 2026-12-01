@@ -1,0 +1,79 @@
+# 茜特菈莉：冰辅助，E 召唤伊兹帕帕后台打冰（霜陨风暴），队友触发冻结 / 融化后降低敌人火、水抗性；护盾；1 命给队友按精通加伤。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核；6 命的「秘律之数」GO 写法没能自动转换，写成未建模。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 减抗
+build: {stat: eleMas, er: 1.3}
+actions:
+  skill:
+    - {talent: skill, label: 黑曜星魔伤害}
+    - {talent: skill, label: 霜陨风暴伤害, n: 8}  # 白燧状态下跟随角色的风暴，一轮里约 8 跳（估计）
+  burst:
+    - {talent: burst, label: 冰风暴伤害}
+    - {talent: burst, label: 宿灵之髑伤害}  # 单体只有 1 个宿灵之髑
+effects:
+  - id: citlali_p1_pyro
+    passive: 1
+    target: enemy
+    stat: res
+    element: 火
+    value: 0.2
+    uptime: 0.9  # 冻结 / 融化后 12 秒，融化、冻结队里几乎常驻
+    note: 要求队友触发冻结或融化；不触发这两种反应的队伍会高估
+  - id: citlali_p1_hydro
+    passive: 1
+    target: enemy
+    stat: res
+    element: 水
+    value: 0.2
+    uptime: 0.9
+    note: 同上
+  - id: citlali_p2_skill
+    passive: 2
+    stat: flat_dmg
+    only: {attack: [skill]}
+    from: {stat: eleMas, of: self, ratio: 0.9}  # 霜陨风暴按精通 90% 加伤；黑曜星魔那一下也会被算上（略高估）
+  - id: citlali_p2_burst
+    passive: 2
+    stat: flat_dmg
+    only: {attack: [burst]}
+    from: {stat: eleMas, of: self, ratio: 12.0}
+    hits_cap: 1  # 只加冰风暴那一下
+  - id: citlali_c1
+    cons: 1
+    target: others
+    stat: flat_dmg
+    from: {stat: eleMas, of: owner, ratio: 2.0}
+    hits_cap: 10  # 10 层「星刃」，冻结 / 融化后再加 3 层（没算）
+  - id: citlali_c2
+    cons: 2
+    stat: eleMas
+    value: 125
+    panel: true
+  - id: citlali_c2_others
+    cons: 2
+    target: others
+    stat: eleMas
+    value: 250
+    uptime: 0.9  # 白曜护盾或伊兹帕帕跟随的场上角色
+  - id: citlali_c2_pyro
+    cons: 2
+    target: enemy
+    stat: res
+    element: 火
+    value: 0.2
+    uptime: 0.9
+  - id: citlali_c2_hydro
+    cons: 2
+    target: enemy
+    stat: res
+    element: 水
+    value: 0.2
+    uptime: 0.9
+  - id: citlali_c4
+    cons: 4
+    unmodeled: 宿灵之髑·黑星 1800% 精通的冰伤（每 8 秒一次），没写进 actions
+  - id: citlali_c6
+    cons: 6
+    unmodeled: 「秘律之数」至多 40 点：全队火 / 水伤 +60%、自身伤害 +100%；GO 写法没能自动转换
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Citlali/index.tsx",
+          "Snap.Metadata Avatar/10000107.json", "https://keqingmains.com/citlali/"]

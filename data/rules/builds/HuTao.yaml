@@ -1,0 +1,93 @@
+# 胡桃（HuTao）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: HuTao
+name: 胡桃
+element: 火
+weapon_type: 长柄武器
+status: complete
+game_version: '6.7'
+updated: '2026-11-09'
+roles:
+- 主C
+builds:
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 追忆之注连
+  - pieces: 4
+    sets:
+    - 炽烈的炎之魔女
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  main_stats:
+    sands:
+    - eleMas
+    - hp_
+    goblet:
+    - pyro_dmg_
+    - eleMas
+    - hp_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    eleMas: 0.75
+    hp_: 0.75
+    atk_: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 0.6
+    burst: 0.3
+  weapons:
+    best:
+    - 护摩之杖
+    good:
+    - 赤沙之杖
+    - 峡湾长歌
+    - 匣里灭辰
+er: null
+reference:
+  critRate_:
+    median: 0.75
+    min: 0.75
+    max: 0.75
+    n: 1
+  hp:
+    median: 28000.0
+    min: 28000.0
+    max: 28000.0
+    n: 2
+  eleMas:
+    median: 300.0
+    min: 200.0
+    max: 300.0
+    n: 4
+  critDMG_:
+    median: 1.8
+    min: 1.8
+    max: 1.8
+    n: 3
+links: []
+sources:
+- name: 原神 BWIKI「胡桃/攻略」
+  url: https://wiki.biligame.com/ys/%E8%83%A1%E6%A1%83/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '6.7'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（1 篇：胡桃）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

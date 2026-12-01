@@ -1,0 +1,48 @@
+# 雅珂达：风月兆四星辅助，E 掠影追袭装填秘藏瓶（满辉时装满后间歇发射对应元素的猫猫球），Q 的协调器治疗并按附着元素转化攻击。
+# 自动审核（2026-11-17，按 GO 公式 + 元数据技能文本估覆盖率和命中次数，未经人工复核）：
+# 一轮按 E、Q 各一次；秘藏瓶装满伤害 1 次，满辉时猫猫球约 4 发；协调器 12 秒约 8 次攻击。
+# 猫猫球、协调器的元素按附着元素转化（火 > 水 > 雷 > 冰），月反应队里多半是水，这里写成水。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17", reviewed: "2026-11-17",
+         review_source: 自动审核}
+moonsign: true  # 月兆角色（GO flags.isMoonsign）
+role: 加伤
+actions:
+  skill:
+    - {talent: skill, label: 秘藏瓶装满伤害}
+    - {talent: skill, label: 猫猫球伤害, element: 水, n: 4, moonsign: 2}
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 猫型家用互助协调器伤害, element: 水, n: 8}
+effects:
+  - id: jahoda_p2
+    passive: 2
+    target: team
+    stat: eleMas
+    value: 100
+    uptime: 0.5  # 协调器治疗场上角色（生命值高于 70%）后 6 秒；Q 冷却 18 秒、持续 12 秒
+  - id: jahoda_c6
+    cons: 6
+    target: team
+    moonsign: 2
+    stat: critRate_
+    value: 0.05
+    uptime: 0.8
+    review: draft
+    note: "GO 开关：c6FlaskFull、target.flags.isMoonsign = 1；只加给月兆角色，效果表的接收者条件写不了「月兆角色」，保留草稿"
+  - id: jahoda_c6_2
+    cons: 6
+    target: team
+    moonsign: 2
+    stat: critDMG_
+    value: 0.4
+    uptime: 0.8
+    review: draft
+    note: "GO 开关：c6FlaskFull、target.flags.isMoonsign = 1；只加给月兆角色，效果表的接收者条件写不了「月兆角色」，保留草稿"
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Jahoda/index.tsx"]
+# GO 的伤害段（actions 候选，按需挑选并写命中次数 n）：
+#   charged.aimed: {talent: auto, label: 瞄准射击, type: charged}
+#   charged.fullyAimed: {talent: auto, label: 满蓄力瞄准射击, type: charged}
+#   skill.bombDmg: {talent: skill, label: 烟雾弹伤害}
+#   skill.unfilledDmg: {talent: skill, label: 秘藏瓶未装满伤害}
+#   skill.filledDmg: {talent: skill, label: 秘藏瓶装满伤害}
+#   burst.dmg: {talent: burst, label: 技能伤害}

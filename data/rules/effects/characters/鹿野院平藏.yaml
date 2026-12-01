@@ -1,0 +1,35 @@
+# 鹿野院平藏：站场普攻扩散攒「变格」，满层打正论勠心拳；E 命中给队友精通。
+role: 主C
+actions:
+  skill:  # 满 4 层变格 + 正论的勠心拳（普攻扩散攒层，固有天赋 1）
+    - {talent: skill, label: 技能伤害}
+    - {talent: skill, label: 变格伤害提升, n: 4}  # 每层加攻击力倍率
+    - {talent: skill, label: 正论伤害提升}
+  "skill(hold)":
+    - {talent: skill, label: 技能伤害}
+    - {talent: skill, label: 变格伤害提升, n: 4}
+    - {talent: skill, label: 正论伤害提升}
+  burst: [{talent: burst, label: 不动流·真空弹伤害}]
+effects:
+  - id: heizou_q_iris
+    text: burst
+    unmodeled: 聚风真眼按敌人身上的元素造成对应元素伤害，actions 没法写「被扩散的元素」
+  - id: heizou_p2
+    passive: 2
+    target: others
+    stat: eleMas
+    value: 80
+    uptime: 0.8  # E 命中后 10 秒，E 冷却 10 秒
+  - {id: heizou_c1, cons: 1, note: 登场攻速和 1 层变格，只影响手法节奏}
+  - id: heizou_c6_cr
+    cons: 6
+    stat: critRate_
+    only: {attack: [skill]}
+    value: 0.04
+    stacks: 4
+  - id: heizou_c6_cd
+    cons: 6
+    stat: critDMG_
+    only: {attack: [skill]}
+    value: 0.32  # 有正论时
+sources: ["Snap.Metadata Avatar/10000059.json", "https://keqingmains.com/heizou/"]

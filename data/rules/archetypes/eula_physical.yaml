@@ -1,0 +1,23 @@
+# 优菈物理：雷电将军后台协同 + 超导减物抗，罗莎莉亚加暴击，优菈大招光降之剑叠能量后引爆。
+id: eula_physical
+name: 优菈物理
+reactions: [超导]
+slots:
+  - {any_of: [优菈], role: 主C}
+  - {any_of: [雷电将军, 菲谢尔], role: 副C}
+  - {any_of: [罗莎莉亚, 迪奥娜], role: 减抗}
+  - {any_of: [钟离, 枫原万叶, 班尼特], role: 护盾}
+rotation:
+  - {slot: 1, do: [skill], time: 1.0}
+  - {slot: 3, do: ["skill(hold)"], time: 1.5}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 0, do: [skill, burst, "attack(3)", "skill(hold)", "attack(4)"], time: 9.0, note: 大招期间普攻叠光降之剑能量}
+  - {slot: 1, do: [burst, "attack(3)"], time: 6.0}
+transformative:
+  # 雷电 E 协同 + 冰附着，约 5 次超导；超导减物抗没建模
+  - {reaction: 超导, by: 1, count: 5}
+note: 约 20 秒一轮；光降之剑 7 秒内吸收优菈的普攻和战技层数，结束时引爆物理伤害。
+sources:
+  - https://keqingmains.com/eula/
+  - https://keqingmains.com/raiden/
+  - https://keqingmains.com/rosaria/

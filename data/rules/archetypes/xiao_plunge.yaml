@@ -1,0 +1,27 @@
+# 魈下落：闲云 / 珐露珊提升下落攻击和风伤，魈开大后连续跳跃下落。
+id: xiao_plunge
+name: 魈下落
+reactions: []
+slots:
+  - any_of: [魈]
+    role: 主C
+    needs:  # 魈的输出全靠大招期间，大招期间 E 不产球；1 命或三风充能要求降到 120% 以下（BWIKI 魈攻略·配装、阵容搭配）
+      - {who: 魈, er: 1.25, below_cons: 1, note: 零命双风要 125%~130% 充能才能每轮开大}
+  - {any_of: [闲云, 珐露珊, 班尼特, 砂糖], role: 加伤}
+  - {any_of: [珐露珊, 班尼特, 云堇], role: 减抗}
+  - {any_of: [钟离, 白术, 班尼特], role: 护盾}
+rotation:
+  - {slot: 3, do: ["skill(hold)"], time: 1.5}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  # 下落 = 跳起后在空中按普攻：jump 算一次高空下落伤害（魈效果表），后面的 attack(0.1) 是导出给 BetterGI 的按键，
+  # 伤害上只多算 0.1 秒普攻（约 4% 轮），可以忽略
+  - {slot: 0, do: [skill, skill, burst, jump, "attack(0.1)", jump, "attack(0.1)", jump, "attack(0.1)", jump, "attack(0.1)",
+                   jump, "attack(0.1)", jump, "attack(0.1)", jump, "attack(0.1)", jump, "attack(0.1)", jump, "attack(0.1)",
+                   jump, "attack(0.1)"], time: 12.0, note: 开大后连跳下落 10 次}
+note: 约 18.5 秒一轮；魈的伤害几乎全在大招期间的高空下落，下落伤害写在魈效果表的 jump 动作里。
+sources:
+  - https://wiki.biligame.com/ys/%E9%AD%88/%E6%94%BB%E7%95%A5
+  - https://keqingmains.com/xiao/
+  - https://keqingmains.com/faruzan/
+  - https://keqingmains.com/xianyun/

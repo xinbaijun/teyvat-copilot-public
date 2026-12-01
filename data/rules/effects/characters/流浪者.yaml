@@ -1,0 +1,46 @@
+# 流浪者：风主C，E 后悬空，普攻 / 重击变成空居·不生断 / 刀风界持续输出，结束前放大招。
+# 空居状态的普攻 = 普攻各段倍率 × E 参数表「空居·不生断伤害」（param2，按普攻伤害计），重击 × 「空居·刀风界伤害」（param3）。
+# 引擎的一段只能取一个参数，乘不了两个天赋的参数，这里用 n 近似成 10 级 E 的系数（约 1.54 / 1.43），见 wanderer_kuugo_scale。
+role: 主C
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  attack:  # 空居·不生断一轮三段，约 1.6 秒
+    time: 1.6
+    hits:
+      - {talent: auto, label: 一段伤害, n: 1.54}
+      - {talent: auto, label: 二段伤害, n: 1.54}
+      - {talent: auto, label: 三段伤害, n: 1.54}
+  charge: [{talent: auto, label: 重击伤害, n: 1.43}]  # 空居·刀风界
+  burst: [{talent: burst, label: 技能伤害}]  # 参数表已是 ×5
+effects:
+  - id: wanderer_kuugo_scale
+    text: skill
+    unmodeled: 空居状态的普攻 / 重击倍率要乘 E 的「空居·不生断 / 刀风界伤害」参数，引擎乘不了两个参数，actions 里按 10 级 E 写死成 n，E 等级变化时不准
+  - id: wanderer_p1_pyro
+    passive: 1
+    stat: atk_
+    value: 0.3
+    uptime: 0.5  # 要接触火元素，取决于队伍（常见班尼特 / 托马在队时成立），按一半估
+  - id: wanderer_p1_cryo
+    passive: 1
+    stat: critRate_
+    value: 0.2
+    uptime: 0.5  # 要接触冰元素（莱依拉 / 申鹤等），按一半估
+  - id: wanderer_p2
+    passive: 2
+    unmodeled: 「倾落」空中加速发射 4 枚 35% 攻击力的风矢，概率触发、固定倍率，没法写进 actions
+  - id: wanderer_c1
+    cons: 1
+    unmodeled: 空居状态攻速 +10%、风矢额外 25% 攻击力，引擎没有攻速，风矢本身也没建模
+  - id: wanderer_c2
+    cons: 2
+    stat: burst_dmg_
+    value: 2.0
+    uptime: 0.8  # 空居力差值每点 4%，空居快用完时放大招基本吃满 200%
+  - id: wanderer_c4
+    cons: 4
+    unmodeled: 随机多得一种元素强化，取决于队伍和随机结果
+  - id: wanderer_c6
+    cons: 6
+    unmodeled: 空居·不生断命中时额外一次 40% 的普攻伤害（相当于普攻 ×1.4），并延长空居时间；没有「伤害段倍率乘系数」的效果
+sources: ["Snap.Metadata Avatar/10000075.json", "https://keqingmains.com/wanderer/"]

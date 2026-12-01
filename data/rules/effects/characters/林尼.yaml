@@ -1,0 +1,52 @@
+# 林尼：火弓主C，靠满蓄力的隐具魔术箭（消耗生命值、召唤怪笑猫猫帽）打伤害，对火附着下的敌人增伤。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核。
+# 原型里统一写 attack(秒)（double_pyro），林尼的 attack 按「隐具魔术箭 + 猫猫帽礼花」一组约 2.5 秒折算。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 主C
+actions:
+  attack:
+    time: 2.5
+    hits:
+      - {talent: auto, label: 隐具魔术箭伤害, type: charged}
+      - {talent: auto, label: 礼花术弹伤害, type: charged}  # 怪笑猫猫帽的礼花
+  charge:
+    - {talent: auto, label: 隐具魔术箭伤害, type: charged}
+    - {talent: auto, label: 礼花术弹伤害, type: charged}
+  skill:
+    - {talent: skill, label: 技能伤害, plus: [{param: 2, k: 4}]}  # 清除 4 层隐具余数，每层加一份「技能伤害加成」
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 引爆礼花伤害}
+effects:
+  - id: lyney_p1
+    passive: 1
+    stat: flat_dmg
+    only: {attack: [charged]}
+    from: {stat: atk, of: self, ratio: 0.8}
+    note: 猫猫帽命中时按攻击力 80% 加伤；actions 里每组一顶帽子，按每次重击都吃到算（略高估隐具魔术箭本身）
+  - id: lyney_p2
+    passive: 2
+    stat: all_dmg_
+    value: 0.6
+    uptime: 0.9  # 自己就能挂火
+  - id: lyney_p2_pyro
+    passive: 2
+    unmodeled: 队里每多一个火元素角色再 +20%（至多 100%），按队伍组成变化，没算
+  - id: lyney_c2
+    cons: 2
+    stat: critDMG_
+    value: 0.2
+    stacks: 3
+    uptime: 0.8  # 在场每 2 秒一层，退场清空
+  - id: lyney_c4
+    cons: 4
+    target: enemy
+    stat: res
+    element: 火
+    value: 0.2
+    uptime: 0.8
+  - id: lyney_c6
+    cons: 6
+    unmodeled: 隐具魔术箭额外发射礼花术弹·重奏（礼花术弹 80% 伤害），没写进 actions
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Lyney/index.tsx",
+          "Snap.Metadata Avatar/10000084.json", "https://keqingmains.com/lyney/"]

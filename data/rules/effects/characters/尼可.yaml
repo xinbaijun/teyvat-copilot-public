@@ -1,0 +1,61 @@
+# 尼可：火辅助，E 给全队「虚己之赐」按尼可攻击力加攻（有上限），在场 3 秒后升变为「圣祝之引」再 +300 攻击力；护盾。
+# 大招的「奥迹造影」按场上角色的攻击力和元素造成协同攻击，算场上角色的伤害，引擎没法表达，写成未建模。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核（GO 的 E 加攻带上限的写法没能自动转换，这里手写）。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 加攻
+build: {stat: atk, er: 1.6}
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  burst: [{talent: burst, label: 技能伤害}]
+effects:
+  - id: nicole_e_grace
+    text: skill
+    target: team
+    stat: atk
+    talent: {kind: skill, label: 虚己之赐攻击力加成比例}
+    from: {stat: atk, of: owner, cap: 570}  # 上限按 9 级参数表；天赋等级越高上限越高（没跟着变）
+    check: false  # 倍率和上限都在参数表里（虚己之赐攻击力加成比例 / 上限），文本里没有数
+    uptime: 0.9  # 20 秒，冷却 16 秒
+  - id: nicole_p1
+    passive: 1
+    target: others
+    stat: atk
+    value: 300
+    uptime: 0.8  # 受观测的场上角色在场 3 秒后升变，退场还原
+  - id: nicole_p2
+    passive: 2
+    stat: atk
+    value: 300
+    check: false  # 升变为圣祝之引（+300 攻击力的数写在固有天赋 1 里）
+    uptime: 0.8
+  - id: nicole_q
+    text: burst
+    unmodeled: 「奥迹造影」按场上角色攻击力和元素协同攻击（至多 4 次），算场上角色的伤害，引擎没法表达
+  - id: nicole_c1
+    cons: 1
+    unmodeled: 「奥迹造影·合一」按场上角色攻击力 600% 协同攻击，同上
+  - id: nicole_c2
+    cons: 2
+    target: team
+    stat: atk
+    value: 300
+    uptime: 0.9
+  - id: nicole_c2_shred
+    cons: 2
+    target: enemy
+    stat: res
+    element: swirled  # 按拥有圣祝之引的角色元素降抗；这里近似成队里的火水雷冰
+    value: 0.25
+    uptime: 0.8
+    note: 草、岩、风角色对应的元素抗性也会降低，没算
+  - id: nicole_c4
+    cons: 4
+    target: team
+    stat: flat_dmg
+    from: {stat: atk, of: owner, ratio: 0.7}
+    hits_cap: 8
+  - id: nicole_c6
+    cons: 6
+    unmodeled: 拥有圣祝之引的角色无视敌人 40% 防御力；引擎的效果没有无视防御
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Nicole/index.tsx",
+          "Snap.Metadata Avatar/10000131.json"]

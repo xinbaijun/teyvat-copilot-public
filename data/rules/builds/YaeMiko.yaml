@@ -1,0 +1,248 @@
+# 八重神子（YaeMiko）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: YaeMiko
+name: 八重神子
+element: 雷
+weapon_type: 法器
+status: complete
+game_version: '7.1'
+updated: '2026-11-09'
+roles:
+- 副C
+builds:
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 影中沉凝的幻灭
+  - pieces: 4
+    sets:
+    - 饰金之梦
+  - pieces: 4
+    sets:
+    - 炉火融炼之心
+  main_stats:
+    sands:
+    - atk_
+    - eleMas
+    goblet:
+    - atk_
+    - eleMas
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    atk_: 0.75
+    eleMas: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.3
+    burst: 0.0
+  weapons:
+    best:
+    - 神乐之真意
+    good:
+    - 真语秘匣
+    - 凝雪沉心
+    - 寸心余响
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 黄金剧团
+  - pieces: 4
+    sets:
+    - 饰金之梦
+  - pieces: 2
+    sets:
+    - 如雷的盛怒
+    - 黄金剧团
+    - 流浪大地的乐团
+    - 角斗士的终幕礼
+  main_stats:
+    sands:
+    - atk_
+    - eleMas
+    goblet:
+    - electro_dmg_
+    - atk_
+    - eleMas
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    atk_: 0.75
+    eleMas: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.3
+    skill: 1.0
+    burst: 0.6
+  weapons:
+    best:
+    - 神乐之真意
+    good:
+    - 溢彩心念
+    - 流浪乐章
+    - 纯水流华
+- label: 输出 2
+  sets:
+  - pieces: 4
+    sets:
+    - 黄金剧团
+  - pieces: 2
+    sets:
+    - 如雷的盛怒
+    - 黄金剧团
+    - 角斗士的终幕礼
+  - pieces: 4
+    sets:
+    - 千岩牢固
+  main_stats:
+    sands:
+    - atk_
+    goblet:
+    - electro_dmg_
+    - atk_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    atk_: 0.75
+    eleMas: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.3
+    skill: 1.0
+    burst: 0.6
+  weapons:
+    best:
+    - 神乐之真意
+    good:
+    - 溢彩心念
+    - 流浪乐章
+    - 纯水流华
+- label: 输出 3
+  sets:
+  - pieces: 4
+    sets:
+    - 黄金剧团
+  - pieces: 4
+    sets:
+    - 饰金之梦
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  main_stats:
+    sands:
+    - eleMas
+    goblet:
+    - eleMas
+    - electro_dmg_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    eleMas: 1.0
+    atk_: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.3
+    skill: 1.0
+    burst: 0.6
+  weapons:
+    best:
+    - 千夜浮梦
+    good:
+    - 神乐之真意
+    - 流浪的晚星
+    - 流浪乐章
+- label: 辅助 2
+  sets:
+  - pieces: 4
+    sets:
+    - 乐园遗落之花
+  - pieces: 4
+    sets:
+    - 饰金之梦
+  - pieces: 2
+    sets:
+    - 流浪大地的乐团
+    - 饰金之梦
+  main_stats:
+    sands:
+    - eleMas
+    goblet:
+    - eleMas
+    circlet:
+    - eleMas
+  sub_weights:
+    eleMas: 1.0
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.0
+    burst: 0.0
+  weapons:
+    best:
+    - 千夜浮梦
+    - 寝正月初晴
+    - 祭星者之望
+    good:
+    - 祭礼残章
+    - 流浪的晚星
+    - 魔导绪论
+er:
+  median: 1.3
+  min: 1.3
+  max: 1.3
+  n: 1
+reference:
+  eleMas:
+    median: 240.0
+    min: 80.0
+    max: 900.0
+    n: 16
+  critRate_:
+    median: 0.8
+    min: 0.65
+    max: 0.85
+    n: 17
+  critDMG_:
+    median: 1.8
+    min: 1.3
+    max: 2.1
+    n: 17
+  atk:
+    median: 2300.0
+    min: 1700.0
+    max: 2300.0
+    n: 12
+links: []
+sources:
+- name: 原神 BWIKI「八重神子/攻略」
+  url: https://wiki.biligame.com/ys/%E5%85%AB%E9%87%8D%E7%A5%9E%E5%AD%90/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '7.1'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（11 篇：八重神子、提纳里、桑多涅、梦见月瑞希、米提亚、艾尔海森、莱欧斯利、菲米尼、赛诺、雷电将军、鹿野院平藏）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

@@ -1,0 +1,50 @@
+# 艾尔海森：E 产生琢光镜，普攻转草并触发光幕攻击；精通转光幕和大招增伤。
+role: 主C
+actions:
+  skill: [{talent: skill, label: 突进攻击伤害}]
+  attack:  # 持有 3 枚琢光镜时的一轮普攻（约 3 秒），光幕攻击每 1.6 秒一次 → 约 2 次
+    time: 3.0
+    hits:
+      - {talent: auto, label: 一段伤害, element: 草}
+      - {talent: auto, label: 二段伤害, element: 草}
+      - {talent: auto, label: 三段伤害, element: 草}
+      - {talent: auto, label: 四段伤害, element: 草}
+      - {talent: auto, label: 五段伤害, element: 草}
+      - {talent: skill, label: 3枚光幕攻击伤害, n: 2}  # 倍率已含 *3
+  charge:
+    - {talent: auto, label: 重击伤害, element: 草}
+    - {talent: skill, label: 3枚光幕攻击伤害}
+  burst: [{talent: burst, label: 单次伤害, n: 10}]  # 消耗 3 枚琢光镜，10 次
+effects:
+  - id: alhaitham_p2
+    passive: 2
+    stat: all_dmg_
+    only: {attack: [skill, burst]}  # 光幕和大招；E 的突进伤害也被一起算上（引擎分不出同为战技的段）
+    from: {stat: eleMas, of: self, ratio: 0.001, cap: 1.0}
+  - id: alhaitham_c2
+    cons: 2
+    stat: eleMas
+    value: 50
+    stacks: 4
+    uptime: 0.7  # 每层 8 秒；E + 重击 + 大招后产镜，循环里大多数时间 3~4 层
+  - id: alhaitham_c4_team
+    cons: 4
+    target: others
+    stat: eleMas
+    value: 30
+    stacks: 3  # 大招消耗 3 枚琢光镜
+    uptime: 0.6  # 15 秒
+  - id: alhaitham_c4_self
+    cons: 4
+    unmodeled: 按大招后产生的琢光镜数给自己草伤（每枚 10%），0~5 命消耗 3 枚时产生 0 枚、6 命固定 3 枚；没有按命座组合建模
+  - id: alhaitham_c6_cr
+    cons: 6
+    stat: critRate_
+    value: 0.1
+    uptime: 0.9  # 镜子满时产镜即触发，持续时间可累加
+  - id: alhaitham_c6_cd
+    cons: 6
+    stat: critDMG_
+    value: 0.7
+    uptime: 0.9
+sources: ["Snap.Metadata Avatar/10000078.json", "https://keqingmains.com/alhaitham/"]

@@ -1,0 +1,78 @@
+# 兹白：岩主 C、月兆角色。E 进入「月转时隙」（15 秒，大招 +1.7 秒）：普攻 / 重击转岩、按防御力；积攒「时隙浮光」，
+# 每 70 点放一次灵驹飞踏（两段岩伤，第二段视为月结晶），一次模式至多 4 次。满辉时普攻第四段额外一击视为月结晶。
+# 自动审核（按 GO 公式 + 元数据技能文本估覆盖率和命中次数，未经人工复核）。
+# 出招估计（原型 lunar_crystal，兹白站场约 15 秒）：E 进模式 → Q → 4 轮「普攻 2.5 秒 + 灵驹飞踏」。
+# 浮光：模式内每秒 10 点（约 150）+ 普攻命中每 0.5 秒 5 点（约 100）+ 满辉时队伍月结晶每 4 秒 35 点（约 105），
+# 足够 4 次灵驹飞踏（280 点，gcsim internal/characters/zibai/skill.go 同样的积攒规则）。
+# 按队友元素计的天赋 2 按原型典型队伍写死：另 1 名岩（莉奈娅 / 叶洛亚）、2 名水（哥伦比娅 + 芙宁娜 / 爱诺）。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17", reviewed: "2026-11-17",
+         review_source: 自动审核}
+moonsign: true  # 月兆角色（GO flags.isMoonsign）
+role: 主C
+build: {stat: def}
+actions:
+  # E：第一次进模式（没有伤害），之后 4 次是灵驹飞踏；原型一轮按 5 次 skill，平均每次 0.8 次灵驹飞踏
+  skill:
+    - {talent: skill, label: 灵驹飞踏第一段伤害, n: 0.8}
+    - {talent: skill, label: 灵驹飞踏第二段伤害, reaction: 月结晶, n: 0.8}
+  attack:  # 月转时隙里的普攻（参数在战技表里，按防御力、岩元素），一轮约 2.5 秒
+    time: 2.5
+    hits:
+      - {talent: skill, label: 月转时隙一段伤害, type: normal}
+      - {talent: skill, label: 月转时隙二段伤害, type: normal}
+      - {talent: skill, label: 月转时隙三段伤害, type: normal}
+      - {talent: skill, label: 月转时隙四段伤害, type: normal}
+      - {talent: skill, label: 月转时隙第四段额外伤害, reaction: 月结晶, moonsign: 2}  # 满辉：第四段额外一击
+  burst:
+    - {talent: burst, label: 技能第一段伤害}
+    - {talent: burst, label: 技能第二段伤害, reaction: 月结晶}
+effects:
+  - id: zibai_p1
+    passive: 1
+    stat: lunarcrystallize_directDmgInc
+    from: {stat: def, of: self, ratio: 0.6}
+    # 太阴降：施放 E 或月笼谐奏后 4 秒，灵驹飞踏第二段 +60% 防御力（GO 加在 stride 的 lunarcrystallize_dmgInc）。
+    # 引擎只能按属性加给兹白所有的月结晶直伤：一轮约 9 段（飞踏 4、Q 1、普攻第四段额外 4），飞踏占 4/9，再乘覆盖率 0.9
+    uptime: 0.4
+  - id: zibai_p2
+    passive: 2
+    stat: def_
+    value: 0.15  # 每名其他岩元素角色 15%：按原型里 1 名（莉奈娅 / 叶洛亚）
+  - id: zibai_p2_hydro
+    passive: 2
+    stat: eleMas
+    value: 60
+    stacks: 2  # 每名其他水元素角色 60 点：按原型里 2 名（哥伦比娅 + 芙宁娜 / 夜兰 / 爱诺）
+  - id: zibai_p3
+    passive: 3
+    target: team
+    stat: lunarcrystallize_baseDmg_
+    from: {stat: def, of: owner, ratio: 0.00007, cap: 0.14}  # 每 100 防御力 0.7%，至多 14%
+    check: ["0.7%", "14%"]
+  - id: zibai_c1
+    cons: 1
+    stat: lunarcrystallize_dmg_
+    value: 2.2  # 每次进模式后第一次灵驹飞踏第二段 +220%：一轮 9 段月结晶直伤里的 1 段，按伤害占比约 0.15
+    uptime: 0.15
+  - {id: zibai_c1_strides, cons: 1, note: 立即积攒 100 点浮光、灵驹飞踏上限 5 次：原型按 4 次没加}
+  - id: zibai_c2
+    cons: 2
+    target: team
+    stat: lunarcrystallize_dmg_
+    value: 0.3
+    uptime: 0.75  # 月转时隙 16.7 秒，原型一轮约 22.5 秒
+  - id: zibai_c2_stride
+    cons: 2
+    moonsign: 2
+    stat: lunarcrystallize_directDmgInc
+    from: {stat: def, of: self, ratio: 5.5}  # 满辉：太阴降再 +550% 防御力，同 zibai_p1 按飞踏占比折算
+    uptime: 0.4
+  - {id: zibai_c4, cons: 4, note: 灵驹飞踏后下一次普攻第四段额外一击 ×250%：没算（一轮约 4 次，影响小）}
+  - id: zibai_c6
+    cons: 6
+    stat: lunarcrystallize_specialDmg_
+    value: 0.016
+    stacks: 30  # 消耗全部浮光，超过 70 的部分每点擢升 1.6%：按满 100 点（30 层）
+    uptime: 0.7  # 灵驹飞踏和之后 3 秒，一轮 4 次飞踏
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Zibai/index.tsx",
+          "Snap.Metadata Avatar/10000126.json", "gcsim internal/characters/zibai/skill.go（a284a499b336，浮光积攒）"]

@@ -1,0 +1,121 @@
+# 妮露（Nilou）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Nilou
+name: 妮露
+element: 水
+weapon_type: 单手剑
+status: complete
+game_version: '6.4'
+updated: '2026-11-09'
+roles:
+- 辅助
+builds:
+- label: 辅助
+  sets:
+  - pieces: 2
+    sets:
+    - 千岩牢固
+    - 花海甘露之光
+  - pieces: 2
+    sets:
+    - 千岩牢固
+    - 流浪大地的乐团
+  - pieces: 4
+    sets:
+    - 花海甘露之光
+  main_stats:
+    sands:
+    - hp_
+    goblet:
+    - hp_
+    circlet:
+    - hp_
+  sub_weights:
+    hp_: 1.0
+    eleMas: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.0
+    burst: 0.0
+  weapons:
+    best:
+    - 圣显之钥
+    good:
+    - 船坞长剑
+    - 西福斯的月光
+    - 原木刀
+- label: 输出
+  sets:
+  - pieces: 2
+    sets:
+    - 千岩牢固
+    - 沉沦之心
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  main_stats:
+    sands:
+    - hp_
+    goblet:
+    - hydro_dmg_
+    - hp_
+    circlet:
+    - critRate_
+    - critDMG_
+    - hp_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    hp_: 0.6
+    eleMas: 0.75
+    enerRech_: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 1.0
+  weapons:
+    best:
+    - 圣显之钥
+    good:
+    - 磐岩结绿
+    - 黎明神剑
+    - 狼牙
+  weights_note: 生命值百分比（50000前）按条件词条 ×0.6；生命值百分比（50000后）按条件词条 ×0.6
+er: null
+reference:
+  hp:
+    median: 56500.0
+    min: 50000.0
+    max: 70000.0
+    n: 4
+  eleMas:
+    median: 125.0
+    min: 100.0
+    max: 150.0
+    n: 2
+  critDMG_:
+    median: 2.2
+    min: 2.2
+    max: 2.2
+    n: 1
+links: []
+sources:
+- name: 原神 BWIKI「妮露/攻略」
+  url: https://wiki.biligame.com/ys/%E5%A6%AE%E9%9C%B2/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '6.4'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（3 篇：哥伦比娅、妮露、菈乌玛）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

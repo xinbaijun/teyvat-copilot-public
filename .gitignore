@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/
+data/account/
+data/accounts/
+data/device.json
+*.cookie
+.env
+data/meta/
+data/advice/
+data/bettergi/
+reference/
+data/config.json
+data/config.tmp
+data/rag/
+data/cache/
+
+# 前端（构建产物 src/teyvat_copilot/web/static/ 要提交）
+node_modules/
+frontend/dist-mock/
+
+# 打包产物（packaging/teyvat-copilot.spec）
+/build/
+/dist/
+data/capture_keys/
+# 个人账号的真实游戏截图：只放本地，测试找不到会跳过
+tests/fixtures/inventory_real/
+tests/fixtures/nav/

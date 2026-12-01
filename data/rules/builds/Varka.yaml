@@ -1,0 +1,91 @@
+# 法尔伽（Varka）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Varka
+name: 法尔伽
+element: 风
+weapon_type: 双手剑
+status: complete
+game_version: '7.1'
+updated: '2026-11-09'
+roles:
+- 主C
+builds:
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 风起之日
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  - pieces: 4
+    sets:
+    - 追忆之注连
+  main_stats:
+    sands:
+    - atk_
+    goblet:
+    - atk_
+    - anemo_dmg_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    atk_: 1.0
+    critRate_: 1.0
+    critDMG_: 1.0
+    eleMas: 0.75
+    enerRech_: 0.55
+  weights_source: ReliquaryAffixWeight
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 0.3
+  weapons:
+    best:
+    - 狼的武功歌
+    good:
+    - 螭骨剑
+    - 焚曜千阳
+    - 浪影阔剑
+  weights_note: '元素精通（星扩散）按条件词条 ×0.6；BWIKI 优先级折算为 {''critRate_'': 1.0, ''critDMG_'': 1.0, ''atk_'': 0.75, ''eleMas'': 0.3}，与胡桃表不同时以胡桃表为准'
+er: null
+reference:
+  atk:
+    median: 2350.0
+    min: 2150.0
+    max: 2350.0
+    n: 3
+  critRate_:
+    median: 0.7
+    min: 0.6
+    max: 0.7
+    n: 3
+  critDMG_:
+    median: 2.15
+    min: 2.15
+    max: 2.15
+    n: 3
+links: []
+sources:
+- name: 原神 BWIKI「法尔伽/攻略」
+  url: https://wiki.biligame.com/ys/%E6%B3%95%E5%B0%94%E4%BC%BD/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '7.1'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: Snap.Metadata ReliquaryAffixWeight.json
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 第一套配装的副词条权重
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（1 篇：法尔伽）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

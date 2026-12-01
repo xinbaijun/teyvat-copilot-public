@@ -1,0 +1,14 @@
+# 芭芭拉：治疗，E 歌声之环给当前角色挂水；2 命给当前角色加水伤。
+role: 治疗
+build: {stat: hp, er: 1.2}
+actions:
+  skill: [{talent: skill, label: 水珠伤害}]
+  burst: []  # 大招只有治疗
+effects:
+  - id: barbara_c2
+    cons: 2
+    target: team  # 实际是当前场上角色，站场的人才打伤害，按全队写
+    stat: hydro_dmg_
+    value: 0.15
+    uptime: 0.7  # 歌声之环 15 秒（可延长到 20 秒），2 命冷却约 27 秒
+sources: ["Snap.Metadata Avatar/10000014.json", "https://keqingmains.com/barbara/"]

@@ -1,0 +1,21 @@
+# 凯亚：冰副 C，大招三枚寒冰之棱跟随角色挂冰（永冻 / 融化队）。
+role: 副C
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  burst:
+    - {talent: burst, label: 技能伤害, n: 12}  # 8 秒，三枚冰棱绕身旋转，单体按 12 次命中估
+    - {talent: burst, label: 技能伤害, n: 4, cons: 6}  # 6 命四枚冰棱，按比例多 4 次
+effects:
+  - id: kaeya_c1
+    cons: 1
+    stat: critRate_
+    only: {attack: [normal, charged]}
+    value: 0.15
+    uptime: 0.7  # 敌人身上有冰的时间
+  - id: kaeya_c2
+    cons: 2
+    note: 击败敌人延长大招，单体不触发
+  - id: kaeya_c6
+    cons: 6
+    note: 大招多一枚冰棱（4 枚），已写进 actions.burst；回能不影响伤害
+sources: ["Snap.Metadata Avatar/10000015.json", "https://keqingmains.com/kaeya/"]

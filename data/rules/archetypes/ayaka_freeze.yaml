@@ -1,0 +1,26 @@
+# 神里永冻：水位挂水冻结，冰辅加伤，万叶聚怪扩散冰减抗；绫华 E + 大招打主要伤害。
+id: ayaka_freeze
+name: 神里永冻
+reactions: [冻结, 扩散]
+slots:
+  - {any_of: [神里绫华], role: 主C}
+  - {any_of: [珊瑚宫心海, 莫娜, 夜兰, 芙宁娜], role: 挂元素}
+  - {any_of: [申鹤, 甘雨, 罗莎莉亚], role: 加伤}
+  - {any_of: [枫原万叶, 温迪, 砂糖], role: 减抗}
+rotation:
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 1, do: [skill], time: 1.0}
+  - {slot: 3, do: ["skill(hold)"], time: 1.5, note: 聚怪}
+  - {slot: 0, do: [skill, burst], time: 2.0, note: 霜灭打在聚好的怪上}
+  - {slot: 3, do: [burst], time: 1.5}
+  - {slot: 1, do: [burst, "attack(3)"], time: 4.0}
+  - {slot: 0, do: [dash, "attack(4)", charge], time: 6.5}
+transformative:
+  # 冻结本身没伤害；冰常驻（水被冻结消耗），万叶 E + 大招扩散冰约 4 次
+  - {reaction: 扩散, by: 3, element: 冰, count: 4}
+note: 约 19 秒一轮；水冰冻结控住敌人，绫华 E + 大招打主要伤害，冲刺附冰后普攻收尾。
+sources:
+  - https://keqingmains.com/ayaka/
+  - https://keqingmains.com/shenhe/
+  - https://keqingmains.com/kazuha/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-reactions

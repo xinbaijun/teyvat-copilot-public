@@ -1,0 +1,46 @@
+# 爱可菲：冰辅助，E 的厨艺机关后台发射冻霜芭菲；E / Q 命中后按队里水冰角色数降低敌人水、冰抗性（4 名时 55%）；治疗。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核；固有天赋 2 在 GO 里按队友元素数查表，没能自动转换，这里按全队水冰手写。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 减抗
+build: {stat: atk, er: 1.6}
+actions:
+  skill:
+    - {talent: skill, label: 技能伤害}
+    - {talent: skill, label: 冻霜芭菲伤害, n: 8}  # 低温冷藏模式 20 秒内间歇发射，一轮约 8 发（估计）
+  burst: [{talent: burst, label: 技能伤害}]
+effects:
+  - id: escoffier_p2_cryo
+    passive: 2
+    target: enemy
+    stat: res
+    element: 冰
+    value: 0.55
+    uptime: 0.9  # 命中后 12 秒；E 的芭菲持续命中
+    note: 按队伍 4 名都是水或冰元素角色算；3 / 2 / 1 名时只有 15% / 10% / 5%
+  - id: escoffier_p2_hydro
+    passive: 2
+    target: enemy
+    stat: res
+    element: 水
+    value: 0.55
+    uptime: 0.9
+    note: 同上
+  - id: escoffier_c1
+    cons: 1
+    target: team
+    only: {hit_element: [冰]}
+    stat: critDMG_
+    value: 0.6
+    uptime: 0.8  # E / Q 后 15 秒，要求全队水冰
+  - id: escoffier_c2
+    cons: 2
+    target: others
+    only: {hit_element: [冰]}
+    stat: flat_dmg
+    from: {stat: atk, of: owner, ratio: 2.4}
+    hits_cap: 5  # 5 层「冷煮」
+  - id: escoffier_c6
+    cons: 6
+    unmodeled: 场上角色普攻 / 重击 / 下落命中时追加 500% 攻击力的特级冻霜芭菲（至多 6 次），没写进 actions
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Escoffier/index.tsx",
+          "Snap.Metadata Avatar/10000112.json", "https://keqingmains.com/escoffier/"]

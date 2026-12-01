@@ -1,0 +1,95 @@
+# 诺艾尔（Noelle）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Noelle
+name: 诺艾尔
+element: 岩
+weapon_type: 双手剑
+status: complete
+game_version: '5.4'
+updated: '2026-11-09'
+roles:
+- 主C
+- 治疗
+- 护盾
+builds:
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 华馆梦醒形骸记
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  - pieces: 2
+    sets:
+    - 华馆梦醒形骸记
+    - 悠古的磐岩
+    - 逐影猎人
+  main_stats:
+    sands:
+    - def_
+    goblet:
+    - geo_dmg_
+    - def_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    def_: 0.75
+    enerRech_: 0.5
+    atk_: 0.25
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 0.3
+    burst: 0.6
+  weapons:
+    best:
+    - 赤角石溃杵
+    good:
+    - 螭骨剑
+    - 苇海信标
+    - 白影剑
+er:
+  median: 1.2
+  min: 1.2
+  max: 1.2
+  n: 1
+reference:
+  critRate_:
+    median: 0.5
+    min: 0.5
+    max: 0.5
+    n: 1
+  critDMG_:
+    median: 1.8
+    min: 1.8
+    max: 1.8
+    n: 1
+  def:
+    median: 1700.0
+    min: 1700.0
+    max: 1700.0
+    n: 1
+links: []
+sources:
+- name: 原神 BWIKI「诺艾尔/攻略」
+  url: https://wiki.biligame.com/ys/%E8%AF%BA%E8%89%BE%E5%B0%94/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '5.4'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（1 篇：诺艾尔）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验
+status_note: 人工调整：BWIKI 定位句写的是「多功能型角色，具有护盾、治疗、驻场输出等多种能力」，自动提取只认「是一名 … 角色」里的词，漏了护盾和治疗

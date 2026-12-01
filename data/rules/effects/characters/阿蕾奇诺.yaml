@@ -1,0 +1,54 @@
+# 阿蕾奇诺：火主C，E 挂血偿勒令、重击回收拿生命之契，生命之契 ≥ 30% 时普攻火附魔并按攻击力 × 生命之契加伤（红死之宴）。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核：覆盖率、出招和命中次数按一轮约 19 秒（原型 arlecchino_vape）定。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 主C
+actions:
+  skill:
+    - {talent: skill, label: 尖刺伤害}
+    - {talent: skill, label: 切斩伤害}
+    - {talent: skill, label: 血偿勒令伤害, n: 2}  # 血偿勒令 30 秒内每 5 秒一跳、至多 2 次，通常重击回收前打出
+  burst: [{talent: burst, label: 技能伤害}]
+effects:
+  - id: arlecchino_masque
+    text: auto
+    stat: flat_dmg
+    only: {attack: [normal]}
+    talent: {kind: auto, label: 红死之宴提升}
+    from: {stat: atk, of: self, k: 1.45}  # 加伤 = 攻击力 × 倍率 × 生命之契百分比；收满一次 E 的 145%
+    uptime: 0.9  # 重击回收后整轮普攻都在红死之宴里
+  - id: arlecchino_infusion
+    text: auto
+    stat: infusion
+    element: 火
+    check: false  # 附魔没有数值；生命之契 ≥ 30% 时普攻转火
+  - id: arlecchino_p3
+    passive: 3
+    stat: pyro_dmg_
+    value: 0.4  # 战斗状态下常驻
+  - id: arlecchino_c1
+    cons: 1
+    stat: flat_dmg
+    only: {attack: [normal]}
+    from: {stat: atk, of: self, ratio: 1.0, k: 1.45}  # 红死之宴提升再提高 100%（攻击力 × 生命之契百分比）
+    check: ["100%"]
+    uptime: 0.9
+  - id: arlecchino_c2
+    cons: 2
+    unmodeled: 回收血偿勒令·结时的 900% 攻击力火伤（每 10 秒一次），需要在 actions 里按回收次数写，暂未计入
+  - id: arlecchino_c6_normal
+    cons: 6
+    stat: [critRate_]
+    only: {attack: [normal, burst]}
+    value: 0.1
+    uptime: 0.9  # E 后 20 秒，循环约 19 秒
+  - id: arlecchino_c6_cd
+    cons: 6
+    stat: critDMG_
+    only: {attack: [normal, burst]}
+    value: 0.7
+    uptime: 0.9
+  - id: arlecchino_c6_burst
+    cons: 6
+    unmodeled: 大招按攻击力 × 生命之契百分比 × 700% 加伤，GO 的写法没能自动转换
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Arlecchino/index.tsx",
+          "Snap.Metadata Avatar/10000096.json", "https://keqingmains.com/arlecchino/"]

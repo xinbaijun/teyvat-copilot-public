@@ -1,0 +1,47 @@
+{
+  "kind": "stygian",
+  "schedule_id": 3,
+  "start": "2026-11-01 04:00",
+  "end": "2026-12-01 03:59",
+  "fetched_at": "2026-11-11 10:49",
+  "data": {
+    "schedule": {
+      "schedule_id": "3", "start_time": "1793476800", "end_time": "1796068799",
+      "start_date_time": {"year": 2026, "month": 11, "day": 1, "hour": 4, "minute": 0, "second": 0},
+      "end_date_time": {"year": 2026, "month": 12, "day": 1, "hour": 3, "minute": 59, "second": 59},
+      "is_valid": true, "name": "假的一期"
+    },
+    "single": {
+      "best": {"difficulty": 5, "second": 200, "icon": "UI_LeyLineChallenge_Medal_5"},
+      "challenge": [
+        {
+          "name": "第一关", "second": 90,
+          "teams": [
+            {"avatar_id": 1, "name": "火C", "element": "Pyro", "image": "", "level": 90, "rarity": 5, "rank": 0},
+            {"avatar_id": 3, "name": "水辅", "element": "Hydro", "image": "", "level": 90, "rarity": 5, "rank": 1},
+            {"avatar_id": 4, "name": "岩盾", "element": "Geo", "image": "", "level": 90, "rarity": 5, "rank": 0},
+            {"avatar_id": 5, "name": "奶妈", "element": "Hydro", "image": "", "level": 90, "rarity": 5, "rank": 2}
+          ],
+          "best_avatar": [{"avatar_id": 1, "side_icon": "", "dps": "250000", "type": 1}],
+          "monster": {"monster_id": 29000101, "name": "冰首领", "level": 100, "icon": "",
+                      "desc": ["首领会周期性召唤冰柱。"],
+                      "tags": [{"type": 1, "desc": "受到{SPRITE_PRESET#11003}伤害提高"}]}
+        }
+      ],
+      "has_data": true
+    },
+    "mp": {
+      "best": {"difficulty": 3, "second": 300, "icon": ""},
+      "challenge": [
+        {
+          "name": "第一关", "second": 150,
+          "teams": [{"avatar_id": 2, "name": "冰C", "element": "Cryo", "image": "", "level": 90, "rarity": 5, "rank": 0}],
+          "best_avatar": [],
+          "monster": {"monster_id": 29000101, "name": "冰首领", "level": 90, "icon": "", "desc": [], "tags": []}
+        }
+      ],
+      "has_data": true
+    },
+    "blings": []
+  }
+}

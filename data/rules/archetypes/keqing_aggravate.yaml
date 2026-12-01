@@ -1,0 +1,20 @@
+# 刻晴超激化：草位挂草保持激化，菲谢尔奥兹后台出雷，刻晴雷附魔普攻 + 重击打超激化。
+id: keqing_aggravate
+name: 刻晴超激化
+reactions: [超激化]
+slots:
+  - {any_of: [刻晴], role: 主C, reactions: {超激化: 0.45}}  # 附魔普攻按标准 ICD（3 段 / 2.5 秒）挂雷，E/Q 段较多，约 45% 能吃激化
+  - {any_of: [纳西妲, 白术, 柯莱], role: 挂元素}
+  - {any_of: [菲谢尔, 北斗, 久岐忍], role: 副C, reactions: {超激化: 0.5}}  # 奥兹约 1 秒一发、ICD 内一半挂雷
+  - {any_of: [枫原万叶, 钟离, 白术], role: 减抗}
+rotation:
+  - {slot: 1, do: ["skill(hold)", burst], time: 3.0}
+  - {slot: 2, do: [skill], time: 1.0, note: 召唤奥兹}
+  - {slot: 3, do: ["skill(hold)", burst], time: 2.5}
+  - {slot: 0, do: [skill, burst, "attack(1)", charge, "attack(1)", charge, "attack(1)", charge,
+                   "attack(1)", charge, skill], time: 11.5, note: E 瞬移后开大，两段普攻接重击循环，最后再 E（一次 skill 记为投雷楔 + 瞬移斩）, procs: {1: 6}}
+note: 约 18 秒一轮；激化草附着由纳西妲维持，刻晴普攻 + 重击打超激化，奥兹后台补雷。
+sources:
+  - https://keqingmains.com/keqing/
+  - https://keqingmains.com/fischl/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-reactions

@@ -1,0 +1,241 @@
+/* ============ tokens.css ============
+ * 全部色值来自 docs/design/DESIGN_SYSTEM_PROMPT.md §2.3，对比度和色盲校验见 §2.4 / §2.5。
+ * 不要凭感觉改色值；要改先按 §2.6 重算。组件里只引用这些变量，不写 hex。
+ */
+:root {
+  color-scheme: light;
+
+  /* ---- 中性 ---- */
+  --bg:              #F6F5F2;
+  --surface:         #FFFFFF;
+  --surface-sunken:  #EFEDE8;
+  --surface-raised:  #FFFFFF;
+  --surface-hover:   #F1EFEA;
+  --border:          #D9D6CF;
+  --border-strong:   #8A8F9A;
+  --text:            #1C1E23;
+  --text-2:          #545A66;
+  --text-3:          #636977;
+  --overlay:         rgb(20 22 28 / 0.40);
+
+  /* ---- 主色：星夜靛 ---- */
+  --primary:         #3D4DB7;
+  --primary-hover:   #33419E;
+  --primary-active:  #2B3786;
+  --on-primary:      #FFFFFF;
+  --primary-tint:    #E9EBFA;
+  --focus-ring:      #3D4DB7;
+
+  /* ---- 语义状态 ---- */
+  --success-fg: #17723A;  --success-tint: #E3F3E7;
+  --warning-fg: #8A5A00;  --warning-tint: #FBF0D9;
+  --danger-fg:  #C4271F;  --danger-tint:  #FCE9E7;
+  --info-fg:    #1D68A8;  --info-tint:    #E4EFF9;
+
+  /* ---- 元素七色（顺序固定：火 水 风 雷 草 冰 岩） ---- */
+  --pyro-fg:    #BF3F0B;  --pyro-tint:    #FCEBE3;  --pyro-mark:    #D9531E;
+  --hydro-fg:   #1D63C4;  --hydro-tint:   #E6EFFC;  --hydro-mark:   #2A73D9;
+  --anemo-fg:   #0E7564;  --anemo-tint:   #E2F4EF;  --anemo-mark:   #11977E;
+  --electro-fg: #7C3AC9;  --electro-tint: #F1E8FC;  --electro-mark: #8E4FE0;
+  --dendro-fg:  #47740B;  --dendro-tint:  #EBF3DC;  --dendro-mark:  #5E9415;
+  --cryo-fg:    #0A6F84;  --cryo-tint:    #E0F2F6;  --cryo-mark:    #1590AE;
+  --geo-fg:     #935C00;  --geo-tint:     #F8EEDB;  --geo-mark:     #C08100;
+  --physical-fg:#545A66;  --physical-tint:#EEEFF1;  --physical-mark:#8A8F9A;
+
+  /* ---- 星级色 ---- */
+  --star5-fg: #A35700;  --star5-tint: #FBF0E0;  --star5-mark: #C47800;
+  --star4-fg: #7B3FC0;  --star4-tint: #F2EAFB;  --star4-mark: #7238C0;
+  --star3-fg: #2C68B0;  --star3-tint: #E6EEF9;  --star3-mark: #3F8DD6;
+  --star2-fg: #2C7652;  --star2-tint: #E4F2EA;
+  --star1-fg: #636977;  --star1-tint: #EEEFF1;
+
+  /* ---- 图表 ---- */
+  --chart-grid:      #E6E4DE;
+  --chart-axis:      #8A8F9A;
+  --chart-series:    #3D4DB7;
+  --chart-pos:       #3D4DB7;
+  --chart-neg:       #B5562B;
+  --chart-mid:       #C9C7C1;
+  --chart-predicted: #8A8F9A;
+
+  /* ---- 装饰（§6，只在指定位置使用） ---- */
+  --accent-gold:     #9C7A2E;
+
+  /* ---- 阴影（亮色） ---- */
+  --shadow-1: 0 1px 2px rgb(20 22 28 / 0.06), 0 0 0 1px rgb(20 22 28 / 0.07);
+  --shadow-2: 0 4px 12px rgb(20 22 28 / 0.10), 0 0 0 1px rgb(20 22 28 / 0.05);
+  --shadow-3: 0 12px 32px rgb(20 22 28 / 0.16), 0 0 0 1px rgb(20 22 28 / 0.06);
+
+  /* ---- 字体（§3.2，不加载任何 Web 字体） ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB",
+               "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC",
+               "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+  --font-mono: "SF Mono", "Cascadia Mono", "Cascadia Code", Consolas, "JetBrains Mono",
+               "Noto Sans Mono CJK SC", monospace;
+
+  /* ---- 字号阶梯（§3.3） ---- */
+  --fs-caption: 12px; --lh-caption: 20px;
+  --fs-body: 14px;    --lh-body: 22px;
+  --fs-subtitle: 16px;--lh-subtitle: 24px;
+  --fs-title: 20px;   --lh-title: 28px;
+  --fs-page: 24px;    --lh-page: 32px;
+  --fs-metric: 32px;  --lh-metric: 40px;
+  --fs-hero: 40px;    --lh-hero: 48px;
+  --fw-regular: 400;  --fw-strong: 600;
+
+  /* ---- 间距（§4.1） ---- */
+  --space-0: 0;     --space-1: 2px;   --space-2: 4px;   --space-3: 8px;
+  --space-4: 12px;  --space-5: 16px;  --space-6: 20px;  --space-7: 24px;
+  --space-8: 32px;  --space-9: 40px;  --space-10: 48px; --space-11: 64px;
+
+  /* ---- 布局（§4.2） ---- */
+  --sidebar-w: 232px;
+  --sidebar-w-collapsed: 64px;
+  --topbar-h: 56px;
+  --content-max: 1440px;
+  --row-h: 36px;
+
+  /* ---- 圆角（§4.3） ---- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* ---- 层级（§4.4） ---- */
+  --z-nav: 100; --z-topbar: 200; --z-popover: 300; --z-banner: 400; --z-dialog: 500; --z-toast: 600;
+
+  /* ---- 动效（§4.5） ---- */
+  --dur-instant: 100ms;
+  --dur-fast:    150ms;
+  --dur-normal:  200ms;
+  --dur-slow:    300ms;
+  --ease-standard:   cubic-bezier(0.33, 0, 0.67, 1);
+  --ease-decelerate: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.9, 0.1, 1, 0.2);
+}
+
+:root[data-density="compact"] { --row-h: 32px; }
+
+/* 1) 跟随系统：系统是暗色、且用户没有手动选亮色 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg:              #111318;
+    --surface:         #1A1D24;
+    --surface-sunken:  #15171D;
+    --surface-raised:  #22262F;
+    --surface-hover:   #20242C;
+    --border:          #2E333D;
+    --border-strong:   #6E7480;
+    --text:            #E7E9EE;
+    --text-2:          #AEB4C0;
+    --text-3:          #8D93A0;
+    --overlay:         rgb(0 0 0 / 0.55);
+
+    --primary:         #9AA6FF;
+    --primary-hover:   #B3BCFF;
+    --primary-active:  #8391F5;
+    --on-primary:      #12142A;
+    --primary-tint:    #232A55;
+    --focus-ring:      #9AA6FF;
+
+    --success-fg: #56C271;  --success-tint: #163A22;
+    --warning-fg: #E0B243;  --warning-tint: #3A2E10;
+    --danger-fg:  #FF7F73;  --danger-tint:  #45201D;
+    --info-fg:    #6CB4F5;  --info-tint:    #152E47;
+
+    --pyro-fg:    #FF8D66;  --pyro-tint:    #3A1F17;  --pyro-mark:    #E8643A;
+    --hydro-fg:   #5CAEFF;  --hydro-tint:   #16284A;  --hydro-mark:   #3D8FE6;
+    --anemo-fg:   #4CD4B4;  --anemo-tint:   #12332D;  --anemo-mark:   #1FA88A;
+    --electro-fg: #C59BFF;  --electro-tint: #2A1D45;  --electro-mark: #A06EF0;
+    --dendro-fg:  #9ACD4C;  --dendro-tint:  #233314;  --dendro-mark:  #6FA329;
+    --cryo-fg:    #7ED8E8;  --cryo-tint:    #12313A;  --cryo-mark:    #2A9FB8;
+    --geo-fg:     #F0B54A;  --geo-tint:     #362A12;  --geo-mark:     #BE8517;
+    --physical-fg:#AEB4C0;  --physical-tint:#2A2D33;  --physical-mark:#6E7480;
+
+    --star5-fg: #F2AE4B;  --star5-tint: #3A2A12;  --star5-mark: #BD8210;
+    --star4-fg: #C39BFF;  --star4-tint: #2C1F45;  --star4-mark: #A076EE;
+    --star3-fg: #7DB0F0;  --star3-tint: #172A45;  --star3-mark: #2E70BE;
+    --star2-fg: #6CCB94;  --star2-tint: #15322A;
+    --star1-fg: #A3A9B5;  --star1-tint: #2A2D33;
+
+    --chart-grid:      #2A2E37;
+    --chart-axis:      #6E7480;
+    --chart-series:    #9AA6FF;
+    --chart-pos:       #8C98F5;
+    --chart-neg:       #E07A4F;
+    --chart-mid:       #3A3F4A;
+    --chart-predicted: #6E7480;
+
+    --accent-gold:     #D9B65E;
+
+    --shadow-1: 0 0 0 1px rgb(255 255 255 / 0.06);
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.08);
+    --shadow-3: 0 16px 40px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.10);
+  }
+}
+
+/* 2) 用户手动选暗色 */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg:              #111318;
+    --surface:         #1A1D24;
+    --surface-sunken:  #15171D;
+    --surface-raised:  #22262F;
+    --surface-hover:   #20242C;
+    --border:          #2E333D;
+    --border-strong:   #6E7480;
+    --text:            #E7E9EE;
+    --text-2:          #AEB4C0;
+    --text-3:          #8D93A0;
+    --overlay:         rgb(0 0 0 / 0.55);
+
+    --primary:         #9AA6FF;
+    --primary-hover:   #B3BCFF;
+    --primary-active:  #8391F5;
+    --on-primary:      #12142A;
+    --primary-tint:    #232A55;
+    --focus-ring:      #9AA6FF;
+
+    --success-fg: #56C271;  --success-tint: #163A22;
+    --warning-fg: #E0B243;  --warning-tint: #3A2E10;
+    --danger-fg:  #FF7F73;  --danger-tint:  #45201D;
+    --info-fg:    #6CB4F5;  --info-tint:    #152E47;
+
+    --pyro-fg:    #FF8D66;  --pyro-tint:    #3A1F17;  --pyro-mark:    #E8643A;
+    --hydro-fg:   #5CAEFF;  --hydro-tint:   #16284A;  --hydro-mark:   #3D8FE6;
+    --anemo-fg:   #4CD4B4;  --anemo-tint:   #12332D;  --anemo-mark:   #1FA88A;
+    --electro-fg: #C59BFF;  --electro-tint: #2A1D45;  --electro-mark: #A06EF0;
+    --dendro-fg:  #9ACD4C;  --dendro-tint:  #233314;  --dendro-mark:  #6FA329;
+    --cryo-fg:    #7ED8E8;  --cryo-tint:    #12313A;  --cryo-mark:    #2A9FB8;
+    --geo-fg:     #F0B54A;  --geo-tint:     #362A12;  --geo-mark:     #BE8517;
+    --physical-fg:#AEB4C0;  --physical-tint:#2A2D33;  --physical-mark:#6E7480;
+
+    --star5-fg: #F2AE4B;  --star5-tint: #3A2A12;  --star5-mark: #BD8210;
+    --star4-fg: #C39BFF;  --star4-tint: #2C1F45;  --star4-mark: #A076EE;
+    --star3-fg: #7DB0F0;  --star3-tint: #172A45;  --star3-mark: #2E70BE;
+    --star2-fg: #6CCB94;  --star2-tint: #15322A;
+    --star1-fg: #A3A9B5;  --star1-tint: #2A2D33;
+
+    --chart-grid:      #2A2E37;
+    --chart-axis:      #6E7480;
+    --chart-series:    #9AA6FF;
+    --chart-pos:       #8C98F5;
+    --chart-neg:       #E07A4F;
+    --chart-mid:       #3A3F4A;
+    --chart-predicted: #6E7480;
+
+    --accent-gold:     #D9B65E;
+
+    --shadow-1: 0 0 0 1px rgb(255 255 255 / 0.06);
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.08);
+    --shadow-3: 0 16px 40px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-instant: 0ms; --dur-fast: 0ms; --dur-normal: 0ms; --dur-slow: 0ms; }
+  *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; scroll-behavior: auto !important; }
+}

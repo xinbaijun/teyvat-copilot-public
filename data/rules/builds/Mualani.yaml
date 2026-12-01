@@ -1,0 +1,116 @@
+# 玛拉妮（Mualani）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Mualani
+name: 玛拉妮
+element: 水
+weapon_type: 法器
+status: complete
+game_version: '6.7'
+updated: '2026-11-09'
+roles:
+- 主C
+builds:
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 黑曜秘典
+  main_stats:
+    sands:
+    - hp_
+    - eleMas
+    goblet:
+    - hydro_dmg_
+    - hp_
+    - eleMas
+    circlet:
+    - critDMG_
+    - critRate_
+    - eleMas
+    - hp_
+  sub_weights:
+    critDMG_: 1.0
+    critRate_: 1.0
+    hp_: 0.75
+    eleMas: 0.75
+    enerRech_: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 0.6
+  weapons:
+    best:
+    - 冲浪时光
+    good:
+    - 遗祀玉珑
+    - 真语秘匣
+    - 木棉之环
+- label: 输出 2
+  sets:
+  - pieces: 4
+    sets:
+    - 黑曜秘典
+  main_stats:
+    sands:
+    - hp_
+    goblet:
+    - hydro_dmg_
+    - hp_
+    circlet:
+    - critDMG_
+    - critRate_
+    - hp_
+  sub_weights:
+    critDMG_: 1.0
+    critRate_: 1.0
+    hp_: 0.75
+    enerRech_: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 0.6
+  weapons:
+    best:
+    - 冲浪时光
+    good:
+    - 真语秘匣
+    - 木棉之环
+    - 苍纹角杯
+er: null
+reference:
+  hp:
+    median: 35000.0
+    min: 35000.0
+    max: 35000.0
+    n: 1
+  critRate_:
+    median: 0.5
+    min: 0.5
+    max: 0.5
+    n: 1
+  critDMG_:
+    median: 1.8
+    min: 1.8
+    max: 1.8
+    n: 1
+links: []
+sources:
+- name: 原神 BWIKI「玛拉妮/攻略」
+  url: https://wiki.biligame.com/ys/%E7%8E%9B%E6%8B%89%E5%A6%AE/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '6.7'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（1 篇：玛拉妮）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

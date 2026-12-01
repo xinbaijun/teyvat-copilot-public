@@ -1,0 +1,22 @@
+# 物理超导：冰位 + 雷位打超导降低物理抗性，雷泽站场物理普攻。
+id: physical_superconduct
+name: 物理超导（雷泽）
+reactions: [超导]
+slots:
+  - {any_of: [雷泽], role: 主C}
+  - {any_of: [罗莎莉亚, 迪奥娜, 凯亚], role: 减抗}
+  - {any_of: [菲谢尔, 北斗], role: 副C}
+  - {any_of: [班尼特, 钟离, 九条裟罗], role: 加攻}
+rotation:
+  - {slot: 3, do: [burst, skill], time: 2.0}
+  - {slot: 2, do: [skill], time: 1.0, note: 奥兹后台挂雷}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 0, do: [skill, burst, "attack(9)", "skill(hold)"], time: 12.0}
+transformative:
+  # 冰位技能 / 大招挂冰、奥兹挂雷，雷泽大招的雷也会触发；约 5 次超导（超导减物抗 40% 引擎没建模）
+  - {reaction: 超导, by: 2, count: 5}
+note: 约 17.5 秒一轮；超导减物理抗性是这队的核心增益，当前引擎没有按反应减抗，物理伤害会偏低。
+sources:
+  - https://keqingmains.com/razor/
+  - https://keqingmains.com/rosaria/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions

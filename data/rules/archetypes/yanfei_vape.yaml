@@ -1,0 +1,21 @@
+# 烟绯蒸发：行秋 / 夜兰后台挂水，班尼特加攻，烟绯一段普攻接重击打反向蒸发。
+id: yanfei_vape
+name: 烟绯蒸发
+reactions: [蒸发]
+slots:
+  - {any_of: [烟绯], role: 主C, reactions: {蒸发: 0.5}}  # 重击约 2 秒一发，剑雨 1 秒一次挂水，ICD 下约一半能蒸发
+  - {any_of: [行秋, 夜兰], role: 副C}
+  - {any_of: [班尼特], role: 加攻}
+  - {any_of: [枫原万叶, 钟离, 砂糖], role: 减抗}
+rotation:
+  - {slot: 3, do: ["skill(hold)", burst], time: 2.5}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: [burst, skill], time: 2.0}
+  - {slot: 0, do: [skill, burst, "attack(0.4)", charge, "attack(0.4)", charge, "attack(0.4)", charge,
+                   "attack(0.4)", charge, "attack(0.4)", charge, "attack(0.4)", charge], time: 10.5,
+     note: E/Q 叠丹火印，一段普攻接重击循环 6 次, procs: {1: 6}}
+note: 约 17.5 秒一轮；剑雨挂水，烟绯带丹火印的重击打反向蒸发（火打水 1.5 倍）。
+sources:
+  - https://keqingmains.com/yanfei/
+  - https://keqingmains.com/xingqiu/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-gauge-theory

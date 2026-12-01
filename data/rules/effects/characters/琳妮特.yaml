@@ -1,0 +1,42 @@
+# 琳妮特：GO 自动转换的草稿
+# 由 tc meta effects 从 Genshin Optimizer 转换（MIT License, Copyright (c) 2020-present frzyc）；review: draft 的条目不参与计算，
+# 人工确认覆盖率 / 条件后去掉 review。actions（出招和命中次数）GO 没有，要人工写，候选伤害段在文件末尾。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17"}
+review: draft  # 整份是草稿（没有出招、覆盖率没定），不参与计算；审核完删掉这一行
+role: 主C  # 按培养方向（主C、辅助）和给队友的效果推断
+effects:
+  - id: lynette_p1
+    passive: 1
+    unmodeled: "teamBuff.atk_ 没能自动转换（GO：greaterEq(input.asc, 1, equal(condA1AfterBurst, 'on', subscript(tally.ele, [...….passive1.）"
+  - id: lynette_p2
+    passive: 2
+    stat: burst_dmg_
+    value: 0.15
+    uptime: 0.8
+    review: draft
+    note: GO 开关：burstAbsorb；覆盖率是草稿默认值，审核后改成实际覆盖率并去掉 review
+  - id: lynette_c6
+    cons: 6
+    stat: anemo_dmg_
+    value: 0.2
+    uptime: 0.8
+    review: draft
+    note: GO 开关：c6AfterThrust；覆盖率是草稿默认值，审核后改成实际覆盖率并去掉 review
+  - id: lynette_c6_2
+    cons: 6
+    stat: infusion
+    element: 风
+    uptime: 0.8
+    check: false
+    review: draft
+    note: GO 开关：c6AfterThrust；覆盖率是草稿默认值，审核后改成实际覆盖率并去掉 review
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Lynette/index.tsx"]
+# GO 的伤害段（actions 候选，按需挑选并写命中次数 n）：
+#   charged.dmg1: {talent: auto, param: 6, type: charged}
+#   charged.dmg2: {talent: auto, param: 7, type: charged}
+#   skill.thrustDmg: {talent: skill, label: 谜影突刺伤害}
+#   skill.bladeDmg: {talent: skill, label: 流涌之刃伤害}
+#   burst.dmg: {talent: burst, label: 技能伤害}
+#   burst.boxDmg: {talent: burst, label: 惊奇猫猫盒伤害}
+# 没能自动转换的 GO 公式：
+#   teamBuff.atk_：greaterEq(input.asc, 1, equal(condA1AfterBurst, 'on', subscript(tally.ele, [...….passive1.atk_])))（[...dm.passive1.atk_]）

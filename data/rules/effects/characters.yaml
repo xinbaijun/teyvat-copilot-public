@@ -1,0 +1,49 @@
+# 少数角色的补充规则（P1a/P1b 只用到这几项，P1c 再扩成完整效果表）。
+# 字段：
+#   infusion: true        普攻 / 重击按角色元素算（元素附魔，比如胡桃 E 期间）；法器和弓的蓄力射击不用写
+#   weights: {auto, skill, burst}   代表伤害里普攻 / 战技 / 爆发的权重，默认都是 1
+#   scaling: hp|atk|def|eleMas      覆盖从技能数据推出来的缩放属性
+#   buffs: 自身转模增益，按技能参数取值：
+#     - {stat: atk, from: hp, talent: skill, label: 攻击力提高, cap_base: 4.0}
+#       攻击力 += 生命值上限 × 战技「攻击力提高」那一行的倍率，最多 cap_base × 基础攻击力
+#   innate: {eleMas: 100}  元数据（Snap BaseValue 只有生命 / 攻击 / 防御）里没有、角色自带的固有属性，
+#       算进 stats.character_base，和突破属性同等对待（面板、代表伤害、队伍循环都含）
+# 每条写 sources。
+characters:
+  胡桃:
+    infusion: true
+    weights: {auto: 1, skill: 0, burst: 0.3}
+    buffs:
+      - {stat: atk, from: hp, talent: skill, label: 攻击力提高, cap_base: 4.0}
+    sources: ["Snap.Metadata Avatar/10000046.json 蝶引来生：攻击力提高基于生命值上限，不超过基础攻击力的 400%"]
+  雷电将军:
+    weights: {auto: 0, skill: 0.3, burst: 1}
+    sources: ["主要伤害来自梦想一刀和梦想一心期间的攻击，见 https://keqingmains.com/raiden/"]
+  甘雨:
+    weights: {auto: 1, skill: 0.2, burst: 0.5}
+    sources: ["霜华矢为主要伤害，见 https://keqingmains.com/ganyu/"]
+  纳西妲:
+    weights: {auto: 0, skill: 1, burst: 0}
+    sources: ["灭净三业为主要伤害，见 https://keqingmains.com/nahida/"]
+  香菱:
+    weights: {auto: 0, skill: 0.3, burst: 1}
+    sources: ["旋火轮为主要伤害，见 https://keqingmains.com/xiangling/"]
+  魈:
+    infusion: true
+    weights: {auto: 1, skill: 0.2, burst: 0}
+    sources: ["靖妖傩舞期间普攻、下落攻击转为风元素伤害（Snap.Metadata Avatar/10000026.json）"]
+  神里绫华:
+    infusion: true
+    weights: {auto: 0.5, skill: 0.5, burst: 1}
+    sources: ["冲刺后普攻、重击转为冰元素伤害（固有天赋「天罪国罪镇词」），见 https://keqingmains.com/ayaka/"]
+  荒泷一斗:
+    infusion: true
+    scaling: def
+    weights: {auto: 1, skill: 0.2, burst: 0}
+    buffs:
+      - {stat: atk, from: def, talent: burst, label: 攻击力提高}
+    sources: ["怒目鬼王期间普攻转为岩元素伤害，攻击力基于防御力提高（Snap.Metadata Avatar/10000057.json）"]
+  米提亚:
+    innate: {eleMas: 100}
+    sources: ["米游社面板实测：Lv1、0 突破、0 命、学徒笔记的米提亚元素精通比装备算出的多 100（247 / 147），固有天赋和命座文本里没有常驻精通；",
+              "资料站属性表把这 100 点列成角色额外属性（Bonus EM），Snap.Metadata BaseValue 不带这一项"]

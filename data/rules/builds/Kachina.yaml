@@ -1,0 +1,64 @@
+# 卡齐娜（Kachina）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Kachina
+name: 卡齐娜
+element: 岩
+weapon_type: 长柄武器
+status: complete
+game_version: '6.3'
+updated: '2026-11-09'
+roles:
+- 主C
+- 副C
+builds:
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 烬城勇者绘卷
+  main_stats:
+    sands:
+    - def_
+    - enerRech_
+    goblet:
+    - geo_dmg_
+    - def_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    def_: 0.75
+    enerRech_: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 1.0
+  weapons:
+    best:
+    - 西风长枪
+    - 虹的行迹
+    - 决斗之枪
+    good:
+    - 赤沙之杖
+    - 赤月之形
+    - 「渔获」
+er: null
+reference: {}
+links: []
+sources:
+- name: 原神 BWIKI「卡齐娜/攻略」
+  url: https://wiki.biligame.com/ys/%E5%8D%A1%E9%BD%90%E5%A8%9C/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '6.3'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

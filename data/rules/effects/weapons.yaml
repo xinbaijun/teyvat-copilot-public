@@ -1,0 +1,220 @@
+# 武器特效（P1c）。数值按精炼 1~5 写成列表，tests/test_effects.py（calc/check_effects.py）逐个和
+# Snap.Metadata Weapon.json 的 Affix.Descriptions 比对。字段同 characters/ 下的 effects（见 calc/effects.py 模块说明）。
+# 条件触发的按「深渊单体 / 少量敌人、主 C 持续输出」的情境估 uptime。
+# 只影响能量、治疗、冷却的（西风、祭礼、试作金珀）写一条只有 note 的项：表示「看过了，不影响伤害」，不降可信度。
+# 没有特效的 1~3 星武器（训练大剑、猎弓、无锋剑、新手长枪、学徒笔记）元数据里没有 Affix，不写。
+# 约定：
+# - 「所有元素伤害加成」「元素伤害加成」写成 7 个元素增伤的列表（下面的 elements 锚点，不含物理）；
+# - 「自己元素类型的元素伤害加成」（雾切巴印、千夜浮梦）引擎没有「本元素」key，也按 7 个元素写：
+#   装备者的伤害段基本都是自己的元素，效果等价；
+# - 「造成的伤害提高」写 all_dmg_；
+# - 按时间冷却触发的额外伤害段（真空刃、昭心、笛剑…）引擎没有时间轴，写 unmodeled；
+#   按次数给的（天空之傲 8 次真空刃）用 flat_dmg + hits_cap 近似（额外伤害段按当前这一段的元素 / 增伤结算，略有偏差）；
+# - 无条件常驻、游戏面板上显示的部分（护摩之杖的生命值和转模、雾切的基础元素伤害、天空之脊的暴击率…）写 panel: true：
+#   直接算进角色面板（代表伤害、练度分、面板校验都用），队伍循环里不重复叠加。带条件的（决斗之枪、千夜浮梦）不写。
+source: Snap.Metadata Genshin/CHS/Weapon.json
+elements: &ele [pyro_dmg_, hydro_dmg_, dendro_dmg_, electro_dmg_, cryo_dmg_, anemo_dmg_, geo_dmg_]
+# 1~2 星武器没有特效（元数据没有 Affix），列在这里表示「看过了」，不算未建模
+plain: [无锋剑, 银剑, 训练大剑, 佣兵重剑, 新手长枪, 铁尖枪, 学徒笔记, 口袋魔导书, 猎弓, 历练的猎弓]
+weapons:
+  # ---------- 长柄武器 ----------
+  护摩之杖:
+    - {id: homa_hp, panel: true, stat: hp_, value: [0.20, 0.25, 0.30, 0.35, 0.40]}
+    - {id: homa_atk_from_hp, panel: true, stat: atk, from: {stat: hp, of: self, ratio: [0.008, 0.010, 0.012, 0.014, 0.016]}}
+    - id: homa_low_hp
+      stat: atk
+      from: {stat: hp, of: self, ratio: [0.010, 0.012, 0.014, 0.016, 0.018]}
+      uptime: 0.5  # 生命值低于 50% 时，胡桃这类角色大部分时间满足
+  薙草之稻光:
+    - id: engulfing_atk
+      panel: true
+      stat: atk_
+      from: {stat: enerRech_, of: self, offset: 1.0, ratio: [0.28, 0.35, 0.42, 0.49, 0.56], cap: [0.8, 0.9, 1.0, 1.1, 1.2]}
+    - {id: engulfing_er, stat: enerRech_, value: [0.30, 0.35, 0.40, 0.45, 0.50], uptime: 0.6}  # 大招后 12 秒
+  天空之脊:
+    - {id: skyward_spine_cr, panel: true, stat: critRate_, value: [0.08, 0.10, 0.12, 0.14, 0.16]}
+    - {id: skyward_spine_blade, unmodeled: 普攻 / 重击概率触发的真空刃（每 2 秒一次）没有算}
+  决斗之枪:
+    - {id: deathmatch_single, stat: atk_, value: [0.24, 0.30, 0.36, 0.42, 0.48]}  # 深渊多为单个或两三个敌人，按「少于 2 个」算
+  「渔获」:
+    - {id: catch_burst, stat: burst_dmg_, value: [0.16, 0.20, 0.24, 0.28, 0.32]}
+    - {id: catch_burst_cr, stat: critRate_, only: {attack: [burst]}, value: [0.06, 0.075, 0.09, 0.105, 0.12]}
+  和璞鸢:
+    - {id: jade_spear_atk, stat: atk_, value: [0.032, 0.039, 0.046, 0.053, 0.06], stacks: 7, uptime: 0.9}  # 在场持续命中，开场 2 秒叠满
+    - {id: jade_spear_dmg, stat: all_dmg_, value: [0.12, 0.15, 0.18, 0.21, 0.24], uptime: 0.85}  # 满层时
+  息灾:
+    - {id: calamity_ele, panel: true, stat: *ele, value: [0.12, 0.15, 0.18, 0.21, 0.24]}
+    # 战技后 20 秒内每秒 +1 层、6 层封顶；按在场使用估（叠层期间不满）。后台翻倍（申鹤 / 夜兰后台挂）引擎区分不了在场 / 后台，按在场算
+    - {id: calamity_atk, stat: atk_, value: [0.032, 0.04, 0.048, 0.056, 0.064], stacks: 6, uptime: 0.75}
+  西风长枪:
+    - {id: favonius_energy, note: 暴击产球回能，只影响充能需求}
+  喜多院十文字:
+    - {id: kitain_skill, stat: skill_dmg_, value: [0.06, 0.075, 0.09, 0.105, 0.12]}
+    - {id: kitain_energy, note: 战技命中后先扣 3 点能量再回能，只影响充能}
+  匣里灭辰:
+    - {id: dragonsbane_aura, stat: all_dmg_, value: [0.20, 0.24, 0.28, 0.32, 0.36], uptime: 0.6}  # 需要敌人身上有水 / 火；队里有水或火挂元素时大部分时间满足，没有时为 0
+  龙脊长枪:
+    - {id: dragonspine_proc, unmodeled: 普攻 / 重击概率掉落的冰晶（每 10 秒一次，冰附着时倍率更高）是独立伤害段，没有时间轴算不了}
+  白缨枪:
+    - {id: white_tassel_normal, stat: normal_dmg_, value: [0.24, 0.30, 0.36, 0.42, 0.48]}
+  黑缨枪:
+    - {id: black_tassel_slime, note: 只对史莱姆类敌人增伤，深渊伤害估算不考虑}
+
+  # ---------- 单手剑 ----------
+  西风剑:
+    - {id: favonius_energy, note: 暴击产球回能，只影响充能需求}
+  祭礼剑:
+    - {id: sacrificial_reset, note: 战技概率重置冷却，静态估算不改出招次数}
+  雾切之回光:
+    - {id: mistsplitter_ele, panel: true, stat: *ele, value: [0.12, 0.15, 0.18, 0.21, 0.24]}
+    # 巴印 3 层：能量未满 1 层 + 普攻元素伤害 1 层（5 秒）+ 大招 1 层（10 秒）。大招后普攻主 C 多数时间 3 层，按 3 层 × 0.7 估
+    - {id: mistsplitter_emblem, stat: *ele, value: [0.28, 0.35, 0.42, 0.49, 0.56], uptime: 0.7}
+  苍古自由之誓:
+    - {id: freedom_dmg, stat: all_dmg_, value: [0.10, 0.125, 0.15, 0.175, 0.20]}
+    # 千年的大乐章·抗争之歌：触发 2 次反应得 12 秒效果，之后 20 秒拿不到符 → 约 12/20~12/22；同类千年大乐章效果不叠加（引擎不检查）
+    - {id: freedom_song_dmg, target: team, stat: [normal_dmg_, charged_dmg_, plunging_dmg_], value: [0.16, 0.20, 0.24, 0.28, 0.32], uptime: 0.55}
+    - {id: freedom_song_atk, target: team, stat: atk_, value: [0.20, 0.25, 0.30, 0.35, 0.40], uptime: 0.55}
+  磐岩结绿:
+    - {id: jadecutter_hp, panel: true, stat: hp_, value: [0.20, 0.25, 0.30, 0.35, 0.40]}
+    - {id: jadecutter_atk_from_hp, panel: true, stat: atk, from: {stat: hp, of: self, ratio: [0.012, 0.015, 0.018, 0.021, 0.024]}}
+  天空之刃:
+    - {id: skyward_blade_cr, panel: true, stat: critRate_, value: [0.04, 0.05, 0.06, 0.07, 0.08]}
+    # 大招后 12 秒，普攻 / 重击每次命中额外 20% 攻击力伤害：近似成加算伤害（实际是独立物理伤害段）；主 C 输出集中在大招期间，按 0.7 估
+    - id: skyward_blade_edge
+      stat: flat_dmg
+      only: {attack: [normal, charged]}
+      from: {stat: atk, of: self, ratio: [0.20, 0.25, 0.30, 0.35, 0.40]}
+      uptime: 0.7
+  斫峰之刃:
+    - {id: summit_atk, stat: atk_, value: [0.04, 0.05, 0.06, 0.07, 0.08], stacks: 5, uptime: 0.9}  # 在场持续命中叠满 5 层
+    # 护盾下翻倍：有钟离等护盾时接近常驻，没有护盾为 0，按 0.5 估
+    - {id: summit_shield, stat: atk_, value: [0.04, 0.05, 0.06, 0.07, 0.08], stacks: 5, uptime: 0.5}
+  静水流涌之辉:
+    # 需要装备者 / 队友生命值变化：芙宁娜扣血、治疗时几乎常驻
+    - {id: splendor_skill, stat: skill_dmg_, value: [0.08, 0.10, 0.12, 0.14, 0.16], stacks: 3, uptime: 0.85}
+    - {id: splendor_hp, stat: hp_, value: [0.14, 0.175, 0.21, 0.245, 0.28], stacks: 2, uptime: 0.85}
+  裁叶萃光:
+    - {id: lightoffoliar_cr, panel: true, stat: critRate_, value: [0.04, 0.05, 0.06, 0.07, 0.08]}
+    # 普攻造成元素伤害后 12 秒 / 28 次，每 12 秒一次；按每个循环生效一次、最多 28 段算
+    - id: lightoffoliar_flat
+      stat: flat_dmg
+      only: {attack: [normal, skill]}
+      from: {stat: eleMas, of: self, ratio: [1.2, 1.5, 1.8, 2.1, 2.4]}
+      hits_cap: 28
+  圣显之钥:
+    - {id: key_hp, panel: true, stat: hp_, value: [0.20, 0.25, 0.30, 0.35, 0.40]}
+    # 战技命中叠「宏大诗篇」，20 秒、3 层（比例 × 层数）；满层时给全队按装备者生命值加精通
+    - {id: key_em_self, stat: eleMas, from: {stat: hp, of: self}, value: [0.0012, 0.0015, 0.0018, 0.0021, 0.0024], stacks: 3, uptime: 0.85}
+    - {id: key_em_team, target: team, stat: eleMas, from: {stat: hp, of: owner, ratio: [0.002, 0.0025, 0.003, 0.0035, 0.004]}, uptime: 0.8}
+  波乱月白经津:
+    - {id: haran_ele, panel: true, stat: *ele, value: [0.12, 0.15, 0.18, 0.21, 0.24]}
+    # 队友战技攒 2 层「波穗」，自己战技后 8 秒普攻增伤；绫人 / 队友常驻放战技时约一半时间
+    - {id: haran_normal, stat: normal_dmg_, value: [0.20, 0.25, 0.30, 0.35, 0.40], stacks: 2, uptime: 0.5}
+  辰砂之纺锤:
+    # 每 1.5 秒一次，阿贝多花每 2 秒一次协同，基本每段都吃到
+    - id: cinnabar_flat
+      stat: flat_dmg
+      only: {attack: [skill]}
+      from: {stat: def, of: self, ratio: [0.40, 0.50, 0.60, 0.70, 0.80]}
+  笛剑:
+    - {id: flute_proc, unmodeled: 普攻 / 重击攒 5 个和音后打一段 100% 攻击力伤害，按命中次数触发，没有算}
+  试作斩岩:
+    - {id: prototype_rancour, stat: [atk_, def_], value: [0.04, 0.05, 0.06, 0.07, 0.08], stacks: 4, uptime: 0.85}  # 普攻 / 重击持续命中叠满
+  东花坊时雨:
+    - {id: toukabou_mark, stat: all_dmg_, value: [0.16, 0.20, 0.24, 0.28, 0.32], uptime: 0.65}  # 单体：10 秒效果、15 秒冷却
+  天目影打刀:
+    - {id: amenoma_energy, note: 大招后按胤种回能，只影响充能}
+
+  # ---------- 双手剑 ----------
+  天空之傲:
+    - {id: skyward_pride_dmg, stat: all_dmg_, value: [0.08, 0.10, 0.12, 0.14, 0.16]}
+    # 大招后普攻 / 重击发真空刃，最多 8 次：近似成加算伤害，每个循环（一次大招）最多 8 段
+    - id: skyward_pride_blade
+      stat: flat_dmg
+      only: {attack: [normal, charged]}
+      from: {stat: atk, of: self, ratio: [0.80, 1.00, 1.20, 1.40, 1.60]}
+      hits_cap: 8
+  狼的末路:
+    - {id: wolf_atk, panel: true, stat: atk_, value: [0.20, 0.25, 0.30, 0.35, 0.40]}
+    # 敌人生命值低于 30% 才触发，12 秒 / 30 秒冷却：只在战斗末段，估 0.15
+    - {id: wolf_team_atk, target: team, stat: atk_, value: [0.40, 0.50, 0.60, 0.70, 0.80], uptime: 0.15}
+  赤角石溃杵:
+    - {id: redhorn_def, panel: true, stat: def_, value: [0.28, 0.35, 0.42, 0.49, 0.56]}
+    - id: redhorn_flat
+      stat: flat_dmg
+      only: {attack: [normal, charged]}
+      from: {stat: def, of: self, ratio: [0.40, 0.50, 0.60, 0.70, 0.80]}
+  螭骨剑:
+    # 在场每 4 秒 +1 层、受伤 -1 层；深渊挨打会掉层，按平均 5 层 × 0.6 估。受到伤害增加不算
+    - {id: serpent_spine_dmg, stat: all_dmg_, value: [0.06, 0.07, 0.08, 0.09, 0.10], stacks: 5, uptime: 0.6}
+  雨裁:
+    - {id: rainslasher_aura, stat: all_dmg_, value: [0.20, 0.24, 0.28, 0.32, 0.36], uptime: 0.6}  # 需要敌人身上有水 / 雷；队里有水或雷挂元素时大部分时间满足，没有时为 0
+  钟剑:
+    # 护盾下增伤：自带护盾 10 秒 / 45 秒（要先挨打），有钟离等护盾时常驻；按 0.5 估
+    - {id: bell_shield_dmg, stat: all_dmg_, value: [0.12, 0.15, 0.18, 0.21, 0.24], uptime: 0.5}
+  西风大剑:
+    - {id: favonius_energy, note: 暴击产球回能，只影响充能需求}
+  祭礼大剑:
+    - {id: sacrificial_reset, note: 战技概率重置冷却，静态估算不改出招次数}
+
+  # ---------- 弓 ----------
+  阿莫斯之弓:
+    - {id: amos_base, stat: [normal_dmg_, charged_dmg_], value: [0.12, 0.15, 0.18, 0.21, 0.24]}
+    # 箭矢每飞 0.1 秒 +1 层（最多 5 层）：深渊常见距离按 2 层估；只对箭矢本身，甘雨霜华矢的霜华绽发其实吃不到（引擎不区分）
+    - {id: amos_flight, stat: [normal_dmg_, charged_dmg_], value: [0.08, 0.10, 0.12, 0.14, 0.16], stacks: 2}
+  若水:
+    - {id: aqua_hp, panel: true, stat: hp_, value: [0.16, 0.20, 0.24, 0.28, 0.32]}
+    - {id: aqua_dmg, stat: all_dmg_, value: [0.20, 0.25, 0.30, 0.35, 0.40]}  # 周围有敌人即生效
+  终末嗟叹之诗:
+    - {id: elegy_em, panel: true, stat: eleMas, value: [60, 75, 90, 105, 120]}
+    # 千年的大乐章·别离之歌：12 秒效果 + 20 秒拿不到符 → 约 12/20~12/22；同类千年大乐章效果不叠加（引擎不检查）
+    - {id: elegy_song_em, target: team, stat: eleMas, value: [100, 125, 150, 175, 200], uptime: 0.55}
+    - {id: elegy_song_atk, target: team, stat: atk_, value: [0.20, 0.25, 0.30, 0.35, 0.40], uptime: 0.55}
+  天空之翼:
+    - {id: skyward_harp_cd, panel: true, stat: critDMG_, value: [0.20, 0.25, 0.30, 0.35, 0.40]}
+    - {id: skyward_harp_proc, unmodeled: 命中概率触发的 125% 攻击力物理范围伤害（每 4 秒一次）没有算}
+  绝弦:
+    - {id: stringless, stat: [skill_dmg_, burst_dmg_], value: [0.24, 0.30, 0.36, 0.42, 0.48]}
+  弓藏:
+    - {id: rust_normal, stat: normal_dmg_, value: [0.40, 0.50, 0.60, 0.70, 0.80]}
+    - {id: rust_charged, stat: charged_dmg_, value: -0.10, check: ["10%"]}  # 重击伤害下降 10%
+  试作澹月:
+    - {id: prototype_crescent, stat: atk_, value: [0.36, 0.45, 0.54, 0.63, 0.72], uptime: 0.5}  # 重击命中要害后 10 秒；看手法，按一半估
+  西风猎弓:
+    - {id: favonius_energy, note: 暴击产球回能，只影响充能需求}
+  祭礼弓:
+    - {id: sacrificial_reset, note: 战技概率重置冷却，静态估算不改出招次数}
+
+  # ---------- 法器 ----------
+  千夜浮梦:
+    # 假设队友 3 人元素都和装备者不同（纳西妲常见队伍）：本元素增伤 3 层；同元素队友给的精通不算
+    - {id: nightdream_diff, stat: *ele, value: [0.10, 0.14, 0.18, 0.22, 0.26], stacks: 3}
+    - {id: nightdream_team_em, target: others, stat: eleMas, value: [40, 42, 44, 46, 48]}
+  神乐之真意:
+    # 战技后 24 秒、3 层，八重连放 3 次战技后基本常驻
+    - {id: kagura_skill, stat: skill_dmg_, value: [0.12, 0.15, 0.18, 0.21, 0.24], stacks: 3, uptime: 0.9}
+    - {id: kagura_ele, stat: *ele, value: [0.12, 0.15, 0.18, 0.21, 0.24], uptime: 0.85}
+    - {id: kagura_star_superconduct, stat: stellarconduct_dmg_, value: [0.12, 0.15, 0.18, 0.21, 0.24], stacks: 3, uptime: 0.9}
+  天空之卷:
+    - {id: skyward_atlas_ele, panel: true, stat: *ele, value: [0.12, 0.15, 0.18, 0.21, 0.24]}
+    - {id: skyward_atlas_cloud, unmodeled: 普攻概率召唤的云（每 30 秒一次、15 秒内打 160% 攻击力）是独立伤害段，没有算}
+  四风原典:
+    - {id: lost_prayer_ele, stat: *ele, value: [0.08, 0.10, 0.12, 0.14, 0.16], stacks: 4, uptime: 0.75}  # 在场每 4 秒 1 层，离场清空；在场主 C 平均约 3 层
+  流浪乐章:
+    # 登场随机一种主题曲 10 秒、30 秒冷却：每种约 1/3 × 1/3
+    - {id: troupe_atk, stat: atk_, value: [0.60, 0.75, 0.90, 1.05, 1.20], uptime: 0.11}
+    - {id: troupe_ele, stat: *ele, value: [0.48, 0.60, 0.72, 0.84, 0.96], uptime: 0.11}
+    - {id: troupe_em, stat: eleMas, value: [240, 300, 360, 420, 480], uptime: 0.11}
+  讨龙英杰谭:
+    # 实际只给「下一个登场的角色」10 秒（20 秒冷却）；引擎没有「下一个登场」的目标，按全体队友 × 0.3 折算
+    - {id: thrilling_tales, target: others, stat: atk_, value: [0.24, 0.30, 0.36, 0.42, 0.48], uptime: 0.3}
+  魔导绪论:
+    - {id: magic_guide_aura, stat: all_dmg_, value: [0.12, 0.15, 0.18, 0.21, 0.24], uptime: 0.6}  # 需要敌人身上有水 / 雷
+  昭心:
+    - {id: eye_of_perception_orb, unmodeled: 普攻 / 重击概率发射弹射法球（240% 攻击力，每 12 秒一次）是独立伤害段，没有算}
+  西风秘典:
+    - {id: favonius_energy, note: 暴击产球回能，只影响充能需求}
+  祭礼残章:
+    - {id: sacrificial_reset, note: 战技概率重置冷却，静态估算不改出招次数}
+  试作金珀:
+    - {id: prototype_amber, note: 大招后回能、全队回血，只影响充能和治疗}

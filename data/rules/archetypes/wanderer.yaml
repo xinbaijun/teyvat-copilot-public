@@ -1,0 +1,19 @@
+# 流浪者：珐露珊减风抗加风伤，班尼特加攻，生存位护盾；流浪者 E 浮空普攻。
+id: wanderer
+name: 流浪者
+reactions: []
+slots:
+  - {any_of: [流浪者], role: 主C}
+  - {any_of: [珐露珊, 夜兰], role: 减抗}
+  - {any_of: [班尼特, 夜兰], role: 加攻}
+  - {any_of: [钟离, 绮良良, 莱依拉, 白术], role: 护盾}
+rotation:
+  - {slot: 3, do: ["skill(hold)"], time: 1.5}
+  - {slot: 2, do: [burst, skill], time: 2.0}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 0, do: [skill, "attack(7)", burst], time: 10.5, note: E 浮空后普攻，结束前开大}
+note: 约 16.5 秒一轮；流浪者 E 状态下普攻转为风伤，固有天赋吸收元素的效果按队伍元素不同，这里不算。
+sources:
+  - https://keqingmains.com/wanderer/
+  - https://keqingmains.com/faruzan/
+  - https://keqingmains.com/bennett/

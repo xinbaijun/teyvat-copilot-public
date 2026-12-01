@@ -1,0 +1,72 @@
+# 培养方案（advisor/proposals.py）的档位口径和圣遗物刷取估算参数，说明见 docs/BUILD_TARGETS.md 第 8 节。
+# 这些是本项目的约定，不是社区标准；改这里只影响方案的目标和估算，不影响评分（rating.yaml）和培养方向（builds/）。
+
+max_directions: 3  # 一个角色最多给几个方向（培养方向里的配装优先，不够再用首选配装的其他 4 件套路线补）
+
+# 档位：每档的目标。按这套配装的定位区分：label 以「输出」开头的配装是 carry（主C / 副C），其余是 support（辅助 / 治疗 / 护盾）。
+# 天赋：core = 培养方向里优先级 ≥ 0.6 的天赋，minor = 0 < 优先级 < 0.6 的（「按需升级」），优先级 0 的天赋任何档位都不升。
+#   minor 写 1 表示这一档不升。
+# pieces：每件圣遗物要到哪一档（rating.yaml 的单件分档：可用 ≥ 45、优秀 ≥ 65、毕业 ≥ 75）；null 表示只要求套装和主词条。
+# er：是否要求充能到培养方向的参考中位数（BWIKI 阵容搭配表，查不到的角色不要求）。
+# weapon：route = 方向的武器路线（已有的推荐武器 → 现在装备的 → 没有的毕业武器）；best = 路线不是毕业武器时换成毕业武器。
+# 已经达到的项不列；三档都达到时这个方向显示「已毕业」。95 / 100 级要无主的命星（命座溢出），不进任何档位。
+tiers:
+  light:
+    label: 轻度
+    level: 80
+    weapon_level: 80
+    weapon: route
+    talents:
+      carry: {core: 8, minor: 1}
+      support: {core: 6, minor: 1}
+    pieces: {carry: null, support: null}
+    er: false
+    summary:
+      carry: 补短板：等级 80，核心天赋到 8，武器 80，凑齐套装和沙杯头主词条（副词条不要求）
+      support: 补短板：等级 80，核心天赋到 6，武器 80，凑齐套装和沙杯头主词条（副词条不要求）
+  medium:
+    label: 中度
+    level: 90
+    weapon_level: 90
+    weapon: route
+    talents:
+      carry: {core: 9, minor: 6}
+      support: {core: 8, minor: 1}
+    pieces: {carry: 可用, support: 可用}
+    er: true
+    summary:
+      carry: 等级 90，核心天赋 9、次要天赋 6，武器 90，每件圣遗物到「可用」，充能到参考线
+      support: 等级 90，核心天赋 8，武器 90，每件圣遗物到「可用」，充能到参考线
+  deep:
+    label: 深度
+    level: 90
+    weapon_level: 90
+    weapon: best
+    talents:
+      carry: {core: 10, minor: 8}
+      support: {core: 10, minor: 6}
+    pieces: {carry: 毕业, support: 优秀}
+    er: true
+    summary:
+      carry: 等级 90，核心天赋 10、次要天赋 8，毕业武器 90，每件圣遗物到「毕业」，充能到参考线
+      support: 等级 90，核心天赋 10、次要天赋 6，毕业武器 90，每件圣遗物到「优秀」，充能到参考线
+
+# 圣遗物刷取估算（只能估计，结果里写明口径）：
+#   每次祝圣秘境（20 体力）期望掉落 five_star_per_run 件五星；是目标套装的概率 set_share（一个秘境两个套装）；
+#   部位 1/5；主词条按 main_stat_odds；副词条达标比例按 substat_pass（本项目粗估，不是统计数据）。
+#   缺几件时按「同时刷、全部出齐」的期望次数算（几何分布最大值的期望，容斥公式）。
+#   不计强化消耗的狗粮、圣遗物定向 / 祝圣之霜（自选部位和主词条），用了它们会快很多。
+artifact_estimate:
+  resin_per_run: 20
+  five_star_per_run: 1.07  # 世界等级 8 以上祝圣秘境 IV：1 件保底 + 约 7% 出第二件（社区统计）
+  set_share: 0.5
+  slot_share: 0.2
+  # 主词条概率：社区数据挖掘统计（Genshin Impact Wiki「Artifact/Distribution」），花、羽主词条固定
+  main_stat_odds:
+    sands: {hp_: 0.2668, atk_: 0.2666, def_: 0.2666, enerRech_: 0.1, eleMas: 0.1}
+    goblet: {hp_: 0.1925, atk_: 0.1925, def_: 0.19, eleMas: 0.025, pyro_dmg_: 0.05, hydro_dmg_: 0.05,
+             electro_dmg_: 0.05, cryo_dmg_: 0.05, anemo_dmg_: 0.05, geo_dmg_: 0.05, dendro_dmg_: 0.05,
+             physical_dmg_: 0.05}
+    circlet: {hp_: 0.22, atk_: 0.22, def_: 0.22, critRate_: 0.1, critDMG_: 0.1, heal_: 0.1, eleMas: 0.04}
+  # 套装和主词条都对的五星件，满级后单件分数达到这一档的比例（粗估：可用约每 3 件 1 件，优秀约每 8 件 1 件，毕业约每 20 件 1 件）
+  substat_pass: {可用: 0.35, 优秀: 0.12, 毕业: 0.05}

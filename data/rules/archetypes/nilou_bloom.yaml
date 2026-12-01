@@ -1,0 +1,24 @@
+# 妮露绽放：队伍只有水草，妮露把草原核变成丰穰之核；纳西妲后台挂草触发绽放，主要伤害是丰穰之核。
+id: nilou_bloom
+name: 妮露绽放
+reactions: [绽放]
+slots:
+  - {any_of: [妮露], role: 副C}
+  - {any_of: [纳西妲], role: 挂元素}
+  - {any_of: [珊瑚宫心海, 芙宁娜, 夜兰, 行秋], role: 挂元素}
+  - {any_of: [白术, 瑶瑶, 柯莱, 提纳里], role: 治疗}
+rotation:
+  - {slot: 1, do: ["skill(hold)", burst], time: 3.0, note: 长按 E 标记}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 0, do: [skill, attack, attack, attack, burst], time: 4.0, note: 三段水月舞完开大}
+  - {slot: 2, do: ["attack(7)"], time: 8.0, note: 水位站场普攻挂水, procs: {1: 7}}
+transformative:
+  # 敌人身上水常驻，草来自纳西妲灭净三业（约 2.5 秒一次）和草位技能，按场上草附着次数估约 18 个核，
+  # 丰穰之核大多是挂草的一方触发，算在纳西妲（精通高）身上；妮露按生命值给核加成的效果在她的效果表里
+  - {reaction: 绽放, by: 1, count: 18}
+note: 约 20 秒一轮；绽放核由纳西妲触发，妮露大招和水月期间挂水，水位站场普攻持续带出纳西妲协同攻击。
+sources:
+  - https://keqingmains.com/nilou/
+  - https://keqingmains.com/nahida/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions

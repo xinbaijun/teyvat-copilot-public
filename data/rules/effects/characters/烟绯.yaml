@@ -1,0 +1,31 @@
+# 烟绯：火法器主C，靠消耗丹火印的重击输出（蒸发 / 超载队）。
+role: 主C
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  burst: [{talent: burst, label: 技能伤害}]
+  charge: [{talent: auto, param: 7, type: charged}]  # 「重击伤害」0~4 枚丹火印是 param4~8，按 3 枚（满印）取 param7
+effects:
+  - id: yanfei_q_charged
+    text: burst
+    stat: charged_dmg_
+    talent: {kind: burst, label: 重击伤害提升}
+    uptime: 0.8  # 灼灼 15 秒，重击大多在大招期间打
+  - id: yanfei_p1
+    passive: 1
+    stat: pyro_dmg_
+    value: 0.05
+    stacks: 3  # 每枚丹火印 5%，满印 3 枚
+    uptime: 0.8
+  - id: yanfei_p2
+    passive: 2
+    unmodeled: 重击暴击时追加 80% 攻击力的火伤（视为重击），按暴击触发的固定倍率伤害段没法写进 actions
+  - id: yanfei_c2
+    cons: 2
+    stat: critRate_
+    only: {attack: [charged]}
+    value: 0.2
+    uptime: 0.5  # 敌人生命值低于 50% 的时段
+  - id: yanfei_c6
+    cons: 6
+    unmodeled: 丹火印上限 +1（4 枚），charge 仍按 3 枚的倍率和 P1 层数算
+sources: ["Snap.Metadata Avatar/10000048.json", "https://keqingmains.com/yanfei/"]

@@ -1,0 +1,41 @@
+# 胡桃蒸发（带生存位）：单水后台挂水，护盾位保证站场，第四位万叶 / 阿贝多等辅助。
+# 单水只有行秋、二命及以上夜兰能让胡桃稳定蒸发；芙宁娜挂水不足，要配另一个持续挂水角色（见胡桃双水蒸发）。
+# 胡桃 0 命 / 1 命手法和追忆套不放大招，同胡桃双水蒸发（BWIKI 胡桃攻略）。
+id: hutao_vape_shield
+name: 胡桃蒸发（生存位）
+reactions: [蒸发]
+slots:
+  - {any_of: [胡桃], role: 主C, reactions: {蒸发: 0.5}}  # 只有一个水位，剑雨约 1 秒一次挂水，约一半伤害能蒸发
+  - any_of: [行秋, 夜兰]
+    role: 副C
+    needs:
+      - {who: 夜兰, cons: 2, note: 二命以下夜兰单水挂水不够，胡桃蒸发不稳，要再配一个挂水角色（BWIKI 胡桃攻略·阵容搭配）}
+  - {tags: [护盾], role: 护盾}
+  - {any_of: [枫原万叶, 阿贝多, 砂糖, 班尼特], role: 加伤}
+rotation:
+  - {slot: 2, do: ["skill(hold)"], time: 1.5, note: 护盾位开盾}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [skill, burst], time: 2.0}  # 班尼特的加攻、万叶 / 砂糖的增伤都要放大招
+  - slot: 0
+    when: {max_cons: 0}
+    do: [skill, "attack(0.3)", charge, jump, "attack(0.3)", charge, jump, "attack(0.3)", charge, jump, "attack(0.3)", charge,
+         jump, "attack(0.3)", charge, jump, "attack(0.3)", charge, jump, "attack(0.3)", charge, jump, "attack(0.3)", charge,
+         jump, "attack(0.3)", charge, jump]
+    time: 9.0
+    note: 重击耗体力：一段普攻 + 重击 + 跳跃取消循环 9 次（9AZJ）
+    procs: {1: 8}
+  - slot: 0
+    when: {min_cons: 1}
+    do: [skill, "attack(0.6)", charge, dash, "attack(0.6)", charge, dash, "attack(0.6)", charge, dash, "attack(0.6)", charge,
+         dash, "attack(0.6)", charge, dash, "attack(0.6)", charge, dash, "attack(0.6)", charge, dash, "attack(0.6)", charge,
+         dash, "attack(0.6)", charge, dash, "attack(0.6)", charge, dash]
+    time: 9.0
+    note: 重击不耗体力：两段普攻 + 重击 + 闪避取消循环 10 次（10AAZS）
+    procs: {1: 9}
+  - {slot: 0, do: [burst], time: 1.0, note: 收尾开大（追忆之注连 4 件的 E 会扣能量，穿追忆时基本不放大招）, when: {without_set: [追忆之注连]}}
+note: 约 16 秒一轮；护盾保证胡桃低血量站场，单水挂水频率有限，蒸发率比双水低。
+sources:
+  - https://wiki.biligame.com/ys/%E8%83%A1%E6%A1%83/%E6%94%BB%E7%95%A5
+  - https://keqingmains.com/hu-tao/
+  - https://keqingmains.com/zhongli/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-gauge-theory

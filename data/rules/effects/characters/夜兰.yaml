@@ -1,0 +1,32 @@
+# 夜兰：大招玄掷玲珑跟随场上角色普攻协同攻击，后台挂水；期间给场上角色递增增伤。
+role: 副C
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  burst: [{talent: burst, label: 技能伤害}]
+  proc: [{talent: burst, label: 玄掷玲珑伤害}]  # 一次协同攻击（3 枚水箭，倍率已含 *3），场上角色普攻时每秒至多一次
+  charge: [{talent: auto, label: 破局矢伤害}]
+effects:
+  - id: yelan_p1
+    passive: 1
+    stat: hp_
+    value: 0.18  # 假设队伍 3 种元素（6%/12%/18%/30%）；引擎不会数队伍元素类型
+  - id: yelan_p2
+    passive: 2
+    target: others  # 只给场上角色，夜兰自己一般在后台
+    stat: all_dmg_
+    value: 0.5
+    uptime: 0.45  # 15 秒内从 1% 每秒 +3.5% 涨到 50%，平均约一半，再折一点覆盖率
+  - id: yelan_c2
+    cons: 2
+    unmodeled: 协同攻击额外一枚 14% 生命值上限的水箭（每 1.8 秒至多一次），proc 的段数没有按命座调整
+  - id: yelan_c4
+    cons: 4
+    target: team
+    stat: hp_
+    value: 0.1
+    stacks: 2  # 单体：每次 E 标记 1 个敌人，1 命两次 E 按 2 层
+    uptime: 0.8
+  - id: yelan_c6
+    cons: 6
+    unmodeled: 大招后 5 发普攻变为 156% 破局矢（视为重击），手法里的普攻没有按命座替换
+sources: ["Snap.Metadata Avatar/10000060.json", "https://keqingmains.com/yelan/"]

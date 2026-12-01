@@ -1,0 +1,19 @@
+# 艾尔海森蔓激化：雷位后台挂雷，艾尔海森光幕攻击和普攻打蔓激化。
+id: alhaitham_spread
+name: 艾尔海森蔓激化
+reactions: [蔓激化, 超激化]
+slots:
+  - {any_of: [艾尔海森], role: 主C, reactions: {蔓激化: 0.55}}  # 光幕攻击有独立 ICD，雷位附着足时一半多的草伤能吃激化
+  - {any_of: [纳西妲, 白术, 瑶瑶], role: 加伤}
+  - {any_of: [菲谢尔, 八重神子, 久岐忍, 雷电将军], role: 副C, reactions: {超激化: 0.5}}  # 后台雷约一半命中能吃激化
+  - {any_of: [枫原万叶, 钟离, 白术], role: 护盾}
+rotation:
+  - {slot: 2, do: [skill], time: 1.0}
+  - {slot: 1, do: ["skill(hold)", burst], time: 3.0}
+  - {slot: 3, do: ["skill(hold)", burst], time: 2.5}
+  - {slot: 0, do: [skill, "attack(5)", burst, "attack(5)"], time: 12.0, note: E 生成光幕，普攻维持镜像，中间开大, procs: {1: 6}}
+note: 约 18.5 秒一轮；草位加精通，雷位后台保持激化，艾尔海森普攻带光幕协同打出大部分伤害。
+sources:
+  - https://keqingmains.com/alhaitham/
+  - https://keqingmains.com/nahida/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-reactions

@@ -1,0 +1,175 @@
+# 哥伦比娅（Columbina）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Columbina
+name: 哥伦比娅
+element: 水
+weapon_type: 法器
+status: complete
+game_version: '6.7'
+updated: '2026-11-09'
+roles:
+- 辅助
+builds:
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 纺月的夜歌
+  - pieces: 4
+    sets:
+    - 晨星与月的晓歌
+  - pieces: 4
+    sets:
+    - 教官
+  main_stats:
+    sands:
+    - enerRech_
+    - hp_
+    goblet:
+    - hp_
+    circlet:
+    - critRate_
+    - critDMG_
+    - hp_
+  sub_weights:
+    hp_: 1.0
+    atk_: 0.75
+    critRate_: 1.0
+    critDMG_: 1.0
+    eleMas: 0.75
+    enerRech_: 1.0
+  weights_source: ReliquaryAffixWeight
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 0.6
+  weapons:
+    best:
+    - 帷间夜曲
+    good:
+    - 遗祀玉珑
+    - 纺夜天镜
+    - 西风秘典
+  weights_note: '生命值百分比（35000前）按条件词条 ×0.6；元素充能效率（满足需求前）按条件词条 ×0.6；生命值百分比（35000后）按条件词条 ×0.6；BWIKI 优先级折算为 {''critRate_'': 1.0,
+    ''critDMG_'': 1.0, ''hp_'': 0.6, ''enerRech_'': 0.6, ''eleMas'': 0.75}，与胡桃表不同时以胡桃表为准'
+- label: 辅助 2
+  sets:
+  - pieces: 4
+    sets:
+    - 纺月的夜歌
+  - pieces: 4
+    sets:
+    - 晨星与月的晓歌
+  - pieces: 4
+    sets:
+    - 千岩牢固
+  main_stats:
+    sands:
+    - hp_
+    - enerRech_
+    goblet:
+    - hp_
+    circlet:
+    - critRate_
+    - critDMG_
+    - hp_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    hp_: 0.6
+    enerRech_: 0.6
+    eleMas: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 0.6
+  weapons:
+    best:
+    - 帷间夜曲
+    good:
+    - 遗祀玉珑
+    - 冲浪时光
+    - 西风秘典
+  weights_note: 生命值百分比（35000前）按条件词条 ×0.6；元素充能效率（每轮一Q满足需求前）按条件词条 ×0.6；生命值百分比（35000后）按条件词条 ×0.6
+- label: 辅助 3
+  sets:
+  - pieces: 4
+    sets:
+    - 穹境示现之夜
+  main_stats:
+    sands:
+    - hp_
+    goblet:
+    - hp_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    hp_: 0.75
+    enerRech_: 0.45
+    eleMas: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 1.0
+    burst: 0.6
+  weapons:
+    best:
+    - 帷间夜曲
+    good:
+    - 真语秘匣
+    - 霜辰
+    - 乌髓孑灯
+  weights_note: 元素充能效率（满足需求前）按条件词条 ×0.6
+er:
+  median: 1.7
+  min: 1.15
+  max: 2.3
+  n: 8
+reference:
+  critRate_:
+    median: 0.75
+    min: 0.35
+    max: 0.85
+    n: 15
+  critDMG_:
+    median: 1.8
+    min: 1.6
+    max: 2.6
+    n: 17
+  hp:
+    median: 35000.0
+    min: 32000.0
+    max: 43000.0
+    n: 18
+  eleMas:
+    median: 150.0
+    min: 100.0
+    max: 200.0
+    n: 4
+links: []
+sources:
+- name: 原神 BWIKI「哥伦比娅/攻略」
+  url: https://wiki.biligame.com/ys/%E5%93%A5%E4%BC%A6%E6%AF%94%E5%A8%85/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '6.7'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: Snap.Metadata ReliquaryAffixWeight.json
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 第一套配装的副词条权重
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（16 篇：伊法、克洛琳德、兹白、哥伦比娅、奈芙尔、娜维娅、杜林、梦见月瑞希、砂糖、胡桃、菈乌玛、菲林斯…）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

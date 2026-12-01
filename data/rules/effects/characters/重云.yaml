@@ -1,0 +1,34 @@
+# 重云：E 领域给单手剑 / 双手剑 / 长柄武器角色冰附魔，领域结束的灵刃让敌人冰抗降低。
+role: 副C
+actions:
+  skill: [{talent: skill, label: 技能伤害, n: 2}]  # E 本身 + 领域消失时的灵刃（固有天赋 2，伤害等于 E 的 100%）
+  burst:
+    - {talent: burst, label: 技能伤害, n: 3}  # 三柄灵刃
+    - {talent: burst, label: 技能伤害, n: 1, cons: 6}  # 6 命额外一柄（共 4 柄）
+effects:
+  - id: chongyun_e_infusion
+    text: skill
+    target: team
+    only: {weapon: [单手剑, 双手剑, 长柄武器]}
+    stat: infusion
+    element: 冰
+    check: false  # 附魔没有数值；领域 10 秒，引擎的附魔没有覆盖率，按全程算
+  - id: chongyun_p1_atkspd
+    passive: 1
+    unmodeled: 领域内普攻攻速提升 8%，引擎没有攻速
+  - id: chongyun_p2_shred
+    passive: 2
+    target: enemy
+    stat: res
+    element: 冰
+    value: 0.1
+    uptime: 0.5  # 8 秒，约每 15 秒一次 E
+  - id: chongyun_c1
+    cons: 1
+    unmodeled: 普攻最后一击追加三道冰之刃（各 50% 攻击力），固定倍率的额外伤害段没法写进 actions
+  - id: chongyun_c6
+    cons: 6
+    stat: burst_dmg_
+    value: 0.15
+    uptime: 0.8  # 敌人生命值百分比低于重云时才生效，多数时候成立
+sources: ["Snap.Metadata Avatar/10000036.json", "https://keqingmains.com/chongyun/"]

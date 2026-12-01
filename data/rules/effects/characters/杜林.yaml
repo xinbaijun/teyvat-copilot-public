@@ -1,0 +1,59 @@
+# 杜林：火副C，大招召唤跟随场上角色的龙后台打火伤（算元素爆发伤害）。按「白化之是」（白焰之龙）打法写：
+# 队友触发燃烧 / 超载 / 火扩散 / 火结晶后降低敌人火抗和参与反应的元素抗性。「黑度之否」（黑蚀之龙，蒸发 / 融化增伤）是另一种打法，没写。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核；固有天赋 2 的「额外造成原本 x% 的伤害」按增伤近似。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 副C
+build: {stat: atk, er: 1.6}
+actions:
+  skill: [{talent: skill, label: 转变·白化之是伤害}]
+  burst:
+    - {talent: burst, param: 1, plus: [{param: 2}, {param: 3}]}  # 白化法·如光流变三段
+    - {talent: burst, label: 白焰之龙伤害, n: 10}  # 20 秒内间歇攻击，约 2 秒一次（估计）
+effects:
+  - id: durin_p1_white_pyro
+    passive: 1
+    target: enemy
+    stat: res
+    element: 火
+    value: 0.2
+    uptime: 0.7  # 触发燃烧 / 超载 / 火扩散等之后 6 秒
+    note: 要求队友触发燃烧、超载、火扩散或火结晶；只按白焰之龙打法
+  - id: durin_p1_white_other
+    passive: 1
+    target: enemy
+    stat: res
+    element: 雷
+    value: 0.2
+    uptime: 0.7
+    note: 参与反应的另一种元素；按超载（雷）写，燃烧队是草、扩散队是风
+  - id: durin_p2
+    passive: 2
+    stat: burst_dmg_
+    from: {stat: atk, of: self, ratio: 0.0003, cap: 0.75}  # 每 100 点攻击力 3%，至多 75%；独立乘区按增伤近似
+    check: ["3%", "75%"]
+    hits_cap: 10  # 10 层「肇象」，只加龙的间歇攻击
+  - id: durin_c1
+    cons: 1
+    target: others
+    stat: flat_dmg
+    from: {stat: atk, of: owner, ratio: 0.6}
+    hits_cap: 20  # 20 层「轮变启迪」
+  - id: durin_c2
+    cons: 2
+    target: team
+    stat: [pyro_dmg_, electro_dmg_]
+    value: 0.5
+    uptime: 0.6  # 大招后 20 秒内触发反应后 6 秒
+    note: 火和参与反应的元素；按超载（雷）写
+  - id: durin_c4
+    cons: 4
+    stat: burst_dmg_
+    value: 0.4
+  - id: durin_c6
+    cons: 6
+    target: enemy
+    stat: def_red
+    value: 0.3
+    uptime: 0.8  # 白焰之龙命中后 6 秒；另外元素爆发无视 30% 防御（没算）
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Durin/index.tsx",
+          "Snap.Metadata Avatar/10000123.json"]

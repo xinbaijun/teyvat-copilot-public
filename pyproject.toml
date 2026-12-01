@@ -1,0 +1,67 @@
+[project]
+name = "teyvat-copilot"
+version = "0.1.0"
+description = "原神账号养成助手：米游社账号同步 + 抽卡记录 + 背包 OCR + 社区攻略 RAG + 配队/手法/抽卡规划 + BetterGI 联动"
+requires-python = ">=3.12"
+dependencies = [
+    "genshin>=1.7.32",
+    "httpx>=0.28.1",
+    "jieba>=0.42.1",
+    "numpy>=2.5.4",
+    "pydantic>=2.9",
+    "pyyaml>=6.0.3",
+    "qrcode>=8.2",
+    "rsa>=4.9.1",
+]
+
+[project.optional-dependencies]
+# 自研背包 OCR（tc inventory ocr / autoscan）：uv sync --extra ocr。RapidOCR 是 PaddleOCR 模型的 ONNX 版，Apache-2.0；
+# mss 只在 Windows 上装，给 autoscan 截游戏窗口，MIT。
+# onnxruntime 从 1.24 起不再出 macOS x86_64 的 wheel，Intel Mac 固定在最后一个有 x86_64 wheel 的 1.23.2（docs/RELEASE.md §3）
+ocr = [
+    "mss>=10; sys_platform == 'win32'",
+    "onnxruntime>=1.20; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "onnxruntime==1.23.2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "pillow>=11",
+    "rapidocr>=3.10",
+]
+# 网页版（tc ui）：uv sync --extra web。只监听 127.0.0.1，见 docs/design/TECH_STACK.md
+web = [
+    "fastapi>=0.115",
+    "python-multipart>=0.0.9",
+    "uvicorn>=0.30",
+]
+# 发行版（双击启动）的独立窗口和托盘：uv sync --extra web --extra desktop，见 docs/RELEASE.md。
+# pywebview 用系统 WebView（macOS WKWebView、Windows WebView2），BSD-3；装不上或起不来时退回系统浏览器。
+# 托盘只在 Windows 上用（浏览器模式下给「退出」入口），pystray LGPL-3（动态导入，不改它的代码）
+desktop = [
+    "pywebview>=5.3",
+    "pystray>=0.19; sys_platform == 'win32'",
+    "pillow>=11; sys_platform == 'win32'",
+]
+
+[project.scripts]
+tc = "teyvat_copilot.cli:main"
+# 发行版入口：无参数时起服务并打开窗口，有参数时同 tc；源码里也能 uv run teyvat-copilot 试
+teyvat-copilot = "teyvat_copilot.desktop:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/teyvat_copilot"]
+
+[dependency-groups]
+dev = [
+    "pillow>=11",
+    "pytest>=8.3",
+    # 网页版的测试（tests/test_web.py）用，和 web 可选依赖一致
+    "fastapi>=0.115",
+    "python-multipart>=0.0.9",
+    "uvicorn>=0.30",
+]
+# 打包（packaging/teyvat-copilot.spec）：uv sync --group package。PyInstaller 是 GPL-2 加 bootloader 例外，打出来的程序不受 GPL 约束
+package = [
+    "pyinstaller>=6.10",
+]

@@ -1,0 +1,53 @@
+{
+  "_note": "Enka.Network /api/uid/<uid>/ 返回的结构样例：2026-11-09 真实返回精简而来，只保留结构，玩家、角色和数值都改过。",
+  "playerInfo": {"nickname": "测试玩家", "level": 60, "signature": "", "worldLevel": 9, "nameCardId": 210001,
+                 "finishAchievementNum": 1000, "towerFloorIndex": 12, "towerLevelIndex": 3,
+                 "showAvatarInfoList": [{"avatarId": 10000046, "level": 90, "energyType": 1},
+                                        {"avatarId": 10000007, "level": 80, "energyType": 7}],
+                 "profilePicture": {"avatarId": 10000007}},
+  "avatarInfoList": [
+    {"avatarId": 10000046,
+     "propMap": {"1001": {"type": 1001, "ival": "0"}, "1002": {"type": 1002, "ival": "6", "val": "6"},
+                 "4001": {"type": 4001, "ival": "90", "val": "90"}},
+     "talentIdList": [461, 462],
+     "fightPropMap": {"1": 15552.0, "2000": 35000.0},
+     "skillDepotId": 4601,
+     "inherentProudSkillList": [462101],
+     "skillLevelMap": {"10461": 10, "10462": 9, "10463": 8},
+     "proudSkillExtraLevelMap": {"4639": 3},
+     "equipList": [
+       {"itemId": 82543, "reliquary": {"level": 21, "mainPropId": 14001, "appendPropIdList": [501082]},
+        "flat": {"nameTextMapHash": "1", "rankLevel": 5, "itemType": "ITEM_RELIQUARY", "icon": "UI_RelicIcon_15006_4",
+                 "equipType": "EQUIP_BRACER", "setId": 15006, "setNameTextMapHash": "2",
+                 "reliquarySubstats": [{"appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 10.5},
+                                       {"appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 21.0}],
+                 "reliquaryMainstat": {"mainPropId": "FIGHT_PROP_HP", "statValue": 4780}}},
+       {"itemId": 82524, "reliquary": {"level": 17, "mainPropId": 15008, "appendPropIdList": [501204]},
+        "flat": {"nameTextMapHash": "3", "rankLevel": 5, "itemType": "ITEM_RELIQUARY", "icon": "UI_RelicIcon_15006_5",
+                 "equipType": "EQUIP_RING", "setId": 15006, "setNameTextMapHash": "2",
+                 "reliquarySubstats": [{"appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 40}],
+                 "reliquaryMainstat": {"mainPropId": "FIGHT_PROP_FIRE_ADD_HURT", "statValue": 38.5}}},
+       {"itemId": 99999, "reliquary": {"level": 1, "mainPropId": 1},
+        "flat": {"rankLevel": 4, "itemType": "ITEM_RELIQUARY", "equipType": "EQUIP_DRESS", "setId": 99999,
+                 "reliquaryMainstat": {"mainPropId": "FIGHT_PROP_CRITICAL", "statValue": 5}}},
+       {"itemId": 13501, "weapon": {"level": 90, "promoteLevel": 6, "affixMap": {"113501": 0}},
+        "flat": {"nameTextMapHash": "4", "rankLevel": 5, "itemType": "ITEM_WEAPON", "icon": "UI_EquipIcon_Pole_Homa",
+                 "weaponStats": [{"appendPropId": "FIGHT_PROP_BASE_ATTACK", "statValue": 608},
+                                 {"appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 66.2}]}}
+     ],
+     "fetterInfo": {"expLevel": 10}},
+    {"avatarId": 10000007,
+     "propMap": {"1002": {"type": 1002, "ival": "5", "val": "5"}, "4001": {"type": 4001, "ival": "80", "val": "80"}},
+     "skillDepotId": 704,
+     "skillLevelMap": {"10067": 8, "10068": 4, "100553": 6},
+     "equipList": [
+       {"itemId": 11401, "weapon": {"level": 70, "promoteLevel": 4, "affixMap": {"111401": 2}},
+        "flat": {"rankLevel": 4, "itemType": "ITEM_WEAPON"}}
+     ]},
+    {"avatarId": 10000999, "propMap": {"4001": {"type": 4001, "ival": "1", "val": "1"}}, "skillDepotId": 99901,
+     "skillLevelMap": {}, "equipList": []}
+  ],
+  "ttl": 60,
+  "uid": "100000001",
+  "region": "CN"
+}

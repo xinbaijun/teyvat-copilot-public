@@ -1,0 +1,22 @@
+# 芙宁娜纯水：绫人站场普攻，芙宁娜沙龙成员后台出伤 + 大招增伤，夜兰后台协同，万叶扩散水减抗。
+id: furina_hydro
+name: 芙宁娜纯水
+reactions: [扩散]
+slots:
+  - {any_of: [神里绫人, 塔利雅, 夜兰], role: 主C}
+  - {any_of: [芙宁娜], role: 加伤}
+  - {any_of: [夜兰, 行秋], role: 副C}
+  - {any_of: [枫原万叶, 砂糖, 珊瑚宫心海], role: 减抗}
+rotation:
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: [burst, skill], time: 2.5}
+  - {slot: 3, do: ["skill(hold)", burst], time: 2.5}
+  - {slot: 0, do: [skill, "attack(7)", burst], time: 10.0, note: 绫人 E 后普攻（瞬水剑）, procs: {2: 7}}
+transformative:
+  # 只有水可扩散，万叶约 3 次
+  - {reaction: 扩散, by: 3, element: 水, count: 3}
+note: 约 17.5 秒一轮；没有反应，靠芙宁娜大招增伤和夜兰协同；芙宁娜增伤需要队伍有掉血 / 回血。
+sources:
+  - https://keqingmains.com/furina/
+  - https://keqingmains.com/ayato/
+  - https://keqingmains.com/yelan/

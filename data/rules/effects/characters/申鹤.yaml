@@ -1,0 +1,64 @@
+# 申鹤：E 给全队冰翎（冰伤按申鹤攻击力加算），大招减冰 / 物理抗，固有天赋给增伤。
+role: 加伤
+build: {stat: atk, er: 1.6}  # 冰翎按申鹤自己的攻击力
+actions:
+  skill: [{talent: skill, label: 点按技能伤害}]
+  "skill(hold)": [{talent: skill, label: 长按技能伤害}]
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 持续伤害, n: 6}  # 领域 12 秒，约每 2 秒一跳
+effects:
+  - id: shenhe_quill
+    text: skill
+    target: team
+    stat: flat_dmg
+    only: {hit_element: [冰]}
+    from: {stat: atk, of: owner}
+    talent: {kind: skill, label: 伤害值提升}
+    hits_cap: 10  # 点按 5 次 / 长按 7 次，一个循环一般点按 + 长按各一次，保守按 10 次
+  - id: shenhe_q_shred_cryo
+    target: enemy
+    stat: res
+    element: 冰
+    value: 0.15  # 参数表「抗性降低」10 级的数（1 级 6%，10 级起 15%）；引擎的减抗不读技能参数
+    talent: {kind: burst, label: 抗性降低}
+    uptime: 0.6  # 12 秒，循环约 20 秒
+  - id: shenhe_q_shred_phys
+    target: enemy
+    stat: res
+    element: 物理
+    value: 0.15
+    talent: {kind: burst, label: 抗性降低}
+    uptime: 0.6
+  - id: shenhe_p1
+    passive: 1
+    target: team
+    stat: cryo_dmg_
+    value: 0.15
+    uptime: 0.6  # 领域内的场上角色
+  - id: shenhe_p2_press
+    passive: 2
+    target: team
+    stat: [skill_dmg_, burst_dmg_]
+    value: 0.15
+    uptime: 0.5  # 点按后 10 秒
+  - id: shenhe_p2_hold
+    passive: 2
+    target: team
+    stat: [normal_dmg_, charged_dmg_, plunging_dmg_]
+    value: 0.15
+    uptime: 0.7  # 长按后 15 秒
+  - id: shenhe_c2
+    cons: 2
+    target: team
+    stat: critDMG_
+    only: {hit_element: [冰]}
+    value: 0.15
+    uptime: 0.7  # 领域延长到 18 秒
+  - id: shenhe_c4
+    cons: 4
+    unmodeled: 冰翎触发叠「霜霄诀」，下次 E 每层 +5%（至多 50 层）；只影响申鹤自己的 E，层数取决于队友命中次数
+  - id: shenhe_c6
+    cons: 6
+    unmodeled: 普攻 / 重击触发冰翎不消耗次数，hits_cap 没有按命座放开
+sources: ["Snap.Metadata Avatar/10000063.json", "https://keqingmains.com/shenhe/"]

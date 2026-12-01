@@ -1,0 +1,121 @@
+# 闲云（Xianyun）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Xianyun
+name: 闲云
+element: 风
+weapon_type: 法器
+status: complete
+game_version: '5.5'
+updated: '2026-11-09'
+roles:
+- 辅助
+builds:
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 翠绿之影
+  - pieces: 4
+    sets:
+    - 昔时之歌
+  - pieces: 4
+    sets:
+    - 昔日宗室之仪
+  main_stats:
+    sands:
+    - enerRech_
+    - atk_
+    goblet:
+    - atk_
+    circlet:
+    - atk_
+    - critRate_
+  sub_weights:
+    atk_: 1.0
+    enerRech_: 1.0
+    critRate_: 0.45
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.0
+    burst: 1.0
+  weapons:
+    best:
+    - 鹤鸣余音
+    good:
+    - 证誓之明瞳
+    - 天空之卷
+    - 西风秘典
+  weights_note: 暴击率（装备西风秘典时）按条件词条 ×0.6
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 长夜之誓
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  - pieces: 4
+    sets:
+    - 沙上楼阁史话
+  main_stats:
+    sands:
+    - atk_
+    goblet:
+    - anemo_dmg_
+    - atk_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    atk_: 0.75
+    enerRech_: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.6
+    skill: 1.0
+    burst: 1.0
+  weapons:
+    best:
+    - 溢彩心念
+    good:
+    - 鹤鸣余音
+    - 神乐之真意
+    - 流浪乐章
+er:
+  median: 2.0
+  min: 1.5
+  max: 2.65
+  n: 15
+reference:
+  atk:
+    median: 3000.0
+    min: 2500.0
+    max: 4000.0
+    n: 17
+  critRate_:
+    median: 0.4
+    min: 0.3
+    max: 0.6
+    n: 7
+links: []
+sources:
+- name: 原神 BWIKI「闲云/攻略」
+  url: https://wiki.biligame.com/ys/%E9%97%B2%E4%BA%91/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '5.5'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（12 篇：七七、嘉明、坎蒂丝、旅行者/火、枫原万叶、琳妮特、瓦雷莎、芙宁娜、菲米尼、迪卢克、迪希雅、魈）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

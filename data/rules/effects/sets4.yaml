@@ -1,0 +1,137 @@
+# 圣遗物 4 件套和带条件的 2 件套效果（P1c，队伍伤害估算用）。静态 2 件套在 sets.yaml，配装搜索用那边。
+# 字段同 characters/ 下的 effects（见 calc/effects.py 模块说明）；piece 是需要的件数（默认 4）。
+# tests/test_effects.py 把数值和 Snap.Metadata ReliquarySet.json 的描述比对。
+# 约定：「造成的伤害提升」写 all_dmg_；「元素伤害加成」写 7 个元素增伤（elements 锚点，不含物理）；
+# 月曜反应（月感电 / 月绽放 / 月结晶）、星超导和「月兆」相关的加成引擎没实现，写 unmodeled。
+# 只有治疗、护盾、能量的效果写 note。勇士之心 / 行者之心等低星套装只有 2 件套静态效果，不写。
+source: Snap.Metadata Genshin/CHS/ReliquarySet.json
+elements: &ele [pyro_dmg_, hydro_dmg_, dendro_dmg_, electro_dmg_, cryo_dmg_, anemo_dmg_, geo_dmg_]
+sets:
+  昔日宗室之仪:
+    - {id: noblesse_4, target: team, stat: atk_, value: 0.20, uptime: 0.8}
+  翠绿之影:
+    - {id: vv_swirl, stat: swirl_dmg_, value: 0.60}
+    - {id: vv_shred, target: enemy, stat: res, element: swirled, value: 0.40, uptime: 0.9}
+  千岩牢固:
+    - {id: tom_atk, target: team, stat: atk_, value: 0.20, uptime: 0.5}  # 3 秒，靠战技反复触发
+  教官:
+    - {id: instructor_4, target: team, stat: eleMas, value: 120, uptime: 0.8}
+  深林的记忆:
+    - {id: deepwood_shred, target: enemy, stat: res, element: 草, value: 0.30, uptime: 0.9}
+  绝缘之旗印:
+    - {id: emblem_4, stat: burst_dmg_, from: {stat: enerRech_, of: self, ratio: 0.25, cap: 0.75}}
+  炽烈的炎之魔女:
+    - {id: cw_reaction, stat: [overloaded_dmg_, burning_dmg_, burgeon_dmg_], value: 0.40}
+    - {id: cw_amp, stat: [vaporize_dmg_, melt_dmg_], value: 0.15}
+    - {id: cw_stacks, stat: pyro_dmg_, value: 0.075, stacks: 3, uptime: 0.7, check: ["50%"]}  # 2 件套 15% 的 50%，叠 3 层
+
+  # ---------- 主 C 常用 ----------
+  冰风迷途的勇士:
+    # 敌人冰附着：冻结 / 永冻队伍里大部分时间满足；冻结额外 +20%：首领不能冻，按 0.4 估。非冰队伍不该用这套
+    - {id: blizzard_cryo, stat: critRate_, value: 0.20, uptime: 0.8}
+    - {id: blizzard_frozen, stat: critRate_, value: 0.20, uptime: 0.4}
+  角斗士的终幕礼:
+    - {id: gladiator_4, stat: normal_dmg_, value: 0.35, only: {weapon: [单手剑, 双手剑, 长柄武器]}}
+  追忆之注连:
+    - {id: shimenawa_4, stat: [normal_dmg_, charged_dmg_, plunging_dmg_], value: 0.50, uptime: 0.8}  # 战技后 10 秒，普攻主 C 的输出基本在这段里
+  流浪大地的乐团:
+    - {id: wanderer_4, stat: charged_dmg_, value: 0.35, only: {weapon: [法器, 弓]}}
+  苍白之火:
+    - {id: pale_flame_atk, stat: atk_, value: 0.09, stacks: 2, uptime: 0.85}  # 战技命中后 7 秒，2 层
+    - {id: pale_flame_phys, stat: physical_dmg_, value: 0.25, uptime: 0.8, check: ["100%"]}  # 叠满 2 层时 2 件套物伤再 +25%
+  华馆梦醒形骸记:
+    - {id: husk_4, stat: [def_, geo_dmg_], value: 0.06, stacks: 4, uptime: 0.85}  # 在场岩伤命中 / 后台每 3 秒 1 层，开场需要叠
+  沉沦之心:
+    - {id: heart_of_depth_4, stat: [normal_dmg_, charged_dmg_], value: 0.30, uptime: 0.8}  # 战技后 15 秒
+  平息鸣雷的尊者:
+    - {id: thundersoother_4, stat: all_dmg_, value: 0.35, uptime: 0.7}  # 需要敌人身上有雷；队里有雷挂元素时
+  如雷的盛怒:
+    - {id: thundering_reaction, stat: [overloaded_dmg_, electrocharged_dmg_, superconduct_dmg_, hyperbloom_dmg_], value: 0.40}
+    - {id: thundering_aggravate, stat: aggravate_dmg_, value: 0.20}
+    - {id: thundering_lunar, unmodeled: 月感电 / 星超导反应伤害 +20% 引擎没实现}
+  饰金之梦:
+    # 假设队友 1 个同元素、2 个不同元素（如艾尔海森 + 纳西妲 + 两个非草）：攻击 +14% × 1，精通 +50 × 2；
+    # 触发反应后 8 秒、8 秒一次，反应队伍里接近常驻。实际按队伍组成变化，引擎不读队伍元素
+    - {id: gilded_atk, stat: atk_, value: 0.14, stacks: 1, uptime: 0.9}
+    - {id: gilded_em, stat: eleMas, value: 50, stacks: 2, uptime: 0.9}
+  乐园遗落之花:
+    - {id: paradise_base, stat: [bloom_dmg_, hyperbloom_dmg_, burgeon_dmg_], value: 0.40}
+    # 触发后每层把上面的 40% 再提 25%（即 +10%），4 层，绽放类队伍持续触发
+    - {id: paradise_stacks, stat: [bloom_dmg_, hyperbloom_dmg_, burgeon_dmg_], value: 0.10, stacks: 4, uptime: 0.9, check: ["25%"]}
+    - {id: paradise_lunar, unmodeled: 月绽放反应伤害提升引擎没实现}
+  水仙之梦:
+    # 普攻 / 重击 / 下落 / 战技 / 爆发各自独立 1 层，3 层要三种攻击都在 8 秒内命中：按 3 层 × 0.7 估
+    - {id: nymph_atk, stat: atk_, value: 0.25, uptime: 0.7}
+    - {id: nymph_hydro, stat: hydro_dmg_, value: 0.15, uptime: 0.7}
+  花海甘露之光:
+    - {id: vourukasha_base, stat: [skill_dmg_, burst_dmg_], value: 0.10}
+    # 受到伤害后 5 秒，每层把 10% 再提 80%（即 +8%），5 层；深渊挨打次数有限，按 0.3 估
+    - {id: vourukasha_hurt, stat: [skill_dmg_, burst_dmg_], value: 0.08, stacks: 5, uptime: 0.3, check: ["80%"]}
+  黄金剧团:
+    - {id: troupe_4, stat: skill_dmg_, value: 0.25}
+    # 后台再 +25%（登场 2 秒后移除）：假设后台放技能的角色（芙宁娜、纳西妲后台协同）；在场打战技的角色该是 0
+    - {id: troupe_offfield, stat: skill_dmg_, value: 0.25, uptime: 0.8}
+  回声之林夜话:
+    - {id: nighttime_geo, stat: geo_dmg_, value: 0.20, uptime: 0.8}  # 战技后 10 秒
+    # 结晶护盾下再提 150%（+30%）：要有其他元素挂着才有晶片，按 0.3 估
+    - {id: nighttime_shield, stat: geo_dmg_, value: 0.30, uptime: 0.3, check: ["150%"]}
+    - {id: nighttime_lunar, unmodeled: 「月结晶的月笼」作为提高条件之一引擎没实现}
+  谐律异想断章:
+    - {id: fragment_4, stat: all_dmg_, value: 0.18, stacks: 3, uptime: 0.85}  # 生命之契变化即叠，阿蕾奇诺等基本常驻
+  未竟的遐思:
+    # 有燃烧敌人时常驻 50%；没有燃烧时开场 6 秒后每秒降 10%。按燃烧队伍里多数时间 + 非燃烧的折扣估 0.6
+    - {id: unfinished_4, stat: all_dmg_, value: 0.50, uptime: 0.6}
+  黑曜秘典:
+    - {id: obsidian_2, piece: 2, stat: all_dmg_, value: 0.15, uptime: 0.9}  # 夜魂加持且在场；夜魂角色在场输出时基本满足
+    - {id: obsidian_4, stat: critRate_, value: 0.40, uptime: 0.8}  # 在场消耗夜魂值后 6 秒，1 秒一次
+  烬城勇者绘卷:
+    # 触发本元素相关反应后，全队「反应相关元素」的增伤 +12%（15 秒），夜魂加持下再 +28%（20 秒）。
+    # 引擎不知道是哪种反应、哪些元素：按全部元素近似（相关反应基本覆盖队里的元素）；同名套装不叠加（引擎不检查）
+    - {id: scroll_base, target: team, stat: *ele, value: 0.12, uptime: 0.9}
+    - {id: scroll_nightsoul, target: team, stat: *ele, value: 0.28, uptime: 0.7}  # 装备者处于夜魂加持时触发才有（希诺宁 / 恰斯卡等）
+  深廊终曲:
+    # 元素能量为 0（丝柯克这类无能量大招的角色）时普攻 / 爆发各 +60%，打一种会让另一种失效 6 秒：
+    # 按「普攻为主、爆发穿插」估；普通有能量的角色实际吃不到，引擎不检查能量
+    - {id: finale_normal, stat: normal_dmg_, value: 0.60, uptime: 0.7}
+    - {id: finale_burst, stat: burst_dmg_, value: 0.60, uptime: 0.5}
+  长夜之誓:
+    - {id: long_night_4, stat: plunging_dmg_, value: 0.15, stacks: 5, uptime: 0.8}  # 下落 / 重击 / 战技命中叠层，6 秒；下落主 C 循环里基本满层
+  染血的骑士道:
+    - {id: bloodstained_4, stat: charged_dmg_, value: 0.50, uptime: 0.2}  # 击败敌人后 10 秒；深渊单体很少触发
+  逆飞的流星:
+    - {id: retracing_4, stat: [normal_dmg_, charged_dmg_], value: 0.40, uptime: 0.5}  # 护盾下；有钟离等常驻护盾时接近 1，没有为 0
+  辰砂往生录:
+    - {id: vermillion_base, stat: atk_, value: 0.08, uptime: 0.8}  # 大招后 16 秒「潜光」，退场消失
+    - {id: vermillion_stacks, stat: atk_, value: 0.10, stacks: 4, uptime: 0.7}  # 生命值降低叠层，每 0.8 秒一次，叠满要几秒
+  来歆余响:
+    # 36% 概率 + 未触发时每次 +20%，平均约一半的普攻段吃到「70% 攻击力」加算
+    - id: echoes_4
+      stat: flat_dmg
+      only: {attack: [normal]}
+      from: {stat: atk, of: self, ratio: 0.70}
+      uptime: 0.5
+  逐影猎人:
+    - {id: marechaussee_4, stat: critRate_, value: 0.12, stacks: 3, uptime: 0.85}  # 生命值变化即叠，那维莱特 / 芙宁娜队伍基本常驻
+
+  # ---------- 无法建模 / 只影响治疗 ----------
+  悠古的磐岩:
+    - {id: petra_4, unmodeled: 拾取晶片后全队获得「晶片对应元素」35% 增伤，引擎没有晶片元素的概念（只能给一种元素）；月结晶触发也未实现}
+  海染砗磲:
+    - {id: ocean_clam_4, unmodeled: 按治疗量累计的海染泡沫伤害（不吃精通 / 等级）是独立伤害段，引擎没有治疗量模型}
+  穹境示现之夜:
+    # 装备者在场、队伍触发月曜反应时：初辉 15% / 满辉 30% 暴击率（在场时按 0.9）；「月辉明光」每种 +10% 全队月曜反应伤害
+    # （同种不叠加：两人都穿这一套会多算一次）
+    - {id: nightsky_4_crit, moonsign: 1, stat: critRate_, value: 0.15, uptime: 0.9}
+    - {id: nightsky_4_crit_full, moonsign: 2, stat: critRate_, value: 0.15, uptime: 0.9, check: ["30%"]}
+    - {id: nightsky_4_lunar, moonsign: 1, target: team, stat: [lunarcharged_dmg_, lunarbloom_dmg_, lunarcrystallize_dmg_], value: 0.1}
+  纺月的夜歌:
+    # 造成元素伤害后 8 秒（后台也能触发）：初辉 60 / 满辉 120 全队精通；「月辉明光」+10% 全队月曜反应伤害
+    - {id: silken_moon_4_em, moonsign: 1, target: team, stat: eleMas, value: 60, uptime: 0.9}
+    - {id: silken_moon_4_em_full, moonsign: 2, target: team, stat: eleMas, value: 60, uptime: 0.9, check: ["120"]}
+    - {id: silken_moon_4_lunar, moonsign: 1, target: team, stat: [lunarcharged_dmg_, lunarbloom_dmg_, lunarcrystallize_dmg_], value: 0.1}
+  晨星与月的晓歌:
+    # 装备者在后台时：月曜反应伤害 +20%，满辉再 +40%（上场 3 秒后移除；按后台角色穿，覆盖率 0.9）
+    - {id: morning_moon_4, stat: [lunarcharged_dmg_, lunarbloom_dmg_, lunarcrystallize_dmg_], value: 0.2, uptime: 0.9}
+    - {id: morning_moon_4_full, moonsign: 2, stat: [lunarcharged_dmg_, lunarbloom_dmg_, lunarcrystallize_dmg_], value: 0.4, uptime: 0.9}
+  被怜爱的少女:
+    - {id: maiden_4, note: 只提升受治疗加成，不影响伤害}

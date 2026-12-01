@@ -1,0 +1,81 @@
+# 沃雅妮莎（Vodyanitsa）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Vodyanitsa
+name: 沃雅妮莎
+element: 水
+weapon_type: 法器
+status: complete
+game_version: '7.1'
+updated: '2026-11-09'
+roles:
+- 辅助
+- 治疗
+builds:
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 千岩牢固
+  - pieces: 4
+    sets:
+    - 烬城勇者绘卷
+  - pieces: 4
+    sets:
+    - 昔时之歌
+  main_stats:
+    sands:
+    - hp_
+    goblet:
+    - hp_
+    circlet:
+    - hp_
+  sub_weights:
+    hp_: 1.0
+    atk_: 0.75
+    critRate_: 1.0
+    critDMG_: 1.0
+    eleMas: 0.75
+    enerRech_: 0.55
+  weights_source: ReliquaryAffixWeight
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 0.0
+  weapons:
+    best:
+    - 漩流颂歌
+    good:
+    - 讨龙英杰谭
+    - 遗祀玉珑
+    - 乘浪的回旋
+  weights_note: 'BWIKI 优先级折算为 {''hp_'': 1.0}，与胡桃表不同时以胡桃表为准'
+er: null
+reference:
+  hp:
+    median: 60000.0
+    min: 55000.0
+    max: 65000.0
+    n: 2
+links: []
+sources:
+- name: 原神 BWIKI「沃雅妮莎/攻略」
+  url: https://wiki.biligame.com/ys/%E6%B2%83%E9%9B%85%E5%A6%AE%E8%8E%8E/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '7.1'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: Snap.Metadata ReliquaryAffixWeight.json
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 第一套配装的副词条权重
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（2 篇：桑多涅、薇斯纳）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

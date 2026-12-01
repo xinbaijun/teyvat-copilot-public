@@ -1,0 +1,87 @@
+# 菈乌玛：草辅助（月绽放），长按 E 消耗草露打一次视为月绽放的伤害、展开霜林圣域（持续攻击、降草 / 水抗），
+# 大招给全队「苍色祷歌」：每层让一次月绽放伤害加算菈乌玛精通的 400%；满辉时天赋 1 给月绽放暴击。
+# 自动审核（按 GO 公式 + 元数据技能文本估覆盖率和命中次数，未经人工复核）：
+# - 出招：一轮（约 20 秒）长按 E + Q。长按 E 按消耗 2 枚草露（和奈芙尔分草露），GO 的长按二段伤害 × 草露数，写成 n: 2；
+#   霜林圣域 15 秒，按一轮约 6 次攻击估计（6 命的额外月绽放同样 6 次）；
+# - 苍色祷歌：Q 给 18 层 + 月咏转化至多 18 层，单目标下一轮的月绽放段（奈芙尔约 20 段）基本都吃到，
+#   但每层只持续 15 秒，覆盖率按 0.8；6 命普攻转月绽放没算（原型里她不站场普攻）。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17", reviewed: "2026-11-17",
+         review_source: 自动审核}
+moonsign: true  # 月兆角色（GO flags.isMoonsign）
+role: 加伤
+build: {stat: eleMas, er: 1.4}
+actions:
+  skill:  # 长按（原型写 skill(hold)，没写 skill(hold) 键时也落到这里）
+    - {talent: skill, label: 长按一段伤害}
+    - {talent: skill, label: 长按二段伤害, reaction: 月绽放, n: 2}  # × 消耗的草露数
+    - {talent: skill, param: 4, plus: [{param: 5, stat: eleMas}], n: 6}  # 霜林圣域攻击
+    - {value: 1.85, stat: eleMas, cons: 6, reaction: 月绽放, n: 6}  # 6 命：圣域每次攻击额外一次月绽放伤害
+  burst: []
+effects:
+  - id: lauma_p2
+    passive: 2
+    stat: skill_dmg_
+    from: {stat: eleMas, of: self, ratio: 0.0004, cap: 0.32}
+  - id: lauma_e
+    text: skill
+    target: enemy
+    stat: res
+    element: 草
+    talent: {kind: skill, label: 元素抗性降低}
+    uptime: 0.9  # 圣域 15 秒持续命中，每次 10 秒，E 冷却 12 秒
+  - id: lauma_e_2
+    text: skill
+    target: enemy
+    stat: res
+    element: 水
+    talent: {kind: skill, label: 元素抗性降低}
+    uptime: 0.9
+  - {id: lauma_x, note: 苍色祷歌对绽放 / 超绽放 / 烈绽放的加算（bloom_dmgInc 等）：引擎的剧变反应不吃加算，没算}
+  - id: lauma_q
+    text: burst
+    target: team
+    stat: lunarbloom_dmgInc
+    talent: {kind: burst, label: 月绽放反应伤害提升}
+    from: {stat: eleMas, of: owner}
+    uptime: 0.8  # 苍色祷歌每层 15 秒，一轮约 20 段月绽放基本都吃到
+  - id: lauma_c2
+    cons: 2
+    target: team
+    stat: lunarbloom_dmgInc
+    from: {stat: eleMas, of: owner, ratio: 4}
+    uptime: 0.8
+  - {id: lauma_p1, passive: 1, note: 初辉时绽放 / 超绽放 / 烈绽放可暴击：引擎的剧变反应不暴击，没算}
+  - id: lauma_p1_4
+    passive: 1
+    target: team
+    moonsign: 2
+    stat: lunarbloom_critRate_
+    value: 0.1
+    uptime: 0.95  # E 后 20 秒，E 冷却 12 秒
+  - id: lauma_p1_5
+    passive: 1
+    target: team
+    moonsign: 2
+    stat: lunarbloom_critDMG_
+    value: 0.2
+    uptime: 0.95
+  - id: lauma_p3
+    passive: 3
+    target: team
+    stat: lunarbloom_baseDmg_
+    from: {stat: eleMas, of: owner, ratio: 0.000175, cap: 0.14}
+  - id: lauma_c2_2
+    cons: 2
+    target: team
+    moonsign: 2
+    stat: lunarbloom_dmg_
+    value: 0.4
+  - id: lauma_c6
+    cons: 6
+    target: team
+    moonsign: 2
+    stat: lunarbloom_specialDmg_
+    value: 0.25
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Lauma/index.tsx",
+          "Snap.Metadata Avatar/10000119.json", "Snap.Metadata HyperLinkName.json（月咏、苍色祷歌、草露）",
+          "gcsim pkg/core/player/verdantdew.go（a284a499b336）：草露产出"]

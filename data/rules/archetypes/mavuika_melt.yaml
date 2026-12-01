@@ -1,0 +1,20 @@
+# 玛薇卡融化：茜特菈莉挂冰、降火水抗，希诺宁降抗、爱可菲 / 班尼特补增益；队友消耗夜魂值给玛薇卡攒战意，大招后驰轮车普攻打融化。
+# 社区参考：KQM gcsim 库（随包快照 game/bundled/community/kqm_teams.json）里玛薇卡 + 茜特菈莉 + 希诺宁 / 爱可菲 + 班尼特 / 尼可 的队伍。
+id: mavuika_melt
+name: 玛薇卡融化
+reactions: [融化]
+slots:
+  - {any_of: [玛薇卡], role: 主C, reactions: {融化: 0.35}}  # 冰附着只靠茜特菈莉后台，约三分之一的火伤能融化
+  - {any_of: [茜特菈莉], role: 减抗}
+  - {any_of: [希诺宁, 爱可菲, 枫原万叶], role: 减抗}
+  - {any_of: [班尼特, 尼可, 希诺宁], role: 加攻}
+rotation:
+  - {slot: 1, do: [skill, burst], time: 2.5, note: 伊兹帕帕跟随、护盾}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [burst, skill], time: 2.0}
+  - {slot: 0, do: ["skill(hold)", burst, "attack(9)"], time: 11.0, note: 驰轮车形态，大招后死生之炉期间普攻}
+note: 约 18 秒一轮；玛薇卡的战意来自队友消耗夜魂值和普攻命中，纳塔队友越多攒得越快。
+sources:
+  - https://keqingmains.com/mavuika/
+  - https://keqingmains.com/citlali/
+  - "KQM gcsim 库 kNgftcWMgtfT（玛薇卡 茜特菈莉 希诺宁 班尼特）、FzcfMQJmQw6j（玛薇卡 爱可菲 茜特菈莉 班尼特），见 game/bundled/community/kqm_teams.json"

@@ -1,0 +1,26 @@
+# 草国家队：雷电将军 + 纳西妲 + 行秋 + 香菱，水火雷草混合，蒸发、激化、超绽放、烈绽放都有一点。
+id: dendro_national
+name: 草国家队
+reactions: [蒸发, 超激化, 超绽放, 烈绽放]
+slots:
+  # 雷电将军的超激化（草被水抢走，覆盖率约四分之一）暂不写：效果表用 n 表示愿力层数，激化的加算伤害会被 n 放大几十倍
+  - {any_of: [雷电将军], role: 主C}
+  - {any_of: [纳西妲], role: 加伤}
+  - {any_of: [行秋, 夜兰], role: 副C}
+  - {any_of: [香菱], role: 副C, reactions: {蒸发: 0.35}}  # 水被草消耗做核，蒸发比雷国家队少
+rotation:
+  - {slot: 0, do: [skill], time: 1.0}
+  - {slot: 1, do: ["skill(hold)", burst], time: 3.0}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [burst, skill], time: 2.5}
+  - {slot: 0, do: [burst, "attack(7)"], time: 9.0, note: 梦想一心期间普攻, procs: {1: 7, 2: 7}}
+transformative:
+  # 行秋 + 纳西妲产核，雷电普攻打成超绽放约 5 次，香菱的火打成烈绽放约 3 次
+  - {reaction: 超绽放, by: 0, count: 5}
+  - {reaction: 烈绽放, by: 3, count: 3}
+note: 约 18 秒一轮；反应混杂，原核去向和反应占比都是粗估，可信度低于其他原型。
+sources:
+  - https://keqingmains.com/raiden/
+  - https://keqingmains.com/nahida/
+  - https://keqingmains.com/xiangling/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions

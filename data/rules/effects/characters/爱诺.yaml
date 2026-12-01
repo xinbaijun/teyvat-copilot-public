@@ -1,0 +1,104 @@
+# 爱诺：水月兆四星辅助，Q「冷静一下鸭」后台间歇发射水弹挂水（满辉时间隔缩短），天赋 2 按精通加大招伤害。
+# 自动审核（2026-11-17，按 GO 公式 + 元数据技能文本估覆盖率和命中次数，未经人工复核）：
+# 水弹间隔按 gcsim internal/characters/aino（a284a499b336）：平时 1.5 秒、满辉 0.7 秒，持续约 14 秒 → 一轮约 9 / 20 发；
+# 1 命 E / Q 后 15 秒的精通、6 命 Q 后 15 秒的反应加成按 E 10 秒 / Q 13.5 秒冷却、一轮各一次，覆盖率 0.8。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17", reviewed: "2026-11-17",
+         review_source: 自动审核}
+moonsign: true  # 月兆角色（GO flags.isMoonsign）
+role: 挂元素
+build: {stat: eleMas, er: 1.4}
+actions:
+  skill: [{talent: skill, label: 一段伤害}, {talent: skill, label: 二段伤害}]
+  burst:
+    - {talent: burst, label: 水弹伤害, n: 9}
+    - {talent: burst, label: 水弹伤害, n: 11, moonsign: 2, passive: 1}  # 天赋 1：满辉时间隔 1.5 → 0.7 秒
+effects:
+  - id: aino_p2
+    passive: 2
+    only: {attack: [burst]}
+    stat: flat_dmg
+    from: {stat: eleMas, of: self, ratio: 0.5}
+  - id: aino_c1
+    cons: 1
+    stat: eleMas
+    value: 80
+    uptime: 0.8
+  - id: aino_c1_2
+    cons: 1
+    target: team
+    stat: eleMas
+    value: 80
+    uptime: 0.8
+  - id: aino_c6
+    cons: 6
+    target: team
+    stat: electrocharged_dmg_
+    value: 0.15
+    uptime: 0.8
+  - id: aino_c6_2
+    cons: 6
+    target: team
+    moonsign: 2
+    stat: electrocharged_dmg_
+    value: 0.2
+    uptime: 0.8
+  - id: aino_c6_3
+    cons: 6
+    target: team
+    stat: bloom_dmg_
+    value: 0.15
+    uptime: 0.8
+  - id: aino_c6_4
+    cons: 6
+    target: team
+    moonsign: 2
+    stat: bloom_dmg_
+    value: 0.2
+    uptime: 0.8
+  - id: aino_c6_5
+    cons: 6
+    target: team
+    stat: lunarcharged_dmg_
+    value: 0.15
+    uptime: 0.8
+  - id: aino_c6_6
+    cons: 6
+    target: team
+    moonsign: 2
+    stat: lunarcharged_dmg_
+    value: 0.2
+    uptime: 0.8
+  - id: aino_c6_7
+    cons: 6
+    target: team
+    stat: lunarbloom_dmg_
+    value: 0.15
+    uptime: 0.8
+  - id: aino_c6_8
+    cons: 6
+    target: team
+    moonsign: 2
+    stat: lunarbloom_dmg_
+    value: 0.2
+    uptime: 0.8
+  - id: aino_c6_9
+    cons: 6
+    target: team
+    stat: lunarcrystallize_dmg_
+    value: 0.15
+    uptime: 0.8
+  - id: aino_c6_10
+    cons: 6
+    target: team
+    moonsign: 2
+    stat: lunarcrystallize_dmg_
+    value: 0.2
+    uptime: 0.8
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Aino/index.tsx"]
+# GO 的伤害段（actions 候选，按需挑选并写命中次数 n）：
+#   charged.cyclicDmg: {talent: auto, label: 重击循环伤害, type: charged}
+#   charged.finalDmg: {talent: auto, label: 重击终结伤害, type: charged}
+#   skill.dmg1: {talent: skill, label: 一段伤害}
+#   skill.dmg2: {talent: skill, label: 二段伤害}
+#   burst.ballDmg: {talent: burst, label: 水弹伤害}
+#   constellation2.dmg: 自定义公式 sum(prod(percent(dm.constellation2.atkDmg), input.total.atk), prod(percent(dm.co

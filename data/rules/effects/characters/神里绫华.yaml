@@ -1,0 +1,35 @@
+# 神里绫华：冰华 + 霜灭为主要输出，冲刺附魔后普攻 / 重击补伤害（附魔见 characters.yaml）。
+role: 主C
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  burst:
+    - {talent: burst, label: 切割伤害, n: 19}  # 5 秒，单体约 19 次切割
+    - {talent: burst, label: 绽放伤害}
+  charge: [{talent: auto, label: 重击伤害}]  # 倍率已含 *3
+effects:
+  - id: ayaka_p1
+    passive: 1
+    stat: [normal_dmg_, charged_dmg_]
+    value: 0.3
+    uptime: 0.8  # 冰华后 6 秒，普攻 / 重击大多在这段时间里打
+  - id: ayaka_p2
+    passive: 2
+    stat: cryo_dmg_
+    value: 0.18
+    uptime: 0.9  # 冲刺命中后 10 秒，循环里反复刷新
+  - id: ayaka_c2
+    cons: 2
+    unmodeled: 额外两股 20% 的小霜见雪关扉（大招总伤害约 ×1.4），actions 的段数不随命座变
+  - id: ayaka_c4
+    cons: 4
+    target: enemy
+    stat: def_red
+    value: 0.3
+    uptime: 0.6  # 霜灭 5 秒 + 6 秒，大招伤害全部吃到，普攻 / 战技部分吃到
+  - id: ayaka_c6
+    cons: 6
+    stat: all_dmg_
+    only: {attack: [charged]}
+    value: 2.98
+    hits_cap: 2  # 每 10 秒一次，循环约 20 秒按两次重击
+sources: ["Snap.Metadata Avatar/10000002.json", "https://keqingmains.com/ayaka/"]

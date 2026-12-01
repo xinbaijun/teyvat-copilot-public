@@ -1,0 +1,67 @@
+{
+ "_note": "假数据：结构同 Snap.Metadata，技能文本是测试用的自编内容；pages 是假的 wiki 页面（kind 是页面类别，默认 character）和最后编辑时间",
+ "pages": {
+  "胡桃/攻略": {"file": "胡桃_攻略.wikitext", "timestamp": "2026-11-05T10:00:00Z"},
+  "行秋/攻略": {"file": "行秋_攻略.wikitext", "timestamp": "2025-02-20T10:00:00Z"},
+  "夜兰/攻略": {"file": "夜兰_攻略.wikitext", "timestamp": "2026-10-01T10:00:00Z"},
+  "护摩之杖": {"file": "护摩之杖.wikitext", "timestamp": "2026-09-27T10:00:00Z", "kind": "weapon"},
+  "追忆之注连": {"file": "追忆之注连.wikitext", "timestamp": "2026-04-13T10:00:00Z", "kind": "artifact"},
+  "深境螺旋": {"file": "深境螺旋.wikitext", "timestamp": "2025-09-17T10:00:00Z", "kind": "challenge"}
+ },
+ "Avatar": {
+  "10000046": {"Id": 10000046, "Name": "胡桃", "Weapon": 13, "FetterInfo": {"VisionBefore": "火"},
+   "SkillDepot": {
+    "Skills": [{"Name": "往生秘传枪法", "Description": "普通攻击：至多六段连续枪击。重击：消耗体力向前冲锋。"},
+               {"Name": "蝶引来生", "Description": "消耗一部分生命值，进入彼岸蝶舞状态：基于生命值上限提高攻击力，攻击转为火元素伤害。"}],
+    "EnergySkill": {"Name": "安神秘法", "Description": "造成火元素范围伤害，并恢复生命值。"},
+    "Inherents": [{"Name": "蝶隐之时", "Description": "彼岸蝶舞结束后，队伍中其他角色暴击率提高。"},
+                  {"Name": "血之灶火", "Description": "生命值低于或等于50%时，获得火元素伤害加成。"}],
+    "Talents": [{"Name": "赤团开时斜飞去", "Description": "彼岸蝶舞状态下，重击不消耗体力。"},
+                {"Name": "最不安神晴又复雨", "Description": "血梅香的伤害提高。"},
+                {"Name": "逗留采血色", "Description": "元素战技等级提高3级。"},
+                {"Name": "伴君眠花房", "Description": "敌人被击败时，队伍其他角色暴击率提高。"},
+                {"Name": "无可奈何燃花作香", "Description": "元素爆发等级提高3级。"},
+                {"Name": "幽蝶能留一缕芳", "Description": "生命值降至25%以下时，抗性和暴击率大幅提高。"}]}},
+  "10000025": {"Id": 10000025, "Name": "行秋", "Weapon": 1, "FetterInfo": {"VisionBefore": "水"},
+   "SkillDepot": {
+    "Skills": [{"Name": "古华剑法", "Description": "普通攻击：至多五段连续剑击。"},
+               {"Name": "古华剑·画雨笼山", "Description": "挥剑造成水元素伤害，生成雨帘剑：提高抗打断能力，并按比例减少受到的伤害。"}],
+    "EnergySkill": {"Name": "古华剑·裁雨留虹", "Description": "生成虹剑势：普通攻击时发动剑雨攻击，造成水元素伤害。"},
+    "Inherents": [{"Name": "虚实工笔", "Description": "雨帘剑破碎或时间结束时，恢复角色生命值。"}],
+    "Talents": [{"Name": "重帘留香", "Description": "雨帘剑数量增加1。"},
+                {"Name": "天青现虹", "Description": "剑雨攻击使敌人水元素抗性降低。"},
+                {"Name": "织诗成锦", "Description": "元素爆发等级提高3级。"},
+                {"Name": "孤舟斩蛟", "Description": "虹剑势状态下，元素战技伤害提高。"},
+                {"Name": "雨深闭门", "Description": "元素战技等级提高3级。"},
+                {"Name": "万文集此", "Description": "剑雨攻击的剑数变化，并在第三次剑雨时恢复元素能量。"}]}},
+  "10000060": {"Id": 10000060, "Name": "夜兰", "Weapon": 12, "FetterInfo": {"VisionBefore": "水"},
+   "SkillDepot": {
+    "Skills": [{"Name": "潜形隐曜弓", "Description": "普通攻击：至多四段射击。"},
+               {"Name": "萦络纵命索", "Description": "拉出络命丝，造成水元素伤害。"}],
+    "EnergySkill": {"Name": "渊图玲珑骰", "Description": "生成玄掷玲珑，跟随角色普通攻击协同攻击。"},
+    "Inherents": [], "Talents": []}}
+ },
+ "Weapon": [
+  {"Id": 13501, "Name": "护摩之杖", "RankLevel": 5, "WeaponType": 13,
+   "Affix": {"Name": "无羁的朱赤之蝶", "Descriptions": [{"Level": 0, "Description": "生命值提升，并基于生命值上限获得攻击力加成。"}]}}
+ ],
+ "ReliquarySet": [
+  {"SetId": 15006, "Name": "炽烈的炎之魔女", "NeedNumber": [2, 4], "Descriptions": ["获得火元素伤害加成。", "蒸发、融化反应造成的伤害提升。"]}
+ ],
+ "GachaEvent": [
+  {"Version": "5.4", "From": "2025-02-12T06:00:00+08:00"},
+  {"Version": "5.5", "From": "2025-03-26T06:00:00+08:00"},
+  {"Version": "5.6", "From": "2025-05-07T06:00:00+08:00"},
+  {"Version": "5.7", "From": "2025-06-18T06:00:00+08:00"},
+  {"Version": "5.8", "From": "2025-07-30T06:00:00+08:00"},
+  {"Version": "6.0", "From": "2025-09-10T06:00:00+08:00"},
+  {"Version": "6.1", "From": "2025-10-22T06:00:00+08:00"},
+  {"Version": "6.2", "From": "2025-12-03T06:00:00+08:00"},
+  {"Version": "6.3", "From": "2026-01-14T06:00:00+08:00"},
+  {"Version": "6.4", "From": "2026-02-25T06:00:00+08:00"},
+  {"Version": "6.5", "From": "2026-04-08T06:00:00+08:00"},
+  {"Version": "7.0", "From": "2026-05-20T06:00:00+08:00"},
+  {"Version": "7.1", "From": "2026-07-01T06:00:00+08:00"},
+  {"Version": "7.2", "From": "2026-08-12T06:00:00+08:00"}
+ ]
+}

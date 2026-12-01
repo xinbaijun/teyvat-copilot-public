@@ -1,0 +1,85 @@
+# 云堇（YunJin）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: YunJin
+name: 云堇
+element: 岩
+weapon_type: 长柄武器
+status: complete
+game_version: '5.8'
+updated: '2026-11-09'
+roles:
+- 辅助
+builds:
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 悠古的磐岩
+  - pieces: 4
+    sets:
+    - 华馆梦醒形骸记
+  - pieces: 4
+    sets:
+    - 昔日宗室之仪
+  main_stats:
+    sands:
+    - enerRech_
+    - def_
+    goblet:
+    - def_
+    circlet:
+    - def_
+    - critRate_
+  sub_weights:
+    def_: 1.0
+    enerRech_: 1.0
+    critRate_: 0.45
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.0
+    burst: 1.0
+  weapons:
+    best:
+    - 虹的行迹
+    - 薙草之稻光
+    good:
+    - 喜多院十文字
+    - 西风长枪
+    - 公义的酬报
+  weights_note: 暴击率（装备西风长枪时可选）按条件词条 ×0.6
+er:
+  median: 2.05
+  min: 1.6
+  max: 2.5
+  n: 4
+reference:
+  def:
+    median: 2300.0
+    min: 2000.0
+    max: 2500.0
+    n: 4
+  critRate_:
+    median: 0.4
+    min: 0.4
+    max: 0.4
+    n: 4
+links: []
+sources:
+- name: 原神 BWIKI「云堇/攻略」
+  url: https://wiki.biligame.com/ys/%E4%BA%91%E5%A0%87/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '5.8'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（4 篇：七七、宵宫、流浪者、神里绫人）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

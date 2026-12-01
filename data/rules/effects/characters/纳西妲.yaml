@@ -1,0 +1,41 @@
+# 纳西妲：E 给敌人上蕴种印，队友触发反应时后台打出灭净三业；大招分享精通。
+role: 副C
+actions:
+  skill: [{talent: skill, label: 点按伤害}]
+  "skill(hold)": [{talent: skill, label: 长按伤害}]
+  burst: []  # 展开摩耶之殿本身没有伤害
+  proc: [{talent: skill, label: 灭净三业伤害}]  # 后台协同：一次灭净三业；原型手法的 procs 写触发几次（约每 2.5 秒一次）
+effects:
+  - id: nahida_q_pyro
+    text: burst
+    unmodeled: 队里有火元素角色时提高灭净三业伤害（1 名 / 2 名火系两档）；引擎没有「队伍中某元素角色数量」的条件
+  - id: nahida_q_electro
+    text: burst
+    unmodeled: 队里有雷元素角色时缩短灭净三业触发间隔；触发次数由原型手法的 procs 决定
+  - id: nahida_p1
+    passive: 1
+    target: others  # 纳西妲通常在后台，增益给场上角色
+    stat: eleMas
+    from: {stat: eleMas, of: owner, ratio: 0.25, cap: 250}  # 「队伍中精通最高的角色」近似为纳西妲自己
+    uptime: 0.6  # 领域 15 秒，循环约 25 秒
+  - id: nahida_p2_dmg
+    passive: 2
+    stat: all_dmg_
+    only: {attack: [skill]}  # 只对灭净三业，引擎分不出同为战技的点按 / 长按伤害
+    from: {stat: eleMas, of: self, offset: 200, ratio: 0.001, cap: 0.8}
+  - id: nahida_p2_crit
+    passive: 2
+    stat: critRate_
+    only: {attack: [skill]}
+    from: {stat: eleMas, of: self, offset: 200, ratio: 0.0003, cap: 0.24}
+  - id: nahida_c2
+    cons: 2
+    unmodeled: 绽放 / 超绽放 / 烈绽放 / 燃烧可以暴击、激化后减防 30%；引擎没有按队伍反应生效的条件，剧变反应也不算暴击
+  - id: nahida_c4
+    cons: 4
+    stat: eleMas
+    value: 100  # 单体：1 名敌人带蕴种印
+  - id: nahida_c6
+    cons: 6
+    unmodeled: 大招后普攻 / 重击触发灭净三业·业障除（攻击力 200% + 精通 400%，6 次），倍率不在参数表里
+sources: ["Snap.Metadata Avatar/10000073.json", "https://keqingmains.com/nahida/"]

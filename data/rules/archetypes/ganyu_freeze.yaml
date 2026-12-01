@@ -1,0 +1,22 @@
+# 甘雨永冻：水位挂水，风位聚怪扩散冰，甘雨大招 + 二段蓄力射击输出。
+id: ganyu_freeze
+name: 甘雨永冻
+reactions: [冻结, 扩散]
+slots:
+  - {any_of: [甘雨], role: 主C}
+  - {any_of: [莫娜, 珊瑚宫心海, 夜兰, 芙宁娜], role: 挂元素}
+  - {any_of: [温迪, 枫原万叶, 砂糖], role: 减抗}
+  - {any_of: [迪奥娜, 申鹤, 莱依拉], role: 护盾}
+rotation:
+  - {slot: 3, do: [skill, burst], time: 2.0}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: [skill, burst], time: 2.5, note: 聚怪}
+  - {slot: 0, do: [burst, charge, charge, charge, charge, charge, charge], time: 11.0, note: 大招后二段蓄力射击 6 发}
+transformative:
+  # 风位大招持续吸冰扩散，单体按 5 次算
+  - {reaction: 扩散, by: 2, element: 冰, count: 5}
+note: 约 18 秒一轮；冻结控制，甘雨大招冰莲 + 霜华矢输出，莫娜大招泡影增伤。
+sources:
+  - https://keqingmains.com/ganyu/
+  - https://keqingmains.com/mona/
+  - https://keqingmains.com/venti/

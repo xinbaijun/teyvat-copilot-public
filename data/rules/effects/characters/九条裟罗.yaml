@@ -1,0 +1,31 @@
+# 九条裟罗：E / Q 的天狗咒雷按自己的基础攻击力给场上角色加攻，6 命雷伤暴伤；雷电队的加攻位。
+role: 加攻
+build: {stat: atk, er: 1.8, weapon: base_atk}  # 加攻只看基础攻击（武器），大招伤害吃攻击，充能保证大招
+actions:
+  skill: [{talent: skill, label: 天狗咒雷·伏}]  # E 后一发满蓄力箭引发天狗咒雷·伏
+  charge: [{talent: auto, label: 满蓄力瞄准射击}]
+  burst:
+    - {talent: burst, label: 天狗咒雷·金刚坏}
+    - {talent: burst, label: 天狗咒雷·雷砾, n: 4}
+effects:
+  - id: sara_atk
+    text: skill
+    target: team
+    stat: atk
+    from: {stat: base_atk, of: owner}
+    talent: {kind: skill, label: 攻击力加成比例}
+    uptime: 0.7  # 每次 6 秒，E 和 Q 各一次，主 C 的爆发期基本覆盖
+  - id: sara_c2
+    cons: 2
+    unmodeled: E 时额外一次 30% 的天狗咒雷·伏，actions 没有按命座加段
+  - id: sara_c4
+    cons: 4
+    unmodeled: 大招雷砾从 4 道增加到 6 道，actions 的 n 没有按命座调整
+  - id: sara_c6
+    cons: 6
+    target: team
+    stat: critDMG_
+    only: {hit_element: [雷]}
+    value: 0.6
+    uptime: 0.7  # 和加攻同时生效
+sources: ["Snap.Metadata Avatar/10000056.json", "https://keqingmains.com/sara/"]

@@ -1,0 +1,20 @@
+# 丝柯克水冰：爱可菲在全队水冰时降水冰抗 55%，芙宁娜加伤，第四位冰 / 水辅助给丝柯克叠「死河渡断」；冻结队。
+# 社区参考：KQM gcsim 库 kDHmWKmfgqtF（丝柯克 芙宁娜 茜特菈莉 爱可菲）。
+id: skirk_hydro
+name: 丝柯克水冰
+reactions: [冻结]
+slots:
+  - {any_of: [丝柯克], role: 主C}
+  - {any_of: [爱可菲], role: 减抗}
+  - {any_of: [芙宁娜, 夜兰], role: 加伤}
+  - {any_of: [茜特菈莉, 申鹤, 夏洛蒂, 行秋], role: 减抗}
+rotation:
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 0, do: [skill, "attack(10)", burst], time: 12.5, note: 七相一闪模式下普攻，模式结束前放极恶技·尽}
+note: 约 20 秒一轮；丝柯克的大招吃蛇之狡谋不吃能量，队友冻结 / 超导时产生虚境裂隙给她回蛇之狡谋。
+sources:
+  - https://keqingmains.com/skirk/
+  - https://keqingmains.com/escoffier/
+  - "KQM gcsim 库 kDHmWKmfgqtF、MbRrPn9q78qb，见 game/bundled/community/kqm_teams.json"

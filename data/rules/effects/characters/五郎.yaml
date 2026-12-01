@@ -1,0 +1,47 @@
+# 五郎：岩队辅助，E / Q 领域给场上角色加防御、岩伤（按三岩队写），大招后全队加防御。
+role: 加伤
+build: {stat: def, er: 1.6}
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 岩晶崩破伤害, n: 6}  # 9 秒，每 1.5 秒一次
+  charge: [{talent: auto, label: 满蓄力瞄准射击}]  # 「瞄准射击」行标签不带「伤害」，默认 charge 取不到
+effects:
+  - id: gorou_banner_def
+    text: skill
+    target: team
+    stat: def
+    value: 371.088  # 战技 10 级「防御力提升」；talent 引用取不到固定值行（只算百分比项），只能按 10 级写死
+    check: false
+    uptime: 0.9  # E / Q 领域轮流覆盖场上角色
+  - id: gorou_banner_geo
+    text: skill
+    target: team
+    stat: geo_dmg_
+    talent: {kind: skill, label: 岩元素伤害加成}
+    uptime: 0.9  # 「摧碎」要求施放时队里有三名岩元素角色，按三岩队写
+  - id: gorou_p1
+    passive: 1
+    target: team
+    stat: def_
+    value: 0.25
+    uptime: 0.6  # 大招后 12 秒，循环约 20 秒
+  - id: gorou_p2_skill
+    passive: 2
+    stat: flat_dmg
+    only: {attack: [skill]}
+    from: {stat: def, of: self, ratio: 1.56}
+  - id: gorou_p2_burst
+    passive: 2
+    stat: flat_dmg
+    only: {attack: [burst]}
+    from: {stat: def, of: self, ratio: 0.156}
+  - id: gorou_c6
+    cons: 6
+    target: team
+    stat: critDMG_
+    only: {hit_element: [岩]}
+    value: 0.4  # 「摧碎」档
+    uptime: 0.6
+sources: ["Snap.Metadata Avatar/10000055.json", "https://keqingmains.com/gorou/"]

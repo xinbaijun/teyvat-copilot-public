@@ -1,0 +1,34 @@
+# 月感电（菲林斯）：队里有月兆角色时感电变成月感电，水雷共存时雷暴云约 2 秒落一次雷（gcsim lunarcharged.go：
+# 雷暴云 5.5 秒、每个敌人 2 秒冷却），每次按参与的水 / 雷角色折算（0.6 / 0.3 / 0.05 / 0.05）。
+# 菲林斯幽焰显迹下北国枪阵接雷霆交响，大招的中间段 / 最终段和雷霆交响是「视为月感电」的直伤（效果表 actions）。
+# 两个月兆角色（伊涅芙 / 爱诺 / 哥伦比娅）凑满辉：菲林斯天赋 1、砂糖这类非月兆角色给全队月反应加成（rotation 按属性算）。
+# 社区参考：KQM gcsim 库「菲林斯 哥伦比娅 砂糖 菲谢尔」「伊涅芙 哥伦比娅 砂糖 菲林斯」「爱诺 砂糖 菲林斯 菲谢尔」。
+id: lunar_charged
+name: 月感电
+reactions: [月感电]
+slots:
+  - {any_of: [菲林斯], role: 主C}
+  - {any_of: [伊涅芙, 爱诺, 哥伦比娅, 雅珂达], role: 副C}
+  - {any_of: [哥伦比娅, 爱诺, 芙宁娜, 夜兰, 行秋], role: 挂元素}
+  - {any_of: [砂糖, 菲谢尔, 枫原万叶, 芙宁娜, 夜兰, 雅珂达], role: 加伤}
+rotation:
+  - {slot: 1, do: [skill, burst], time: 2.5, note: 护盾 + 薇尔琪塔 / 水位挂水}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  # 照 KQM gcsim 库菲林斯队的配置：E 进幽焰显迹、E 北国枪阵、普攻、雷霆交响、普攻、E 北国枪阵、雷霆交响、普攻
+  # （一轮 3 次 E、2 次 Q，菲林斯效果表里每次 E 记 2/3 次北国枪阵、Q 记雷霆交响）
+  - {slot: 0, do: [skill, skill, "attack(3)", burst, "attack(2)", skill, burst, "attack(4)"], time: 11.0,
+     note: 幽焰模式下北国枪阵接雷霆交响，循环两次}
+transformative:
+  # 雷暴云雷击：gcsim 同一敌人 2 秒一次（上限约 9 次 / 18.5 秒），但要水雷同时附着，实际更少。
+  # KQM gcsim 库 20 条月感电队结果（菲林斯 / 伊涅芙 / 哥伦比娅，db.kqm.gg/api/share/db/<id> 的 source_damage_instances）
+  # 折成 18.5 秒：雷击中位数 10.0 次，扣掉哥伦比娅天赋 2 的 33% 额外雷击（效果表另算）后中位数 7.7 次。
+  # 贡献者默认是队里的水、雷角色
+  - {reaction: 月感电, count: 7.7}
+note: 约 18.5 秒一轮；需要月兆·满辉（队里两个月兆角色）；伤害大头是月感电反应和菲林斯的视为月感电伤害。
+sources:
+  - https://keqingmains.com/flins/
+  - https://keqingmains.com/ineffa/
+  - "gcsim pkg/reactable/lunarcharged.go（a284a499b336）：雷暴云间隔、贡献者折算"
+  - "KQM gcsim 库结果（db.kqm.gg/api/share/db/<id>）：LNJ6bpFTFDCw、bgHjR7MP7Fkn、DDG9TCNWWLMf、kwWTkJrG9DkC 等 20 条的雷击次数；菲林斯的出招次数"
+  - "KQM gcsim 库（game/bundled/community/kqm_teams.json）：菲林斯 哥伦比娅 砂糖 菲谢尔 等"

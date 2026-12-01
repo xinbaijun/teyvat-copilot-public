@@ -1,0 +1,86 @@
+# 爱诺（Aino）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Aino
+name: 爱诺
+element: 水
+weapon_type: 双手剑
+status: complete
+game_version: '6.3'
+updated: '2026-11-09'
+roles:
+- 辅助
+builds:
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 纺月的夜歌
+  main_stats:
+    sands:
+    - enerRech_
+    - eleMas
+    goblet:
+    - eleMas
+    circlet:
+    - eleMas
+    - critRate_
+  sub_weights:
+    atk_: 0.75
+    critRate_: 1.0
+    critDMG_: 1.0
+    eleMas: 1.0
+    enerRech_: 1.0
+  weights_source: ReliquaryAffixWeight
+  talents:
+    auto: 0.0
+    skill: 0.0
+    burst: 0.0
+  weapons:
+    best:
+    - 西风大剑
+    - 玛海菈的水色
+    good:
+    - 拾慧铸熔
+    - 万能钥匙
+    - 祭礼大剑
+  weights_note: '暴击率（西风大剑）按条件词条 ×0.6；暴击伤害（月曜反应）按条件词条 ×0.6；BWIKI 优先级折算为 {''enerRech_'': 1.0, ''eleMas'': 1.0, ''critRate_'':
+    0.75, ''critDMG_'': 0.45}，与胡桃表不同时以胡桃表为准'
+er:
+  median: 2.05
+  min: 1.8
+  max: 2.3
+  n: 2
+reference:
+  eleMas:
+    median: 750.0
+    min: 750.0
+    max: 750.0
+    n: 1
+  critRate_:
+    median: 0.55
+    min: 0.5
+    max: 0.6
+    n: 4
+links: []
+sources:
+- name: 原神 BWIKI「爱诺/攻略」
+  url: https://wiki.biligame.com/ys/%E7%88%B1%E8%AF%BA/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '6.3'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: Snap.Metadata ReliquaryAffixWeight.json
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 第一套配装的副词条权重
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（4 篇：哥伦比娅、奈芙尔、娜维娅、菲林斯）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

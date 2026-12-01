@@ -1,0 +1,161 @@
+# 多莉（Dori）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Dori
+name: 多莉
+element: 雷
+weapon_type: 双手剑
+status: complete
+game_version: '5.4'
+updated: '2026-11-09'
+roles:
+- 辅助
+- 治疗
+builds:
+- label: 治疗
+  sets:
+  - pieces: 4
+    sets:
+    - 昔时之歌
+  - pieces: 4
+    sets:
+    - 昔日宗室之仪
+  - pieces: 4
+    sets:
+    - 烬城勇者绘卷
+  main_stats:
+    sands:
+    - enerRech_
+    - hp_
+    goblet:
+    - hp_
+    circlet:
+    - heal_
+    - critRate_
+  sub_weights:
+    enerRech_: 1.0
+    hp_: 0.75
+    critRate_: 0.45
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.0
+    burst: 1.0
+  weapons:
+    best:
+    - 西风大剑
+    - 便携动力锯
+    good:
+    - 桂木斩长正
+    - 祭礼大剑
+    - 森林王器
+  weights_note: 暴击率（装备西风大剑时）按条件词条 ×0.6
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 乐园遗落之花
+  - pieces: 4
+    sets:
+    - 饰金之梦
+  - pieces: 2
+    sets:
+    - 流浪大地的乐团
+    - 饰金之梦
+    - 乐园遗落之花
+  main_stats:
+    sands:
+    - eleMas
+    - enerRech_
+    goblet:
+    - eleMas
+    circlet:
+    - eleMas
+  sub_weights:
+    eleMas: 1.0
+    enerRech_: 0.75
+    hp_: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.0
+    burst: 1.0
+  weapons:
+    best:
+    - 玛海菈的水色
+    - 便携动力锯
+    - 西风大剑
+    good:
+    - 饰铁之花
+    - 沐浴龙血的剑
+    - 祭礼大剑
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 如雷的盛怒
+  - pieces: 4
+    sets:
+    - 海染砗磲
+  main_stats:
+    sands:
+    - atk_
+    - eleMas
+    goblet:
+    - electro_dmg_
+    - atk_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    eleMas: 0.75
+    atk_: 0.75
+    enerRech_: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 1.0
+    burst: 1.0
+  weapons:
+    best:
+    - 苇海信标
+    good:
+    - 螭骨剑
+    - 赤角石溃杵
+    - 雨裁
+er:
+  median: 2.5
+  min: 2.5
+  max: 2.5
+  n: 1
+reference:
+  eleMas:
+    median: 500.0
+    min: 500.0
+    max: 500.0
+    n: 1
+  critRate_:
+    median: 0.4
+    min: 0.4
+    max: 0.4
+    n: 1
+links: []
+sources:
+- name: 原神 BWIKI「多莉/攻略」
+  url: https://wiki.biligame.com/ys/%E5%A4%9A%E8%8E%89/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '5.4'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（1 篇：梦见月瑞希）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

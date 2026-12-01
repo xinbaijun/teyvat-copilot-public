@@ -1,0 +1,22 @@
+# 双火：火 C 站场，香菱后台、班尼特加攻，火共鸣攻击力；风位扩散火减抗。
+id: double_pyro
+name: 双火
+reactions: [扩散]
+slots:
+  - {any_of: [迪卢克, 宵宫, 林尼, 阿蕾奇诺], role: 主C}
+  - {any_of: [香菱], role: 副C}
+  - {any_of: [班尼特], role: 加攻}
+  - {any_of: [枫原万叶, 砂糖, 钟离], role: 减抗}
+rotation:
+  - {slot: 3, do: ["skill(hold)", burst], time: 2.5}
+  - {slot: 2, do: [burst, skill], time: 2.0}
+  - {slot: 1, do: [burst, skill], time: 2.5}
+  - {slot: 0, do: [skill, burst, "attack(9)"], time: 11.0}
+transformative:
+  # 火附着常驻，万叶 E + 大招扩散火约 4 次（第四位是钟离时没有扩散，会偏高）
+  - {reaction: 扩散, by: 3, element: 火, count: 4}
+note: 约 18 秒一轮；纯火没有增幅反应，靠火共鸣、班尼特加攻和风套减抗。
+sources:
+  - https://keqingmains.com/yoimiya/
+  - https://keqingmains.com/diluc/
+  - https://keqingmains.com/bennett/

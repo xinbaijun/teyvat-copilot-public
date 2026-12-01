@@ -1,0 +1,19 @@
+# 申鹤冰队：莱欧斯利 / 冰 C 站场，申鹤冰翎加冰伤，芙宁娜挂水冻结 + 加伤，夏洛蒂治疗。
+id: shenhe_cryo
+name: 申鹤冰队
+reactions: [冻结]
+slots:
+  - {any_of: [莱欧斯利, 神里绫华, 甘雨], role: 主C}
+  - {any_of: [申鹤], role: 加伤}
+  - {any_of: [芙宁娜, 珊瑚宫心海, 夜兰], role: 加伤}
+  - {any_of: [夏洛蒂, 枫原万叶, 珊瑚宫心海], role: 治疗}
+rotation:
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 1, do: ["skill(hold)", burst], time: 2.5}
+  - {slot: 0, do: [skill, "attack(7)", charge, burst], time: 11.0, note: E 状态下普攻，满层后重击}
+note: 约 18.5 秒一轮；冻结让敌人停住，冰翎按次数加伤，覆盖主 C 前十几段攻击。
+sources:
+  - https://keqingmains.com/shenhe/
+  - https://keqingmains.com/wriothesley/
+  - https://keqingmains.com/furina/

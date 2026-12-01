@@ -1,0 +1,146 @@
+{
+ "generated_at": "2026-11-10T15:47:45+00:00",
+ "snap_metadata": {
+  "repo": "https://github.com/SnapHutaoRemasteringProject/Snap.Metadata",
+  "license": "MIT",
+  "commit": "fb3e2692579495c6b181403da01fde1e5b8f9193",
+  "commit_date": "2026-11-07T12:05:25Z",
+  "commit_title": "update to 7.2"
+ },
+ "genshin_db": {
+  "api": "https://genshin-db-api.vercel.app/api/v5/domains",
+  "repo": "https://github.com/theBowja/genshin-db",
+  "license": "MIT",
+  "fetched_at": "2026-11-10T15:47:45+00:00",
+  "domains": 284
+ },
+ "files": {
+  "CHS/Avatar.json": {
+   "bytes": 4814907,
+   "sha256": "58ff6f7a625bd375"
+  },
+  "CHS/AvatarCurve.json": {
+   "bytes": 12846,
+   "sha256": "fd48c4a1f104fe2f",
+   "source_hash": "B6BF2E6AB2A89FC6"
+  },
+  "CHS/AvatarPromote.json": {
+   "bytes": 128096,
+   "sha256": "62af4c4ea0f1591b",
+   "source_hash": "BB3DE43659F51211"
+  },
+  "CHS/Combine.json": {
+   "bytes": 111825,
+   "sha256": "ae514069367e0f87",
+   "source_hash": "9013C9F2E712F24E"
+  },
+  "CHS/GachaEvent.json": {
+   "bytes": 143313,
+   "sha256": "25ac933f831a859c",
+   "source_hash": "764A8688FAA63B2C"
+  },
+  "CHS/HardChallengeSchedule.json": {
+   "bytes": 1407,
+   "sha256": "38ff6ed4e9ccf6df",
+   "source_hash": "8B7C35F6939865AE"
+  },
+  "CHS/Material.json": {
+   "bytes": 2584988,
+   "sha256": "85c2bafcfa0e1fa8",
+   "source_hash": "12E2A219B7D1DD78"
+  },
+  "CHS/Monster.json": {
+   "bytes": 414251,
+   "sha256": "f434cf164fa63ca1",
+   "source_hash": "20342A930DEAB849"
+  },
+  "CHS/Reliquary.json": {
+   "bytes": 235166,
+   "sha256": "f297f33afb78fd03",
+   "source_hash": "98ED2334DFB34EE3"
+  },
+  "CHS/ReliquaryAffixWeight.json": {
+   "bytes": 6024,
+   "sha256": "51f0f75f64357ea9",
+   "source_hash": "C10E0B762119A8E8"
+  },
+  "CHS/ReliquaryMainAffix.json": {
+   "bytes": 1558,
+   "sha256": "35a3e785d8c5a9f3",
+   "source_hash": "3A23E3951079E5C9"
+  },
+  "CHS/ReliquaryMainAffixLevel.json": {
+   "bytes": 54779,
+   "sha256": "1af5c49f0685c837",
+   "source_hash": "759540F3185EE1AE"
+  },
+  "CHS/ReliquarySet.json": {
+   "bytes": 25978,
+   "sha256": "86081acd6e8b0019",
+   "source_hash": "ACD22D57C29F98BC"
+  },
+  "CHS/ReliquarySubAffix.json": {
+   "bytes": 13572,
+   "sha256": "f29c5758cb2dc911",
+   "source_hash": "099E9B4BFB3C84D3"
+  },
+  "CHS/RoleCombatSchedule.json": {
+   "bytes": 7290,
+   "sha256": "01c024b463799be6",
+   "source_hash": "AB1BEC2B797C4372"
+  },
+  "CHS/TowerFloor.json": {
+   "bytes": 28750,
+   "sha256": "32061262dcd5011c",
+   "source_hash": "A906091B8828ED08"
+  },
+  "CHS/TowerLevel.json": {
+   "bytes": 234011,
+   "sha256": "8a94eb985fa566fe",
+   "source_hash": "7F58B4F23B12DA08"
+  },
+  "CHS/TowerSchedule.json": {
+   "bytes": 52148,
+   "sha256": "e5f28ac7c74407c0",
+   "source_hash": "667AF70E17A40C3A"
+  },
+  "CHS/Weapon.json": {
+   "bytes": 480906,
+   "sha256": "e7c3808bc786c591",
+   "source_hash": "96C1C0A242D79252"
+  },
+  "CHS/WeaponCurve.json": {
+   "bytes": 52674,
+   "sha256": "c5b3105ea12f7692",
+   "source_hash": "1314F5F8ACA92983"
+  },
+  "CHS/WeaponPromote.json": {
+   "bytes": 280331,
+   "sha256": "18e65911e5483adc",
+   "source_hash": "BCAC530EE1116270"
+  },
+  "EN/Avatar.json": {
+   "bytes": 5476,
+   "sha256": "07d9625730988045"
+  },
+  "EN/Material.json": {
+   "bytes": 349122,
+   "sha256": "a38ee3221d1ee24a",
+   "source_hash": "4F9FF62EAA5FE560"
+  },
+  "EN/ReliquarySet.json": {
+   "bytes": 2967,
+   "sha256": "25fa87a1f8f7157d",
+   "source_hash": "E6EA1D1B76680E92"
+  },
+  "EN/Weapon.json": {
+   "bytes": 10383,
+   "sha256": "a74d25477512ed75",
+   "source_hash": "3FD4E5A9AF07CA5C"
+  },
+  "domains.json": {
+   "bytes": 337431,
+   "sha256": "2ce8c9c85cf9a8eb"
+  }
+ }
+}

@@ -1,0 +1,41 @@
+# 神里绫人：水主C，E 后的瞬水剑（算普攻伤害、水元素）按生命值上限叠「浪闪」加伤；大招给场上角色普攻增伤。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核。原型 furina_hydro 写 [skill, attack(7), burst]，
+# attack 按 E 状态下的瞬水剑三段折算。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 主C
+build: {stat: hp, er: 1.3}  # 浪闪按生命值上限，攻击力也要
+actions:
+  attack:
+    time: 1.2  # 瞬水剑三段一轮约 1.2 秒
+    hits:
+      - {talent: skill, label: 一段瞬水剑伤害, type: normal}
+      - {talent: skill, label: 二段瞬水剑伤害, type: normal}
+      - {talent: skill, label: 三段瞬水剑伤害, type: normal}
+  skill: [{talent: skill, label: 水影伤害}]
+  burst: [{talent: burst, label: 水花剑伤害, n: 18}]  # 18 秒内持续降下水花剑，单体约 1 秒一剑
+effects:
+  - id: ayato_namisen
+    text: skill
+    stat: flat_dmg
+    only: {attack: [normal]}
+    talent: {kind: skill, label: 浪闪伤害值提高}
+    from: {stat: hp, of: self, k: 4}  # 每层按生命值上限加伤，固有天赋 1 让 E 后很快叠到上限 4 层
+  - id: ayato_q
+    text: burst
+    target: team
+    stat: normal_dmg_
+    talent: {kind: burst, label: 普通攻击伤害提升}
+    uptime: 0.8  # 园囿 18 秒，冷却 20 秒；只给园囿里的场上角色
+  - id: ayato_c1
+    cons: 1
+    unmodeled: 对生命值 ≤ 50% 的敌人瞬水剑 +40%，取决于敌人血量
+  - id: ayato_c2
+    cons: 2
+    stat: hp_
+    value: 0.5
+    uptime: 0.9  # 浪闪 ≥ 3 层时；另外浪闪上限变 5 层，没加
+  - id: ayato_c6
+    cons: 6
+    unmodeled: E 后第一次瞬水剑追加 2 次 450% 攻击力的攻击，没写进 actions
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/KamisatoAyato/index.tsx",
+          "Snap.Metadata Avatar/10000066.json", "https://keqingmains.com/ayato/"]

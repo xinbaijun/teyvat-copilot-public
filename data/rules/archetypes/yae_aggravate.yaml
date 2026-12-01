@@ -1,0 +1,19 @@
+# 八重神子激化：三个杀生樱后台落雷，纳西妲挂草，菲谢尔补雷；八重开大收回樱后重新种。
+id: yae_aggravate
+name: 八重神子激化
+reactions: [超激化]
+slots:
+  - {any_of: [八重神子], role: 主C, reactions: {超激化: 0.5}}  # 杀生樱约 3 秒一雷，ICD 下一半左右挂雷吃激化
+  - {any_of: [菲谢尔, 雷电将军, 北斗], role: 副C, reactions: {超激化: 0.5}}
+  - {any_of: [纳西妲, 白术, 柯莱], role: 挂元素}
+  - {any_of: [枫原万叶, 钟离, 白术], role: 减抗}
+rotation:
+  - {slot: 1, do: [skill], time: 1.0}
+  - {slot: 2, do: ["skill(hold)", burst], time: 3.0}
+  - {slot: 3, do: ["skill(hold)", burst], time: 2.5}
+  - {slot: 0, do: [burst, skill, skill, skill, "attack(4)"], time: 8.5, note: 大招收上一轮的三株樱打天狐霆雷，再重新种樱（每株存活一整轮）, procs: {2: 6}}
+note: 稳定循环约 15 秒一轮（开场先种三株樱）；杀生樱后台持续落雷，八重大招按樱数打天狐霆雷后马上补樱。
+sources:
+  - https://keqingmains.com/yae-miko/
+  - https://keqingmains.com/fischl/
+  - https://keqingmains.com/nahida/

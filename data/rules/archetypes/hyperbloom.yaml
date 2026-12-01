@@ -1,0 +1,25 @@
+# 超绽放：纳西妲 + 水位产草原核，久岐忍越祓草轮的雷把核打成超绽放。
+id: hyperbloom
+name: 超绽放
+reactions: [绽放, 超绽放]
+slots:
+  - {any_of: [纳西妲], role: 挂元素}
+  - {any_of: [行秋, 夜兰, 芙宁娜], role: 副C}
+  - {any_of: [久岐忍, 雷电将军, 菲谢尔], role: 副C}
+  - {any_of: [珊瑚宫心海, 夜兰, 芙宁娜, 白术], role: 挂元素}
+rotation:
+  - {slot: 0, do: ["skill(hold)", burst], time: 3.0, note: 灭净三业由队友反应触发}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: [skill, burst], time: 2.5, note: 草轮 12 秒，主要触发超绽放}
+  - {slot: 3, do: ["attack(8)"], time: 9.0, note: 水位站场普攻挂水, procs: {0: 7, 1: 8}}
+transformative:
+  # 草轮约 1.5 秒一跳、12 秒约 8 跳，再加 E/Q 的雷；草原核在双水下供应充足，单体约 14 次超绽放
+  - {reaction: 超绽放, by: 2, count: 14}
+  # 没被雷打到的核自然爆炸，按 3 次绽放算（纳西妲挂草触发）
+  - {reaction: 绽放, by: 0, count: 3}
+note: 约 19.5 秒一轮；水草打出草原核，久岐忍草轮把核打成追踪弹，精通越高伤害越高。
+sources:
+  - https://keqingmains.com/kuki-shinobu/
+  - https://keqingmains.com/nahida/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions

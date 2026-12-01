@@ -1,0 +1,39 @@
+# 莫娜：大招泡影破裂后施加星异，敌人受到的伤害提高（全队增伤）；挂水，蒸发 / 永冻队辅助。
+role: 加伤
+build: {stat: atk, er: 1.8}
+actions:
+  skill:
+    - {talent: skill, label: 持续伤害, n: 4}  # 虚影存在期间
+    - {talent: skill, label: 爆裂伤害}
+  burst: [{talent: burst, label: 泡影破裂伤害}]
+effects:
+  - id: mona_omen
+    text: burst
+    target: team
+    stat: all_dmg_
+    talent: {kind: burst, label: 伤害加成}
+    uptime: 0.4  # 星异约 5 秒、循环约 20 秒，但爆发伤害集中在这段时间里打
+  - id: mona_p2
+    panel: true
+    passive: 2
+    stat: hydro_dmg_
+    from: {stat: enerRech_, of: self, ratio: 0.2}
+  - id: mona_c1
+    cons: 1
+    target: team
+    stat: [vaporize_dmg_, electrocharged_dmg_]
+    value: 0.15
+    uptime: 0.5  # 命中星异敌人后 8 秒；水扩散的 15% 只对水扩散生效，没写
+  - id: mona_c2
+    cons: 2
+    unmodeled: 普攻有 20% 几率自动追加一次重击（5 秒一次），莫娜一般不站场普攻
+  - id: mona_c4
+    cons: 4
+    target: team
+    stat: critRate_
+    value: 0.15
+    uptime: 0.4  # 同星异
+  - id: mona_c6
+    cons: 6
+    unmodeled: 移动后下一次重击增伤（至多 180%），莫娜一般不打重击
+sources: ["Snap.Metadata Avatar/10000041.json", "https://keqingmains.com/mona/"]

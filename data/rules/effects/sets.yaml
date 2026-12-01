@@ -1,0 +1,66 @@
+# 圣遗物 2 件套的静态数值效果（P1a）。
+# 只收「无条件、只改面板或固定乘区」的效果；4 件套和带条件的 2 件套（比如黑曜秘典要「夜魂加持且在场上」）不在这里。
+# 数值抄自 Snap.Metadata ReliquarySet.json 的 Descriptions[0]，tests/test_calc.py 会核对数值是否出现在描述文本里。
+# 词条 key 同 GOOD：百分比写小数（0.18 = 18%）。另有几个非面板 key：
+#   normal_dmg_ / charged_dmg_ / plunging_dmg_ / skill_dmg_ / burst_dmg_：对应攻击类型的伤害加成
+#   shield_：护盾强效；incHeal_：受治疗加成；all_res_ / pyro_res_ / electro_res_：自身抗性（伤害计算不用）
+source: Snap.Metadata Genshin/CHS/ReliquarySet.json
+sets:
+  行者之心: {atk_: 0.18}
+  勇士之心: {atk_: 0.18}
+  守护之心: {def_: 0.30}
+  奇迹: {all_res_: 0.20}
+  战狂: {critRate_: 0.12}
+  武人: {normal_dmg_: 0.15, charged_dmg_: 0.15}
+  教官: {eleMas: 80}
+  赌徒: {skill_dmg_: 0.20}
+  流放者: {enerRech_: 0.20}
+  冒险家: {hp: 1000}
+  幸运儿: {def: 100}
+  学士: {enerRech_: 0.20}
+  游医: {incHeal_: 0.20}
+  冰风迷途的勇士: {cryo_dmg_: 0.15}
+  平息鸣雷的尊者: {electro_res_: 0.40}
+  渡过烈火的贤人: {pyro_res_: 0.40}
+  被怜爱的少女: {heal_: 0.15}
+  角斗士的终幕礼: {atk_: 0.18}
+  翠绿之影: {anemo_dmg_: 0.15}
+  流浪大地的乐团: {eleMas: 80}
+  冰之川与雪之砂: {cryo_dmg_: 0.15}
+  如雷的盛怒: {electro_dmg_: 0.15}
+  炽烈的炎之魔女: {pyro_dmg_: 0.15}
+  昔日宗室之仪: {burst_dmg_: 0.20}
+  染血的骑士道: {physical_dmg_: 0.25}
+  悠古的磐岩: {geo_dmg_: 0.15}
+  逆飞的流星: {shield_: 0.35}
+  沉沦之心: {hydro_dmg_: 0.15}
+  千岩牢固: {hp_: 0.20}
+  苍白之火: {physical_dmg_: 0.25}
+  追忆之注连: {atk_: 0.18}
+  绝缘之旗印: {enerRech_: 0.20}
+  华馆梦醒形骸记: {def_: 0.30}
+  海染砗磲: {heal_: 0.15}
+  辰砂往生录: {atk_: 0.18}
+  来歆余响: {atk_: 0.18}
+  深林的记忆: {dendro_dmg_: 0.15}
+  饰金之梦: {eleMas: 80}
+  沙上楼阁史话: {anemo_dmg_: 0.15}
+  乐园遗落之花: {eleMas: 80}
+  水仙之梦: {hydro_dmg_: 0.15}
+  花海甘露之光: {hp_: 0.20}
+  逐影猎人: {normal_dmg_: 0.15, charged_dmg_: 0.15}
+  黄金剧团: {skill_dmg_: 0.20}
+  昔时之歌: {heal_: 0.15}
+  回声之林夜话: {atk_: 0.18}
+  谐律异想断章: {atk_: 0.18}
+  未竟的遐思: {atk_: 0.18}
+  长夜之誓: {plunging_dmg_: 0.25}
+  深廊终曲: {cryo_dmg_: 0.15}
+  穹境示现之夜: {eleMas: 80}
+  纺月的夜歌: {enerRech_: 0.20}
+  晨星与月的晓歌: {eleMas: 80}
+  风起之日: {atk_: 0.18}
+  天之美赐: {enerRech_: 0.20}
+  影中沉凝的幻灭: {atk_: 0.18}
+  血红之证: {atk_: 0.18}
+  炉火融炼之心: {atk_: 0.18}

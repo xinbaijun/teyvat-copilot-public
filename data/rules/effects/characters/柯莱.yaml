@@ -1,0 +1,28 @@
+# 柯莱：飞叶轮和猫猫秘宝后台挂草，草系副 C；4 命给队友精通。
+role: 副C
+actions:
+  skill: [{talent: skill, label: 技能伤害, n: 2}]  # 飞叶轮投出、返回各命中一次
+  burst:
+    - {talent: burst, label: 爆发伤害}
+    - {talent: burst, label: 跃动伤害, n: 12}  # 6 秒，约每 0.5 秒一跳
+effects:
+  - id: collei_p1
+    passive: 1
+    unmodeled: 飞叶轮返回时的「新叶」（40% 攻击力草伤，持续 3 秒），倍率不在参数表里、actions 写不了
+  - id: collei_p2
+    passive: 2
+    unmodeled: 领域中触发草反应延长持续时间（至多 3 秒），跃动次数没有按反应调整
+  - {id: collei_c1, cons: 1, note: 后台充能提升，只影响充能}
+  - id: collei_c2
+    cons: 2
+    unmodeled: 新叶不再需要反应触发、可延长 3 秒；新叶本身没建模
+  - id: collei_c4
+    cons: 4
+    target: others
+    stat: eleMas
+    value: 60
+    uptime: 0.7  # 大招后 12 秒，循环约 15~20 秒
+  - id: collei_c6
+    cons: 6
+    unmodeled: 飞叶轮命中产生迷你柯里安巴（200% 攻击力），倍率不在参数表里
+sources: ["Snap.Metadata Avatar/10000067.json", "https://keqingmains.com/collei/"]

@@ -1,0 +1,78 @@
+# 菲林斯：月感电主 C，E 进入幽焰显迹（普攻转雷），北国枪阵后接雷霆交响；大部分伤害是月感电。
+# 2026-11-17 补月感电（calc 支持月反应后）：月兆、天赋 1 / 3、2 命 / 6 命，大招的月感电段；数值按 GO（Flins/index.tsx）
+# 和元数据文本，其余条目没动。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, lunar_patch: "2026-11-17"}
+moonsign: true  # 月兆角色（天赋 3）
+role: 主C
+actions:
+  # 2026-11-17 校准（docs/TEAM_SYSTEM_PLANNER.md §13.8）：KQM gcsim 库菲林斯队的结果（db.kqm.gg/api/share/db/<id>，
+  # LNJ6bpFTFDCw、bgHjR7MP7Fkn、DDG9TCNWWLMf、pFRT87nmD9Pp、kwWTkJrG9DkC）里菲林斯每约 18.5 秒是「E 进模式、E 北国枪阵、
+  # 雷霆交响、E 北国枪阵、雷霆交响」：北国枪阵约 2 次、雷霆交响 2 次（每次连同满辉额外伤害共 2 段，约 4 段），**没有完整大招**
+  # （进入幽焰显迹后 Q 就是雷霆交响）。原型按 3 次 E 写（第一次进模式没伤害），每次 E 记 2/3 次北国枪阵。
+  skill:  # 幽焰显迹里的特殊战技；进入模式那一下没有伤害
+    - {talent: skill, label: 北国枪阵伤害, n: 0.667}
+    - {value: 0.5, stat: atk, cons: 2, reaction: 月感电, n: 0.667}  # 2 命：枪阵后下一次普攻追加 50% 攻击力的月感电伤害
+  attack:  # 幽焰显迹里的普攻（参数在战技表里，按普攻算）
+    time: 2.6
+    hits:
+      - {talent: skill, label: 一段伤害, type: normal}
+      - {talent: skill, label: 二段伤害, type: normal}
+      - {talent: skill, label: 三段伤害, type: normal}
+      - {talent: skill, label: 四段伤害, type: normal}
+      - {talent: skill, label: 五段伤害, type: normal}
+  charge: [{talent: skill, label: 重击伤害, type: charged}]
+  # 幽焰显迹里的 Q 是雷霆交响（满辉再 1 次额外伤害）；完整大招（初始 + 中间段 + 最终段）只在不在模式时放，
+  # KQM gcsim 库的循环里不用（见上）。以前按「完整大招 1 次 + 雷霆交响 2 次」平均，会把菲林斯高估约三成。
+  burst:
+    - {talent: burst, label: 雷霆交响伤害, reaction: 月感电}
+    - {talent: burst, label: 雷霆交响额外伤害, reaction: 月感电, moonsign: 2}
+effects:
+  - id: flins_moonsign
+    passive: 3
+    target: team
+    stat: lunarcharged_baseDmg_
+    from: {stat: atk, of: owner, ratio: 0.00007, cap: 0.14}  # 每 100 攻击力 0.7%，至多 14%
+    check: ["0.7%", "14%"]
+  - id: flins_p1
+    passive: 1
+    moonsign: 2
+    stat: lunarcharged_dmg_
+    value: 0.2  # 「菲林斯触发的月感电反应」：按 GO 加在菲林斯自己身上（他的直伤和他那一份月感电贡献）
+  - id: flins_p2
+    panel: true
+    passive: 2
+    stat: eleMas
+    from: {stat: atk, of: self, ratio: 0.08, cap: 160}  # 精通只影响月感电（未实现）和普通反应
+  - {id: flins_c2_lunar, cons: 2, note: 北国枪阵后追加的月感电伤害写在 actions.skill}
+  - id: flins_c2_shred
+    cons: 2
+    target: enemy
+    moonsign: 2
+    stat: res
+    element: 雷
+    value: 0.25
+    uptime: 0.8  # 需要月兆·满辉（队里还有一名月兆角色）且菲林斯在场；7 秒，雷伤命中即刷新
+  - id: flins_c4_atk
+    panel: true
+    cons: 4
+    stat: atk_
+    value: 0.2
+  - id: flins_c4_em
+    panel: true
+    cons: 4
+    stat: eleMas
+    from: {stat: atk, of: self, ratio: 0.02, cap: 60}  # 把天赋 2 提到 10%、上限 220：在 8% / 160 上补 2% / 60 近似
+    check: ["10%", "220"]
+  - id: flins_c6
+    cons: 6
+    stat: lunarcharged_specialDmg_
+    value: 0.35  # 菲林斯造成的月感电伤害擢升 35%
+  - id: flins_c6_team
+    cons: 6
+    target: team
+    moonsign: 2
+    stat: lunarcharged_specialDmg_
+    value: 0.1
+sources: ["Snap.Metadata Avatar/10000120.json", "https://keqingmains.com/flins/",
+          "KQM gcsim 库结果 https://db.kqm.gg/api/share/db/LNJ6bpFTFDCw 等 5 条（菲林斯每轮的北国枪阵、雷霆交响次数）",
+          "https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Flins/index.tsx"]

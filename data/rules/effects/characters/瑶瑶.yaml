@@ -1,0 +1,22 @@
+# 瑶瑶：草治疗，E 的月桂间歇抛白玉萝卜（伤害 + 治疗），大招期间瑶瑶自己移动时也会抛萝卜。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 治疗
+build: {stat: hp, er: 1.6}
+actions:
+  skill: [{talent: skill, label: 白玉萝卜伤害, n: 5}]  # 月桂 10 秒，约 2 秒一个萝卜
+  burst: [{talent: burst, label: 技能伤害}]
+effects:
+  - id: yaoyao_c1
+    cons: 1
+    target: team
+    stat: dendro_dmg_
+    value: 0.15
+    uptime: 0.7  # 萝卜炸裂后 8 秒，只给场上角色
+  - id: yaoyao_c4
+    cons: 4
+    stat: eleMas
+    from: {stat: hp, of: self, ratio: 0.003, cap: 120}
+    uptime: 0.5  # E / Q 后 8 秒
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Yaoyao/index.tsx",
+          "Snap.Metadata Avatar/10000077.json", "https://keqingmains.com/yaoyao/"]

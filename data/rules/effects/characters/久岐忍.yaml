@@ -1,0 +1,24 @@
+# 久岐忍：E 的越祓草轮跟随场上角色挂雷、治疗；超绽放队里堆精通当触发者（剧变伤害按她的精通）。
+role: 挂元素
+build: {stat: eleMas, er: 1.3}  # 超绽放按触发者的精通，治疗量也吃精通
+actions:
+  skill:
+    - {talent: skill, label: 技能伤害}
+    - {talent: skill, label: 越祓草轮伤害, n: 8}  # 12 秒，每 1.5 秒一次
+  burst: [{talent: burst, label: 总伤害}]  # 取生命值高于 50% 的 2 秒那一档
+effects:
+  - {id: kuki_p1, passive: 1, note: 治疗加成，不影响伤害}
+  - id: kuki_p2
+    passive: 2
+    stat: flat_dmg
+    only: {attack: [skill]}  # 越祓草轮每一跳；E 的出手伤害也被算上（引擎分不出同为战技的段）
+    from: {stat: eleMas, of: self, ratio: 0.25}
+  - id: kuki_c4
+    cons: 4
+    unmodeled: 草轮里的角色普攻 / 下落命中时落雷草标（9.7% 生命值上限，每 5 秒一次），倍率不在参数表里
+  - id: kuki_c6
+    cons: 6
+    stat: eleMas
+    value: 150
+    uptime: 0.25  # 生命值降到 25% 以下后 15 秒，每 60 秒一次
+sources: ["Snap.Metadata Avatar/10000065.json", "https://keqingmains.com/shinobu/"]

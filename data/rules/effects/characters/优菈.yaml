@@ -1,0 +1,47 @@
+# 优菈：物理双手剑主C，E 叠「冷酷之心」加防、长按消耗层数降低敌人物理 / 冰抗；大招期间普攻和 E 给光降之剑攒能量，结束时爆发物理伤害。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核；光降之剑按一轮 13 层能量（零命常见值）写进 burst。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 主C
+actions:
+  skill: [{talent: skill, label: 点按伤害}]
+  "skill(hold)":
+    - {talent: skill, label: 长按伤害}
+    - {talent: skill, label: 冰涡之剑伤害, n: 2}  # 消耗 2 层冷酷之心
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 光降之剑基础伤害, plus: [{param: 3, k: 13}], element: 物理}  # 每层能量加一份「每层能量伤害」
+effects:
+  - id: eula_e_def
+    text: skill
+    stat: def_
+    value: 0.3
+    stacks: 2
+    uptime: 0.8
+    check: false  # 数值在参数表「防御力提升」
+  - id: eula_e_shred_phys
+    text: skill
+    target: enemy
+    stat: res
+    element: 物理
+    talent: {kind: skill, label: 物理抗性降低}
+    uptime: 0.7  # 长按后 7 秒，大招重置 E 冷却
+  - id: eula_e_shred_cryo
+    text: skill
+    target: enemy
+    stat: res
+    element: 冰
+    talent: {kind: skill, label: 冰元素抗性降低}
+    uptime: 0.7
+  - id: eula_p1
+    passive: 1
+    unmodeled: 长按消耗 2 层时的残缺光降之剑（光降之剑基础伤害 50%），没写进 actions
+  - id: eula_c1
+    cons: 1
+    stat: physical_dmg_
+    value: 0.3
+    uptime: 0.8  # 消耗冷酷之心后 6~18 秒
+  - id: eula_c4
+    cons: 4
+    unmodeled: 对生命值低于 50% 的敌人光降之剑 +25%
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Eula/index.tsx",
+          "Snap.Metadata Avatar/10000051.json", "https://keqingmains.com/eula/"]

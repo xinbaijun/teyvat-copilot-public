@@ -1,0 +1,19 @@
+# 甘雨融化：香菱、班尼特后台挂火，甘雨霜华矢打反向融化。
+id: ganyu_melt
+name: 甘雨融化
+reactions: [融化]
+slots:
+  - {any_of: [甘雨], role: 主C, reactions: {融化: 0.45}}  # 霜华矢两段（箭 + 绽放）各自挂冰，火附着只靠旋火轮和班尼特，约一半能融化
+  - {any_of: [香菱], role: 副C}
+  - {any_of: [班尼特], role: 加攻}
+  - {any_of: [钟离, 枫原万叶, 砂糖], role: 护盾}
+rotation:
+  - {slot: 3, do: ["skill(hold)"], time: 1.5}
+  - {slot: 2, do: [burst, skill], time: 2.0}
+  - {slot: 1, do: [burst, skill], time: 2.5}
+  - {slot: 0, do: [skill, charge, charge, charge, charge, charge, charge], time: 12.0, note: 二段蓄力射击 6 发}
+note: 约 18 秒一轮；香菱旋火轮和班尼特大招提供火附着，甘雨重击触发反向融化（冰打火 1.5 倍）。
+sources:
+  - https://keqingmains.com/ganyu/
+  - https://keqingmains.com/xiangling/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-gauge-theory

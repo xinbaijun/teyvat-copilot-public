@@ -1,0 +1,25 @@
+# 国家队通用雷位：香菱 + 行秋 / 夜兰 + 班尼特，第四位换成任意雷元素角色站场普攻触发协同。
+id: national_electro
+name: 国家队（通用雷位）
+reactions: [蒸发, 超载, 感电]
+slots:
+  - {any_of: [香菱], role: 副C, reactions: {蒸发: 0.45}}  # 旋火轮打在行秋/夜兰常挂的水上，约一半能蒸发
+  - {any_of: [行秋, 夜兰], role: 副C}
+  - {any_of: [班尼特], role: 加攻}
+  - {element: [雷], role: 副C}
+rotation:
+  - {slot: 2, do: [burst, skill], time: 2.0}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 0, do: [burst, skill], time: 2.5}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: ["attack(8)"], time: 9.0, note: 雷位站场普攻，带出行秋剑雨 / 夜兰破局矢, procs: {1: 8}}
+transformative:
+  # 雷位 E/Q 和普攻挂雷，打在火上超载、打在水上感电；火水附着都多，雷附着次数是瓶颈，各估 3 次
+  - {reaction: 超载, by: 3, count: 3}
+  - {reaction: 感电, by: 3, count: 3}
+note: 约 18.5 秒一轮；班尼特加攻后香菱出大，雷位放完技能站场普攻，靠普攻持续触发行秋 / 夜兰的协同。
+sources:
+  - https://keqingmains.com/xiangling/
+  - https://keqingmains.com/xingqiu/
+  - https://keqingmains.com/bennett/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-reactions

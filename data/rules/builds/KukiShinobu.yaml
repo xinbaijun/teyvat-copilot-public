@@ -1,0 +1,128 @@
+# 久岐忍（KukiShinobu）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: KukiShinobu
+name: 久岐忍
+element: 雷
+weapon_type: 单手剑
+status: complete
+game_version: '5.8'
+updated: '2026-11-09'
+roles:
+- 辅助
+- 治疗
+builds:
+- label: 治疗
+  sets:
+  - pieces: 4
+    sets:
+    - 乐园遗落之花
+  - pieces: 4
+    sets:
+    - 饰金之梦
+  - pieces: 2
+    sets:
+    - 流浪大地的乐团
+    - 饰金之梦
+  main_stats:
+    sands:
+    - eleMas
+    goblet:
+    - eleMas
+    circlet:
+    - eleMas
+    - heal_
+  sub_weights:
+    eleMas: 1.0
+    hp_: 1.0
+    atk_: 0.45
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 0.0
+  weapons:
+    best:
+    - 圣显之钥
+    - 苍古自由之誓
+    good:
+    - 西福斯的月光
+    - 船坞长剑
+    - 铁蜂刺
+  weights_note: 攻击力百分比（月兆·满辉）按条件词条 ×0.6
+- label: 治疗 2
+  sets:
+  - pieces: 4
+    sets:
+    - 千岩牢固
+  - pieces: 4
+    sets:
+    - 深林的记忆
+  - pieces: 4
+    sets:
+    - 烬城勇者绘卷
+  main_stats:
+    sands:
+    - hp_
+    - eleMas
+    - def_
+    goblet:
+    - hp_
+    - eleMas
+    - def_
+    circlet:
+    - heal_
+    - critRate_
+    - eleMas
+    - def_
+  sub_weights:
+    hp_: 1.0
+    eleMas: 0.45
+    critRate_: 0.45
+    def_: 0.45
+    critDMG_: 0.3
+    atk_: 0.3
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 0.6
+  weapons:
+    best:
+    - 圣显之钥
+    - 苍古自由之誓
+    good:
+    - 船坞长剑
+    - 西福斯的月光
+    - 铁蜂刺
+  weights_note: 元素精通（西福斯的月光/超载/感电/月感电）按条件词条 ×0.6；暴击率（西风剑）按条件词条 ×0.6；防御力百分比（岩峰巡歌）按条件词条 ×0.6；暴击率（月感电）按条件词条 ×0.6；暴击伤害（月感电）按条件词条
+    ×0.6；攻击力百分比（月兆·满辉）按条件词条 ×0.6
+er:
+  median: 1.575
+  min: 1.4
+  max: 1.9
+  n: 4
+reference:
+  eleMas:
+    median: 800.0
+    min: 800.0
+    max: 950.0
+    n: 13
+links: []
+sources:
+- name: 原神 BWIKI「久岐忍/攻略」
+  url: https://wiki.biligame.com/ys/%E4%B9%85%E5%B2%90%E5%BF%8D/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '5.8'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（10 篇：卡维、哥伦比娅、提纳里、神里绫人、纳西妲、艾尔海森、菈乌玛、菲米尼、赛诺、那维莱特）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

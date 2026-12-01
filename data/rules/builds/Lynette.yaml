@@ -1,0 +1,156 @@
+# 琳妮特（Lynette）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Lynette
+name: 琳妮特
+element: 风
+weapon_type: 单手剑
+status: complete
+game_version: '5.8'
+updated: '2026-11-09'
+roles:
+- 主C
+- 辅助
+builds:
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 翠绿之影
+  main_stats:
+    sands:
+    - enerRech_
+    - atk_
+    - eleMas
+    - def_
+    goblet:
+    - anemo_dmg_
+    - atk_
+    - eleMas
+    - def_
+    circlet:
+    - critRate_
+    - critDMG_
+    - def_
+  sub_weights:
+    enerRech_: 1.0
+    def_: 0.6
+    critRate_: 0.75
+    critDMG_: 0.75
+    atk_: 0.5
+    eleMas: 0.3
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.6
+    burst: 1.0
+  weapons:
+    best:
+    - 苍古自由之誓
+    - 西风剑
+    good:
+    - 岩峰巡歌
+    - 祭礼剑
+    - 天空之刃
+  weights_note: 防御力百分比（岩峰巡歌3200以前）按条件词条 ×0.6；元素精通（激化）按条件词条 ×0.6
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 翠绿之影
+  main_stats:
+    sands:
+    - enerRech_
+    - eleMas
+    goblet:
+    - eleMas
+    circlet:
+    - eleMas
+  sub_weights:
+    eleMas: 1.0
+    enerRech_: 1.0
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.0
+    burst: 0.3
+  weapons:
+    best:
+    - 苍古自由之誓
+    - 西福斯的月光
+    good:
+    - 西风剑
+    - 祭礼剑
+    - 铁蜂刺
+- label: 输出 2
+  sets:
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  - pieces: 4
+    sets:
+    - 沙上楼阁史话
+  - pieces: 4
+    sets:
+    - 长夜之誓
+  main_stats:
+    sands:
+    - atk_
+    goblet:
+    - anemo_dmg_
+    - atk_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    atk_: 0.75
+    enerRech_: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 0.6
+    burst: 1.0
+  weapons:
+    best:
+    - 雾切之回光
+    good:
+    - 苍耀
+    - 狼牙
+    - 海渊终曲
+er: null
+reference:
+  critRate_:
+    median: 0.5
+    min: 0.5
+    max: 0.5
+    n: 1
+  critDMG_:
+    median: 1.8
+    min: 1.8
+    max: 1.8
+    n: 1
+  atk:
+    median: 1800.0
+    min: 1800.0
+    max: 1800.0
+    n: 1
+links: []
+sources:
+- name: 原神 BWIKI「琳妮特/攻略」
+  url: https://wiki.biligame.com/ys/%E7%90%B3%E5%A6%AE%E7%89%B9/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '5.8'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（1 篇：琳妮特）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

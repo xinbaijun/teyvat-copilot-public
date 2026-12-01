@@ -1,0 +1,78 @@
+# 瓦列里：雷辅助（7.2 UP 四星），E 攒冲击势能、护盾；特殊重击「臼炮直射」后获得攻斥指令，让场上角色的雷元素攻击按瓦列里攻击力加算伤害。
+# 处于极星辉域（队伍在打星超导）时瓦列里进入「辉映·星超导」：攻斥指令和天赋 2 改为加「视为星超导伤害」的雷伤
+# （team_reaction: 星超导），否则加普通雷伤（no_team_reaction: 星超导）。2026-11-17 补星超导部分。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17", reviewed: "2026-11-17",
+         lunar_patch: "2026-11-17"}
+role: 加伤
+build: {stat: atk, er: 1.4}
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  charge: [{talent: auto, label: 臼炮直射·抵近轰击伤害, type: charged}]
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 雷霰重弹伤害, n: 10}  # 12 秒内大量弹幕，单体约 10 次（估计）
+effects:
+  - id: valeriy_command
+    text: auto
+    target: team
+    only: {hit_element: [雷]}
+    stat: flat_dmg
+    talent: {kind: auto, label: 雷元素伤害增加}
+    from: {stat: atk, of: owner}
+    hits_cap: 15  # 攻斥指令 15 层，18 秒；只给场上角色
+    uptime: 0.9
+    no_team_reaction: 星超导
+  - id: valeriy_command_stellar
+    text: auto
+    target: team
+    stat: stellarconduct_dmgInc
+    talent: {kind: auto, label: 星超导反应伤害增加}
+    from: {stat: atk, of: owner}
+    uptime: 0.9  # 15 层够米提亚一轮约 12 段星超导伤害用；只给场上角色（按全队加，略高估后台的星超导段）
+    team_reaction: 星超导
+  - id: valeriy_p2
+    passive: 2
+    target: team
+    only: {hit_element: [雷]}
+    stat: flat_dmg
+    from: {stat: atk, of: owner, ratio: 0.12}  # 不处于辉映·星超导时每点冲击势能 0.3% 攻击力，按消耗 40 点算
+    check: ["0.3%"]
+    hits_cap: 15
+    uptime: 0.9
+    note: 冲击势能按 40 点（一次 E）算；处于辉映·星超导状态时每点 0.9%，见 valeriy_p2_stellar
+    no_team_reaction: 星超导
+  - id: valeriy_p2_stellar
+    passive: 2
+    target: team
+    stat: stellarconduct_dmgInc
+    from: {stat: atk, of: owner, ratio: 0.36}  # 辉映·星超导时每点冲击势能 0.9% 攻击力，按消耗 40 点算
+    check: ["0.9%"]
+    uptime: 0.9
+    team_reaction: 星超导
+  - id: valeriy_c2
+    cons: 2
+    target: team
+    stat: eleMas
+    value: 100
+    uptime: 0.9  # E 后 18 秒，E 冷却 10 秒
+  - id: valeriy_c6
+    cons: 6
+    target: team
+    only: {hit_element: [雷]}
+    stat: critRate_
+    value: 0.1
+    uptime: 0.6  # 臼炮直射 / 雷霰重弹命中后 7 秒
+  - id: valeriy_c6_dmg
+    cons: 6
+    stat: all_dmg_
+    only: {attack: [charged, burst]}
+    value: 1.0  # 臼炮直射与雷霰重弹伤害提升 100%（大招第一下也会被算上，略高估）
+  - id: valeriy_c6_stellar
+    cons: 6
+    target: team
+    stat: stellarconduct_electro_critDMG_
+    value: 0.4
+    uptime: 0.6  # 命中后 7 秒（同 valeriy_c6）
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Valeriy/index.tsx",
+          "Snap.Metadata Avatar/10000137.json"]

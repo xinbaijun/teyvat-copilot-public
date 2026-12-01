@@ -1,0 +1,20 @@
+# 纯岩 / 双岩：五郎加防御和岩伤，云堇按防御加普攻伤害，钟离护盾减抗；岩 C 站场普攻。
+id: geo_mono
+name: 纯岩
+reactions: []
+slots:
+  - {any_of: [荒泷一斗, 诺艾尔, 凝光, 娜维娅], role: 主C}
+  - {any_of: [五郎], role: 加伤}
+  - {any_of: [云堇, 阿贝多, 钟离], role: 加伤}
+  - {any_of: [钟离, 阿贝多, 云堇], role: 护盾}
+rotation:
+  - {slot: 3, do: ["skill(hold)", burst], time: 2.5}
+  - {slot: 2, do: [burst, "skill(hold)"], time: 2.5}
+  - {slot: 1, do: [burst, skill], time: 2.0}
+  - {slot: 0, do: [skill, burst, "attack(10)"], time: 12.0, note: 开大后普攻（一斗换成重击循环）}
+note: 约 19 秒一轮；没有反应，靠五郎三岩加成、云堇普攻加算伤害和钟离减全抗。
+sources:
+  - https://keqingmains.com/gorou/
+  - https://keqingmains.com/yun-jin/
+  - https://keqingmains.com/noelle/
+  - https://keqingmains.com/itto/

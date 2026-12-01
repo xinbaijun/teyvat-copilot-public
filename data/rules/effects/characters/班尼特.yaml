@@ -1,0 +1,35 @@
+# 班尼特：大招按自己的基础攻击力给全队加攻（武器基础攻击决定加攻量），挂火、治疗。
+role: 加攻
+build: {stat: hp, er: 2.0, weapon: base_atk}  # 加攻只看基础攻击（武器），圣遗物堆充能，余下给生命值（治疗量）
+actions:
+  skill: [{talent: skill, label: 点按伤害}]
+  burst: [{talent: burst, label: 技能伤害}]
+effects:
+  - id: bennett_q_atk
+    target: team
+    stat: atk
+    from: {stat: base_atk, of: owner}
+    talent: {kind: burst, label: 攻击力加成比例}
+    uptime: 0.9  # 领域 12 秒，循环里大部分时间在场
+  - id: bennett_c1
+    cons: 1
+    target: team
+    stat: atk
+    value: 0.2
+    from: {stat: base_atk, of: owner}
+    uptime: 0.9
+  - id: bennett_c6
+    cons: 6
+    target: team
+    only: {weapon: [单手剑, 双手剑, 长柄武器]}
+    stat: pyro_dmg_
+    value: 0.15
+    uptime: 0.9
+  - id: bennett_c6_infusion
+    cons: 6
+    target: team
+    only: {weapon: [单手剑, 双手剑, 长柄武器]}
+    stat: infusion
+    element: 火
+    check: false  # 附魔没有数值
+sources: ["Snap.Metadata Avatar/10000032.json 美妙旅程「攻击力加成比例」、命座文本", "https://keqingmains.com/bennett/"]

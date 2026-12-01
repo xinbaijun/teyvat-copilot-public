@@ -1,0 +1,69 @@
+# 奈芙尔：草主C（月绽放），E 进入「影舞」，有草露时重击替换为不耗体力的「幻戏」：自身 2 段草伤 + 虚影 3 段视为月绽放的伤害，
+# 每次幻戏消耗一枚草露。满辉时 E 把草原核转成诳言之核，重击 / 幻戏吸收后叠「伪秘之帷」（0 命至多 3 层）。
+# 自动审核（按 GO 公式 + 元数据技能文本估覆盖率和命中次数，未经人工复核）：
+# - 出招：原型一轮（约 19.5 秒）E → Q → 幻戏 ×3 → E → 幻戏 ×3，共 6 次幻戏；草露按 gcsim verdantdew.go 月绽放持续时
+#   约 2.5 秒一枚（上限 3），一轮约 8 枚，加上天赋 2 蛇行额外给的，够 6 次幻戏 + 菈乌玛长按 E 消耗 2 枚；
+# - 伪秘之帷按 3 层（0 命上限）：幻戏伤害 ×(1 + 3 × 8%) = 1.24，引擎没有「造成原本 x% 伤害」的乘区，折进命中次数 n；
+#   大招按 3 层 × 每层 40%（10 级）= +120% 伤害，写成固定值。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17", reviewed: "2026-11-17",
+         review_source: 自动审核}
+moonsign: true  # 月兆角色（GO flags.isMoonsign）
+role: 主C
+build: {stat: eleMas, er: 1.2}
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  charge:  # 幻戏（每次 × 伪秘之帷 3 层的 1.24）
+    - {talent: skill, label: 幻戏自身一段伤害, type: charged, n: 1.24}
+    - {talent: skill, label: 幻戏自身二段伤害, type: charged, n: 1.24}
+    - {talent: skill, label: 幻戏虚影一段, reaction: 月绽放, n: 1.24}
+    - {talent: skill, label: 幻戏虚影二段, reaction: 月绽放, n: 1.24}
+    - {talent: skill, label: 幻戏虚影三段, reaction: 月绽放, n: 1.24}
+    # 1 命：幻戏的月绽放基础伤害 + 60% 精通（GO 加在虚影 3 段的倍率上）
+    - {value: 0.6, stat: eleMas, cons: 1, reaction: 月绽放, n: 3.72}
+    # 6 命：幻戏结束追加 120% 精通的月绽放伤害（自身二段改成 85% 精通月绽放没算，仍按原来的草伤）
+    - {value: 1.2, stat: eleMas, cons: 6, reaction: 月绽放, n: 1.24}
+  burst:
+    - {talent: burst, label: 一段伤害}
+    - {talent: burst, label: 二段伤害}
+effects:
+  - id: nefer_p1_burst
+    passive: 1
+    moonsign: 2
+    stat: burst_dmg_
+    value: 1.2  # 大招消耗 3 层伪秘之帷，每层 40%（10 级参数，随天赋等级变化没跟）
+    check: false
+    note: 数值是大招参数表「伤害提升」40% × 0 命上限 3 层，文本里没有
+  - id: nefer_p1
+    passive: 1
+    moonsign: 2
+    stat: eleMas
+    value: 100
+    uptime: 0.8  # 伪秘之帷到 3 层后 8 秒，幻戏时刷新
+  - id: nefer_c2_em
+    cons: 2
+    moonsign: 2
+    stat: eleMas
+    value: 100  # 2 命：5 层时精通改为 +200，在天赋 1 的 100 上补 100
+    check: ["200"]
+    uptime: 0.8
+  - id: nefer_c6
+    cons: 6
+    moonsign: 2
+    stat: lunarbloom_specialDmg_
+    value: 0.15
+  - id: nefer_p3
+    passive: 3
+    target: team
+    stat: lunarbloom_baseDmg_
+    from: {stat: eleMas, of: owner, ratio: 0.000175, cap: 0.14}
+  - id: nefer_c4
+    cons: 4
+    target: enemy
+    stat: res
+    element: 草
+    value: 0.2
+    uptime: 0.7  # 奈芙尔在场且处于影舞（9 秒，E 两次可用）
+  - {id: nefer_c2_veil, cons: 2, note: 2 命伪秘之帷上限 5 层（幻戏 ×1.4、大招 +200%）没算，按 3 层}
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Nefer/index.tsx",
+          "Snap.Metadata Avatar/10000122.json", "Snap.Metadata HyperLinkName.json（草露、幻戏）",
+          "gcsim pkg/core/player/verdantdew.go（a284a499b336）：草露产出"]

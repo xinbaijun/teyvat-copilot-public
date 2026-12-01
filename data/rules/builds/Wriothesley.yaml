@@ -1,0 +1,167 @@
+# 莱欧斯利（Wriothesley）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Wriothesley
+name: 莱欧斯利
+element: 冰
+weapon_type: 法器
+status: complete
+game_version: '7.1'
+updated: '2026-11-09'
+roles:
+- 主C
+builds:
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 影中沉凝的幻灭
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  - pieces: 4
+    sets:
+    - 饰金之梦
+  main_stats:
+    sands:
+    - atk_
+    - eleMas
+    goblet:
+    - atk_
+    - eleMas
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    atk_: 0.75
+    eleMas: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 0.6
+    burst: 0.0
+  weapons:
+    best:
+    - 金流监督
+    good:
+    - 真语秘匣
+    - 凝雪沉心
+    - 流浪乐章
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  - pieces: 4
+    sets:
+    - 未竟的遐思
+  - pieces: 4
+    sets:
+    - 追忆之注连
+  main_stats:
+    sands:
+    - atk_
+    - eleMas
+    goblet:
+    - cryo_dmg_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    atk_: 0.75
+    eleMas: 0.75
+    enerRech_: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 0.6
+    burst: 0.3
+  weapons:
+    best:
+    - 金流监督
+    good:
+    - 图莱杜拉的回忆
+    - 万世流涌大典
+    - 流浪乐章
+- label: 输出 2
+  sets:
+  - pieces: 4
+    sets:
+    - 逐影猎人
+  - pieces: 4
+    sets:
+    - 追忆之注连
+  - pieces: 4
+    sets:
+    - 冰风迷途的勇士
+  main_stats:
+    sands:
+    - atk_
+    goblet:
+    - cryo_dmg_
+    - atk_
+    circlet:
+    - critRate_
+    - critDMG_
+    - atk_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    atk_: 0.75
+    enerRech_: 0.5
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 1.0
+    skill: 0.6
+    burst: 0.3
+  weapons:
+    best:
+    - 金流监督
+    good:
+    - 图莱杜拉的回忆
+    - 溢彩心念
+    - 纯水流华
+er: null
+reference:
+  critRate_:
+    median: 0.64
+    min: 0.39
+    max: 0.75
+    n: 7
+  critDMG_:
+    median: 2.1
+    min: 2.0
+    max: 2.7
+    n: 7
+  atk:
+    median: 2200.0
+    min: 1300.0
+    max: 2300.0
+    n: 7
+  eleMas:
+    median: 240.0
+    min: 200.0
+    max: 260.0
+    n: 4
+links: []
+sources:
+- name: 原神 BWIKI「莱欧斯利/攻略」
+  url: https://wiki.biligame.com/ys/%E8%8E%B1%E6%AC%A7%E6%96%AF%E5%88%A9/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '7.1'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（1 篇：莱欧斯利）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

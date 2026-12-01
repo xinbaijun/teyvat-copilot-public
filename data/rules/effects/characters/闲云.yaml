@@ -1,0 +1,50 @@
+# 闲云：下落攻击辅助，大招的竹星给场上角色的下落攻击坠地冲击加算伤害（按闲云攻击力），E 的冲击波给全队下落攻击暴击率；治疗。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核；坠地冲击加伤在 GO 里是 plunging_impact，我们的引擎不分下坠期间 / 坠地，
+# 按「下落攻击」算（魈下落原型里的下落伤害主要是高空坠地冲击）。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 加伤
+build: {stat: atk, er: 1.6}  # 加伤和治疗都看攻击力；大招 70 能量
+actions:
+  skill:
+    - {talent: skill, label: 技能伤害}
+    - {talent: skill, label: 闲云冲击波伤害}  # 下落攻击伤害，按满 3 次步天梯的倍率行
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 竹星伤害, n: 8}  # 8 层仙力助推，每次场上角色下落攻击消耗一层
+effects:
+  - id: xianyun_p1
+    passive: 1
+    target: team
+    stat: critRate_
+    only: {attack: [plunging]}
+    value: 0.1  # 冲击波命中 4 个敌人时 4 层 10%；单体 Boss 只有 1 层 4%
+    check: ["10%"]
+    uptime: 0.5
+    note: 单体按 1 层算会更低；这里取群怪和单体的折中
+  - id: xianyun_p2
+    passive: 2
+    target: team
+    stat: flat_dmg
+    only: {attack: [plunging]}
+    from: {stat: atk, of: owner, ratio: 2.0, cap: 9000}
+    hits_cap: 8  # 竹星 8 层仙力助推
+    uptime: 0.9
+  - id: xianyun_c2_atk
+    cons: 2
+    stat: atk_
+    value: 0.2
+    uptime: 0.8  # 步天梯后 15 秒
+  - id: xianyun_c2_p2
+    cons: 2
+    target: team
+    stat: flat_dmg
+    only: {attack: [plunging]}
+    from: {stat: atk, of: owner, ratio: 2.0, cap: 9000}  # 2 命把 200% / 9000 提到 400% / 18000：在固有天赋 2 上再加一份
+    check: ["400%", "18000"]
+    hits_cap: 8
+    uptime: 0.9
+  - id: xianyun_c6
+    cons: 6
+    unmodeled: 冲击波暴击伤害按步天梯次数 +15%/35%/70%，大招后 E 不进冷却；冲击波本身不是主要伤害，没算
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Xianyun/index.tsx",
+          "Snap.Metadata Avatar/10000093.json", "https://keqingmains.com/xianyun/"]

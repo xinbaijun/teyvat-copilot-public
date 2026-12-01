@@ -1,0 +1,102 @@
+# 奥黛塔：冰（7.x），队伍的超导 / 冰扩散转为星超导 / 星扩散；E / 大招召出独舞倒影（20 秒，交替两种舞步间歇攻击），
+# 之后 6 秒内 E 变成「柔板·破晓终奏」，共舞结束时打一次视为星超导（或星扩散）的冰伤；大招给自己「雪鹄之梦」星烁伤害加成。
+# 召唤倒影时获得 4 层华彩（每层星烁伤害 +15%），在后台时每秒把一层转给其他队友。
+# 自动审核（按 GO 公式 + 元数据技能文本估覆盖率和命中次数，未经人工复核）：
+# - stellar_conduct 原型里奥黛塔是后台冰位：skill → burst → skill（第二次是破晓终奏），skill 按「普通 E 和破晓终奏」平均；
+# - 独舞倒影的舞步间隔没查到，按约 2 秒一步、一轮 8 步（拂羽 / 旋翼各 4）估计，破晓终奏之后的步数（约 6 步）各追加视为星超导的伤害；
+# - 破晓终奏的持续伤害按 2 跳估计；
+# - 辉映·星扩散的效果只在打星扩散的队里生效（team_reaction: 星扩散）；视为星超导的段在星超导队以外会高估（引擎的伤害段不能按队伍反应切换）。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17", reviewed: "2026-11-17",
+         review_source: 自动审核}
+role: 副C
+actions:
+  skill:  # 普通 E 和破晓终奏各一次的平均
+    - {talent: skill, label: 技能伤害, n: 0.5}
+    - {talent: skill, label: 破晓终奏持续伤害, n: 1}
+    - {talent: skill, label: 破晓终奏星超导/星扩散伤害, reaction: 星超导, element: 冰, n: 0.5}
+    - {value: 3, stat: atk, cons: 1, reaction: 星超导, element: 冰, n: 0.5}  # 1 命：共舞结束追加 300% 攻击力
+  burst:
+    - {talent: burst, label: 斩击伤害}
+    - {talent: burst, label: 斩击最终段伤害}
+    # 独舞倒影：一轮约 8 步，破晓终奏之后的约 6 步各追加一次视为星超导的伤害
+    - {talent: skill, label: 拂羽舞步伤害, n: 4}
+    - {talent: skill, label: 旋翼舞步伤害, n: 4}
+    - {talent: skill, label: 拂羽舞步星超导/星扩散伤害, reaction: 星超导, element: 冰, n: 3}
+    - {talent: skill, label: 旋翼舞步星超导/星扩散伤害, reaction: 星超导, element: 冰, n: 3}
+    - {value: 0.66, stat: atk, cons: 4, reaction: 星超导, element: 冰, n: 5}  # 4 命：协同攻击每 3.5 秒一次
+effects:
+  - id: odette_q
+    text: burst
+    stat: [stellarconduct_dmg_, stellarswirl_dmg_]
+    talent: {kind: burst, label: 雪鹄之梦星烁反应伤害提升}
+    uptime: 0.95  # 雪鹄之梦 20 秒，大招冷却 15 秒
+  - id: odette_p1
+    passive: 1
+    target: others
+    stat: [stellarconduct_dmg_, stellarswirl_dmg_]
+    value: 0.15
+    stacks: 4
+    uptime: 0.8  # 奥黛塔在后台时华彩每秒转给队友一层，重新召唤倒影前一直保留；切人前几秒还没转完
+    check: ["4层"]  # 每层 15% 写在华彩的说明里（HyperLinkName 11500003），天赋文本只有层数
+  - id: odette_p1_self
+    passive: 1
+    note: 奥黛塔自己的华彩在后台每秒转走一层，很快清空（站场时才有用），原型里她在后台，按 0 算
+  - id: odette_p2
+    passive: 2
+    stat: [stellarconduct_specialDmg_, stellarswirl_specialDmg_]
+    from: {stat: atk, of: self, ratio: 0.00015, offset: 1000, cap: 0.3}  # 攻击力超过 1000 的部分每 100 点额外 1.5%，至多 30%
+    check: ["1.5%", "30%"]
+    note: 游戏里是独立的「额外造成原本 x% 的伤害」（GO 的 specialMultiplier），这里借擢升（另一个独立乘区）表示，和 6 命的擢升相加，略高估
+  - id: odette_p3
+    passive: 3
+    target: team
+    stat: [stellarconduct_baseDmg_, stellarswirl_baseDmg_]
+    from: {stat: atk, of: owner, ratio: 0.00007, cap: 0.14}  # 每 100 攻击力 0.7%，至多 14%
+    check: ["0.7%", "14%"]
+  - id: odette_c2
+    cons: 2
+    target: others
+    stat: atk_
+    value: 0.07
+    stacks: 4  # 每层华彩攻击力 +7%；0 命时 4 层（1 命起 6 层）
+    uptime: 0.8
+  - id: odette_c2_cryo
+    cons: 2
+    target: enemy
+    stat: res
+    element: 冰
+    value: 0.2
+    uptime: 0.9  # 独舞倒影在场且处于辉映·星烁
+    team_reaction: 星超导
+  - id: odette_c2_electro
+    cons: 2
+    target: enemy
+    stat: res
+    element: 雷
+    value: 0.2
+    uptime: 0.9
+    team_reaction: 星超导
+  - id: odette_c2_anemo
+    cons: 2
+    target: enemy
+    stat: res
+    element: 风
+    value: 0.2
+    uptime: 0.9
+    team_reaction: 星扩散
+  - id: odette_c4
+    cons: 4
+    unmodeled: 4 命给其他队友雪鹄之梦一半的星烁伤害加成：GO 写成天赋倍率再乘系数，没转（协同攻击写在 actions.burst）
+  - id: odette_c6
+    cons: 6
+    stat: [stellarconduct_specialDmg_, stellarswirl_specialDmg_]
+    value: 0.2
+  - id: odette_c6_team
+    cons: 6
+    target: team
+    stat: [stellarconduct_specialDmg_, stellarswirl_specialDmg_]
+    value: 0.25
+    uptime: 0.8  # 处于华彩影响下的角色
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Odette/index.tsx",
+          "Snap.Metadata Avatar/10000150.json", "Snap.Metadata HyperLinkName.json（独舞倒影、华彩、柔板·破晓终奏）",
+          "胡桃数据库深渊快照（game/bundled/community/homa_teams.json）：常见队伍"]

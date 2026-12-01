@@ -1,0 +1,25 @@
+# 米提亚星超导：米提亚在队时超导转为星超导，生成递变信标、展开极星辉域（全队冰 / 雷伤加成、星超导系数提升、物理减抗）；
+# 米提亚过载炉心 + 重击递变聚爆消耗信标打「视为星超导」的伤害，瓦列里的攻斥指令（辉映·星超导时）给星超导伤害加算。
+# 极星辉域层数 = 4 秒内冰 / 雷附着次数（每人 0.1 秒冷却，至多 12 层；GO Reaction.tsx、gcsim stellarconduct_gadget.go），
+# 冰位后台 + 瓦列里雷霰重弹 + 米提亚自己，按 10 层、覆盖率 0.9 估计。
+# 来源：米提亚、瓦列里 7.2 才上线，KQM gcsim 库快照（2026-11-11）里还没有他们的队伍；按技能文本和 BWIKI 阵容搭配整理。
+id: mitya_superconduct
+name: 米提亚星超导
+reactions: [星超导]
+slots:
+  - {any_of: [米提亚], role: 主C}
+  - {any_of: [瓦列里, 菲谢尔, 阿罗夏], role: 加伤}
+  - {any_of: [夏洛蒂, 爱可菲, 茜特菈莉, 罗莎莉亚, 奥黛塔, 桑多涅], role: 挂元素}
+  - {any_of: [芙宁娜, 枫原万叶, 班尼特, 尼可, 砂糖], role: 加伤}
+rotation:
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 0, do: ["skill(hold)", burst, charge, charge, charge], time: 10.0, note: 过载炉心，大招给信标后重击递变聚爆}
+transformative:
+  - {reaction: 星超导, stacks: 10, uptime: 0.9}  # 极星辉域：反应本身不造成伤害，给全队增益
+note: 约 17.5 秒一轮；伤害大头是米提亚递变聚爆消耗信标的星超导伤害。
+sources:
+  - "Snap.Metadata Avatar/10000136.json、10000137.json（米提亚、瓦列里技能文本）"
+  - "https://wiki.biligame.com/ys/米提亚/攻略"
+  - "GO libs/gi/sheets/src/Reaction.tsx（e7d56acb5cb0）：极星辉域层数表"

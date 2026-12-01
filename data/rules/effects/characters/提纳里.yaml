@@ -1,0 +1,53 @@
+# 提纳里：草弓主C，E 后满蓄力箭蓄力变快，花筥箭 + 4 枚藏蕴花矢是主要伤害；固有天赋按精通加重击和大招伤害。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 主C
+actions:
+  charge:
+    - {talent: auto, label: 花筥箭伤害, type: charged}
+    - {talent: auto, label: 藏蕴花矢伤害, type: charged, n: 4}
+  attack:  # 原型写 attack(秒)：按 E 后的满蓄力花筥箭一发约 1.5 秒折算
+    time: 1.5
+    hits:
+      - {talent: auto, label: 花筥箭伤害, type: charged}
+      - {talent: auto, label: 藏蕴花矢伤害, type: charged, n: 4}
+  skill: [{talent: skill, label: 技能伤害}]
+  burst:
+    - {talent: burst, label: 缠藤箭伤害, n: 6}
+    - {talent: burst, label: 次级缠藤箭伤害, n: 6}
+effects:
+  - id: tighnari_p1
+    passive: 1
+    stat: eleMas
+    value: 50
+    uptime: 0.8  # 花筥箭后 4 秒
+  - id: tighnari_p2_charged
+    passive: 2
+    stat: charged_dmg_
+    from: {stat: eleMas, of: self, ratio: 0.0006, cap: 0.6}
+  - id: tighnari_p2_burst
+    passive: 2
+    stat: burst_dmg_
+    from: {stat: eleMas, of: self, ratio: 0.0006, cap: 0.6}
+  - id: tighnari_c1
+    cons: 1
+    stat: critRate_
+    only: {attack: [charged]}
+    value: 0.15
+  - id: tighnari_c2
+    cons: 2
+    stat: dendro_dmg_
+    value: 0.2
+    uptime: 0.8  # 识蕴领域里有敌人时
+  - id: tighnari_c4
+    cons: 4
+    target: team
+    stat: eleMas
+    value: 60
+    stacks: 2  # 大招后 8 秒 +60，大招触发燃烧 / 绽放 / 激化等反应后再 +60
+    uptime: 0.6
+  - id: tighnari_c6
+    cons: 6
+    unmodeled: 花筥箭蓄力时间缩短、额外一枚 150% 攻击力的藏蕴花矢，没写进 actions
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Tighnari/index.tsx",
+          "Snap.Metadata Avatar/10000069.json", "https://keqingmains.com/tighnari/"]

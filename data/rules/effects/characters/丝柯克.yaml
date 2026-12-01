@@ -1,0 +1,56 @@
+# 丝柯克：冰主C，E 进入七相一闪模式后普攻改为技能参数表里的高倍率段（算普攻伤害）；队友（水、其他冰角色）攻击命中给「死河渡断」，
+# 让七相一闪普攻和大招按原本的 110% / 120% / 170%、105% / 115% / 160% 结算。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核。
+# 死河渡断是独立乘区，引擎没有独立乘区，按同等的增伤近似（增伤区已有其他加成时会低估约 1/3，标在 note）。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 主C
+build: {stat: atk, er: 1.0}  # 大招吃蛇之狡谋，不吃能量
+actions:
+  attack:
+    time: 3.0  # 七相一闪模式普攻五段一轮约 3 秒
+    hits:
+      - {talent: skill, label: 一段伤害, type: normal}
+      - {talent: skill, label: 二段伤害, type: normal}
+      - {talent: skill, label: 三段伤害, type: normal}
+      - {talent: skill, label: 四段伤害, type: normal}
+      - {talent: skill, label: 五段伤害, type: normal}
+  burst:
+    - {talent: burst, label: 斩击伤害, plus: [{param: 3, k: 12}]}  # 超过 50 点的蛇之狡谋每点加一份，至多 12 点
+    - {talent: burst, label: 斩击最终段伤害, plus: [{param: 3, k: 12}]}
+effects:
+  - id: skirk_p2_normal
+    passive: 2
+    stat: normal_dmg_
+    value: 0.7
+    check: ["170%"]
+    uptime: 0.9  # 3 层：队里一个水、一个水 / 冰、再一个，20 秒每层独立计时
+    note: 独立乘区按增伤近似；七相一闪模式外的普攻也会被算上
+  - id: skirk_p2_burst
+    passive: 2
+    stat: burst_dmg_
+    value: 0.6
+    check: ["160%"]
+    uptime: 0.9
+    note: 同上
+  - id: skirk_q_void
+    text: burst
+    unmodeled: 极恶技·尽汲取虚境裂隙后七相一闪普攻增伤（每枚一档），GO 写法没能自动转换
+  - id: skirk_c2
+    cons: 2
+    stat: atk_
+    value: 0.7
+    uptime: 0.8  # 极恶技·尽后 12.5 秒，七相一闪模式内
+  - id: skirk_c4
+    cons: 4
+    stat: atk_
+    value: 0.4  # 3 层死河渡断时 +40%
+    check: ["40%"]
+    uptime: 0.9
+  - id: skirk_c1
+    cons: 1
+    unmodeled: 每汲取一枚虚境裂隙召唤晶刃，500% 攻击力冰伤（算重击），没写进 actions
+  - id: skirk_c6
+    cons: 6
+    unmodeled: 极恶技·斩协同攻击，没写进 actions
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Skirk/index.tsx",
+          "Snap.Metadata Avatar/10000114.json", "https://keqingmains.com/skirk/"]

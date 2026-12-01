@@ -1,0 +1,24 @@
+# 奇偶·男性（水）（ManekinHydro）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: ManekinHydro
+name: 奇偶·男性（水）
+element: 水
+weapon_type: 单手剑
+status: missing
+game_version: ''
+updated: '2026-11-09'
+roles:
+- 辅助
+builds: []
+er: null
+reference: {}
+links: []
+sources:
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验
+status_note: 没有元数据也没有攻略，不评分

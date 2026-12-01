@@ -1,0 +1,46 @@
+# 迪卢克：火双手剑主C，E 三段逆焰之刃，大招后 8 秒普攻火附魔并加火伤。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 主C
+actions:
+  skill:  # 原型里 skill 一次按三段一组算
+    - {talent: skill, label: 一段伤害}
+    - {talent: skill, label: 二段伤害}
+    - {talent: skill, label: 三段伤害}
+  burst:
+    - {talent: burst, label: 斩击伤害}
+    - {talent: burst, label: 持续伤害, n: 3}
+    - {talent: burst, label: 爆裂伤害}
+effects:
+  - id: diluc_q_infusion
+    text: burst
+    stat: infusion
+    element: 火
+    check: false  # 大招后 8 秒（固有天赋 2 延长到 12 秒）
+  - id: diluc_p2
+    passive: 2
+    stat: pyro_dmg_
+    value: 0.2
+    uptime: 0.8  # 火附魔期间
+  - id: diluc_c1
+    cons: 1
+    stat: all_dmg_
+    value: 0.15
+    uptime: 0.5  # 对生命值高于 50% 的敌人
+  - id: diluc_c2
+    cons: 2
+    stat: atk_
+    value: 0.1
+    stacks: 3
+    uptime: 0.5  # 受到伤害时叠层
+    check: ["10%"]
+  - id: diluc_c4
+    cons: 4
+    unmodeled: 按节奏施放逆焰之刃时伤害 +40%，取决于手法
+  - id: diluc_c6
+    cons: 6
+    stat: normal_dmg_
+    value: 0.3
+    uptime: 0.5  # E 后 6 秒内两次普攻
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Diluc/index.tsx",
+          "Snap.Metadata Avatar/10000016.json", "https://keqingmains.com/diluc/"]

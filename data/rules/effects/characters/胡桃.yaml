@@ -1,0 +1,30 @@
+# 胡桃：火主C，E 期间生命值转攻击、火附魔（都在 characters.yaml），低血量加火伤；E 结束后给队友加暴击。
+role: 主C
+actions:
+  skill: [{talent: skill, label: 血梅香伤害, n: 3}]  # E 本身没有伤害；重击挂血梅香，每 4 秒一跳，按 3 跳算
+  charge: [{talent: auto, label: 重击伤害}]
+  burst: [{talent: burst, label: 低血量时技能伤害}]  # 按低血量打法
+effects:
+  - id: hutao_p1
+    passive: 1
+    target: others
+    stat: critRate_
+    value: 0.12
+    uptime: 0.4  # E 结束后 8 秒；队友的伤害多数在胡桃站场时打出
+  - id: hutao_p2
+    passive: 2
+    stat: pyro_dmg_
+    value: 0.33
+    uptime: 0.8  # 低血量打法，多数时间生命值 ≤ 50%
+  - id: hutao_c2
+    cons: 2
+    stat: flat_dmg
+    only: {attack: [skill]}  # 胡桃的元素战技伤害只有血梅香
+    from: {stat: hp, of: self, ratio: 0.1}
+  - id: hutao_c4
+    cons: 4
+    unmodeled: 击败带血梅香的敌人后队友暴击率 +12%，单体 Boss 基本不触发
+  - id: hutao_c6
+    cons: 6
+    unmodeled: 生命值降到 25% 以下时触发 10 秒暴击率 +100%（60 秒一次），触发时机不可控
+sources: ["Snap.Metadata Avatar/10000046.json", "https://keqingmains.com/hu-tao/"]

@@ -1,0 +1,50 @@
+# 芙宁娜：E 的沙龙成员后台按生命值打水，大招按气氛值给全队增伤（要配治疗来回掉血 / 回血叠气氛值）。
+role: 副C
+actions:
+  skill:  # 荒性泡沫 + 一个循环（约 20 秒）里沙龙成员的攻击次数；
+    # n 已乘 1.4：假设 4 名角色生命值高于 50%（有治疗），沙龙成员伤害为原本的 140%
+    - {talent: skill, label: 荒性泡沫伤害}
+    - {talent: skill, label: 乌瑟勋爵伤害, n: 8.4}  # 约 3.2 秒一次 → 6 次
+    - {talent: skill, label: 海薇玛夫人伤害, n: 16.8}  # 约 1.6 秒一次 → 12 次
+    - {talent: skill, label: 谢贝蕾妲小姐伤害, n: 5.6}  # 约 5 秒一次 → 4 次
+  burst: [{talent: burst, label: 技能伤害}]
+effects:
+  - id: furina_q_fanfare
+    text: burst
+    target: team
+    stat: all_dmg_
+    value: 0.0025  # 参数表「气氛值转化提升伤害比例」10 级的数，每点气氛值 0.25%
+    stacks: 300  # 假设叠满 0 命上限 300 点
+    uptime: 0.8  # 气氛值从 0 开始叠、有治疗时几秒内叠满；大招 18 秒，循环约 20 秒
+    check: false  # 数值来自参数表；引擎的 talent 引用不能乘层数，只好写死 10 级的数
+  - id: furina_p2
+    passive: 2
+    stat: all_dmg_
+    only: {attack: [skill]}  # 沙龙成员；荒性泡沫也是战技伤害，会被一起算上
+    from: {stat: hp, of: self, ratio: 0.000007, cap: 0.28}  # 每 1000 点生命值 0.7%
+    check: ["0.7%", "28%"]
+  - id: furina_c1
+    cons: 1
+    target: team
+    stat: all_dmg_
+    value: 0.0025
+    stacks: 100  # 气氛值上限 +100（开场 150 点让叠满更快，已含在覆盖率里）
+    uptime: 0.8
+    check: ["100"]
+  - id: furina_c2
+    cons: 2
+    stat: hp_
+    value: 1.4  # 超出上限的气氛值每点 +0.35% 生命值，至多 140%；2 命下很快溢出
+    uptime: 0.5  # 只在大招期间，前几秒还没溢出
+  - id: furina_c6_infusion
+    cons: 6
+    stat: infusion
+    element: 水
+    check: false  # 附魔没有数值；实际只在 E 后 10 秒
+  - id: furina_c6
+    cons: 6
+    stat: flat_dmg
+    only: {attack: [normal, charged, plunging]}
+    from: {stat: hp, of: self, ratio: 0.18}
+    hits_cap: 6  # 万众瞩目期间至多 6 次；芒性下的额外 25% 没有算
+sources: ["Snap.Metadata Avatar/10000089.json", "https://keqingmains.com/furina/"]

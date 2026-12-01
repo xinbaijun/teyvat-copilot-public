@@ -1,0 +1,18 @@
+# 七七：治疗；寒病鬼差跟随当前角色挂冰。
+role: 治疗
+build: {stat: atk, er: 1.4}
+actions:
+  skill:
+    - {talent: skill, label: 技能伤害}
+    - {talent: skill, label: 寒病鬼差伤害, n: 6}  # 15 秒内跟随角色撞到敌人，按 6 次估
+  burst: [{talent: burst, label: 技能伤害}]
+effects:
+  - id: qiqi_c2
+    cons: 2
+    stat: [normal_dmg_, charged_dmg_]
+    value: 0.15
+    uptime: 0.7  # 敌人身上有冰的时间
+  - id: qiqi_c4
+    cons: 4
+    note: 降低敌人攻击力，不影响伤害
+sources: ["Snap.Metadata Avatar/10000035.json", "https://keqingmains.com/qiqi/"]

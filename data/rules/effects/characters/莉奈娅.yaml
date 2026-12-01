@@ -1,0 +1,86 @@
+# 莉奈娅：岩辅助、月兆角色。E 点按放出「露米·超厉害形态」（25 秒）：交替捶捶乱打（2 段岩伤）和加力重锤
+# （附近有月笼时，视为月结晶）；天赋 1 降岩抗，天赋 2 按防御力给场上月兆角色精通，天赋 3 提高月结晶基础伤害。
+# 自动审核（按 GO 公式 + 元数据技能文本估覆盖率和命中次数，未经人工复核）。
+# 出招估计：原型一轮约 22.5 秒，露米一直在场；露米的攻击间隔没查到（GO、元数据都没写），按约 2.5 秒一次、
+# 捶捶乱打和加力重锤交替估计：一轮约 4.5 次捶捶乱打（每次 2 段）、4.5 次加力重锤。连续点按的究极厉害形态没写（另一种打法）。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17", reviewed: "2026-11-17",
+         review_source: 自动审核}
+moonsign: true  # 月兆角色（GO flags.isMoonsign）
+role: 加伤
+build: {stat: def, er: 1.3}
+actions:
+  skill:
+    - {talent: skill, label: 露米捶捶乱打伤害, n: 9}  # 4.5 次 × 2 段
+    - {talent: skill, label: 露米加力重锤伤害, reaction: 月结晶, n: 4.5}
+  burst: []  # 只有治疗（露米已在场时只重置持续时间）
+effects:
+  - id: linnea_p1
+    passive: 1
+    target: enemy
+    stat: res
+    element: 岩
+    value: 0.15
+    uptime: 0.95  # 露米在场 25 秒，E 冷却 18 秒
+  - id: linnea_p1_gleam
+    passive: 1
+    target: enemy
+    moonsign: 2
+    stat: res
+    element: 岩
+    value: 0.15  # 满辉：再降 15%
+    uptime: 0.95
+  - id: linnea_p2
+    passive: 2
+    target: team
+    stat: eleMas
+    from: {stat: def, of: owner, ratio: 0.05}
+    # 场上角色是月兆角色时给场上角色（原型里站场的兹白），否则给莉奈娅自己。按兹白站场时间占比 0.65 算给全队
+    # （后台的哥伦比娅 / 露米也被算上，略高估）
+    uptime: 0.65
+  - id: linnea_p3
+    passive: 3
+    target: team
+    stat: lunarcrystallize_baseDmg_
+    from: {stat: def, of: owner, ratio: 0.00007, cap: 0.14}  # 每 100 防御力 0.7%，至多 14%
+    check: ["0.7%", "14%"]
+  - id: linnea_c1
+    cons: 1
+    target: team
+    stat: lunarcrystallize_dmgInc
+    from: {stat: def, of: owner, ratio: 0.75}
+    # 历览编录：E / 月笼谐奏各给 6 层（至多 18），每段月结晶伤害消耗 1 层；一轮约 4 次谐奏 + 1 次 E = 30 层，
+    # 月结晶段数（直伤约 13 + 反应 12）略少于层数，按 0.9
+    uptime: 0.9
+  - id: linnea_c2
+    cons: 2
+    target: team
+    only: {element: [水, 岩]}
+    stat: critDMG_
+    value: 0.4
+    uptime: 0.8  # 月笼谐奏后 8 秒，一轮约 4 次谐奏
+  - id: linnea_c4
+    cons: 4
+    stat: def_
+    value: 0.25
+    uptime: 0.8  # 月笼谐奏后 5 秒
+  - id: linnea_c4_active
+    cons: 4
+    target: others
+    stat: def_
+    value: 0.25
+    uptime: 0.55  # 给场上角色（原型里站场的兹白）：谐奏覆盖 0.8 × 兹白站场 0.65，按给其他人写
+  - id: linnea_c6
+    cons: 6
+    target: team
+    stat: lunarcrystallize_dmgInc
+    from: {stat: def, of: owner, ratio: 0.375}  # 历览编录的加成提高到 150%：在 75% 上再补 37.5%（层数翻倍消耗没算）
+    check: false
+    uptime: 0.9
+  - id: linnea_c6_gleam
+    cons: 6
+    target: team
+    moonsign: 2
+    stat: lunarcrystallize_specialDmg_
+    value: 0.25
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Linnea/index.tsx",
+          "Snap.Metadata Avatar/10000130.json"]

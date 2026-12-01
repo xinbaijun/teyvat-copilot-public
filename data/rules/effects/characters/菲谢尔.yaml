@@ -1,0 +1,36 @@
+# 菲谢尔：奥兹在后台持续打雷伤，激化 / 感电队的副 C；E 和大招都会召出奥兹（存在 10 秒）。
+role: 副C
+actions:
+  skill:
+    - {talent: skill, label: 召唤伤害}
+    - {talent: skill, label: 奥兹攻击伤害, n: 10}  # 10 秒，约每秒一发
+  burst:
+    - {talent: burst, label: 落雷伤害}
+    - {talent: skill, label: 奥兹攻击伤害, n: 10}  # 大招结束后奥兹留场 10 秒
+  charge: [{talent: auto, label: 满蓄力瞄准射击}]  # 「瞄准射击」行标签不带「伤害」，默认 charge 取不到
+effects:
+  - id: fischl_p1
+    passive: 1
+    unmodeled: 蓄力射击命中奥兹时追加射击伤害 152.7% 的圣裁之雷，常见手法不用
+  - id: fischl_p2
+    passive: 2
+    unmodeled: 奥兹在场时当前角色触发雷相关反应会追加 80% 攻击力的圣裁之雷（激化队主要伤害之一），固定倍率、按反应次数触发的伤害段没法写进 actions
+  - id: fischl_c1
+    cons: 1
+    unmodeled: 奥兹不在场时菲谢尔普攻追加 22% 攻击力的协同攻击，固定倍率的额外伤害段没法写进 actions
+  - id: fischl_c2
+    cons: 2
+    stat: flat_dmg
+    only: {attack: [skill]}
+    from: {stat: atk, of: self, ratio: 2.0}
+    hits_cap: 1  # 施放 E 时额外 200% 攻击力，借加算伤害每个循环加一次
+  - id: fischl_c4
+    cons: 4
+    stat: flat_dmg
+    only: {attack: [burst]}
+    from: {stat: atk, of: self, ratio: 2.22}
+    hits_cap: 1  # 施放大招时额外 222% 攻击力，同上
+  - id: fischl_c6
+    cons: 6
+    unmodeled: 奥兹随当前角色普攻协同 30% 攻击力的雷伤、存在时间 +2 秒，固定倍率的协同段和命座相关的次数都没法写进 actions
+sources: ["Snap.Metadata Avatar/10000031.json", "https://keqingmains.com/fischl/"]

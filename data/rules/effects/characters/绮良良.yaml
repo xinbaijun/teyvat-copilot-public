@@ -1,0 +1,29 @@
+# 绮良良：草护盾，E 甩尾飞踢 + 护盾，大招留下猫草豆蔻；固有天赋按生命值上限给战技和大招增伤。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核（GO 的 0.4% / 1000 生命值写成了比例，这里补 check）。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 护盾
+build: {stat: hp, er: 1.4}
+actions:
+  skill: [{talent: skill, label: 甩尾飞踢伤害}]
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 猫草豆蔻爆炸伤害, n: 4}
+effects:
+  - id: kirara_p2_skill
+    passive: 2
+    stat: skill_dmg_
+    from: {stat: hp, of: self, ratio: 0.000004}  # 每 1000 点生命值上限 0.4%
+    check: ["0.4%"]
+  - id: kirara_p2_burst
+    passive: 2
+    stat: burst_dmg_
+    from: {stat: hp, of: self, ratio: 0.000003}  # 每 1000 点生命值上限 0.3%
+    check: ["0.3%"]
+  - id: kirara_c6
+    cons: 6
+    target: team
+    stat: [pyro_dmg_, hydro_dmg_, electro_dmg_, cryo_dmg_, anemo_dmg_, geo_dmg_, dendro_dmg_]
+    value: 0.12
+    uptime: 0.5  # 施放 E / Q 后 15 秒
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Kirara/index.tsx",
+          "Snap.Metadata Avatar/10000061.json", "https://keqingmains.com/kirara/"]

@@ -1,0 +1,134 @@
+# 旅行者（风）（TravelerAnemo）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: TravelerAnemo
+name: 旅行者（风）
+element: 风
+weapon_type: 单手剑
+status: complete
+game_version: '5.4'
+updated: '2026-11-09'
+roles:
+- 主C
+- 辅助
+builds:
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 翠绿之影
+  main_stats:
+    sands:
+    - enerRech_
+    - atk_
+    goblet:
+    - anemo_dmg_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    enerRech_: 1.0
+    atk_: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.6
+    burst: 1.0
+  weapons:
+    best:
+    - 西风剑
+    - 苍古自由之誓
+    - 雾切之回光
+    good:
+    - 磐岩结绿
+    - 祭礼剑
+    - 天目影打刀
+- label: 辅助
+  sets:
+  - pieces: 4
+    sets:
+    - 翠绿之影
+  - pieces: 4
+    sets:
+    - 教官
+  main_stats:
+    sands:
+    - enerRech_
+    - eleMas
+    goblet:
+    - eleMas
+    circlet:
+    - eleMas
+  sub_weights:
+    eleMas: 1.0
+    enerRech_: 1.0
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.3
+    burst: 0.3
+  weapons:
+    best:
+    - 西福斯的月光
+    - 苍古自由之誓
+    good:
+    - 西风剑
+    - 祭礼剑
+    - 铁蜂刺
+- label: 辅助 2
+  sets:
+  - pieces: 4
+    sets:
+    - 烬城勇者绘卷
+  - pieces: 4
+    sets:
+    - 昔日宗室之仪
+  - pieces: 4
+    sets:
+    - 绝缘之旗印
+  main_stats:
+    sands:
+    - enerRech_
+    - atk_
+    goblet:
+    - atk_
+    circlet:
+    - critRate_
+    - critDMG_
+  sub_weights:
+    critRate_: 1.0
+    critDMG_: 1.0
+    enerRech_: 1.0
+    atk_: 0.75
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 0.3
+    burst: 0.3
+  weapons:
+    best:
+    - 西风剑
+    - 苍古自由之誓
+    - 岩峰巡歌
+    good:
+    - 磐岩结绿
+    - 西福斯的月光
+    - 祭礼剑
+er: null
+reference: {}
+links: []
+sources:
+- name: 原神 BWIKI「旅行者/风/攻略」
+  url: https://wiki.biligame.com/ys/%E6%97%85%E8%A1%8C%E8%80%85/%E9%A3%8E/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '5.4'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验

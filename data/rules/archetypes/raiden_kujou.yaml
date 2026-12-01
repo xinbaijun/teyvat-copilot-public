@@ -1,0 +1,26 @@
+# 雷九万班：雷电将军站场，九条裟罗和班尼特叠加攻，万叶扩散雷减抗、加雷伤。
+id: raiden_kujou
+name: 雷九万班
+reactions: [扩散, 超载]
+slots:
+  - {any_of: [雷电将军], role: 主C}
+  - {any_of: [九条裟罗], role: 加攻}
+  - {any_of: [枫原万叶], role: 减抗}
+  - {any_of: [班尼特], role: 加攻}
+rotation:
+  - {slot: 0, do: [skill], time: 1.0, note: 先挂 E}
+  - {slot: 3, do: [burst, skill], time: 2.0}
+  - {slot: 1, do: [skill, burst], time: 2.5, note: 天狗咒 + 鸦羽加攻}
+  - {slot: 2, do: ["skill(hold)", burst], time: 3.0, note: 长按 E 聚怪，大招扩散雷}
+  - {slot: 0, do: [burst, "attack(7)"], time: 9.0, note: 梦想一心期间普攻}
+transformative:
+  # 万叶 E + 大招首段和后续几跳，敌人身上基本只有雷（雷电 E 协同攻击常驻），按 4 次扩散雷算
+  - {reaction: 扩散, by: 2, element: 雷, count: 4}
+  # 火只来自班尼特 E/Q，附着少，超载约 2 次
+  - {reaction: 超载, by: 0, count: 2}
+note: 约 17.5 秒一轮；万叶聚怪后雷电将军开大，在九条和班尼特的双加攻、万叶加雷伤下打完一心。
+sources:
+  - https://keqingmains.com/raiden/
+  - https://keqingmains.com/kujou-sara/
+  - https://keqingmains.com/kazuha/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions

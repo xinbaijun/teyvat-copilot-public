@@ -1,0 +1,28 @@
+# 感电：北斗、菲谢尔后台雷，行秋后台水，砂糖站场普攻触发剑雨和北斗雷电，同时扩散加精通。
+id: electrocharged
+name: 感电（砂糖行秋菲谢尔北斗）
+reactions: [感电, 扩散]
+slots:
+  - {any_of: [北斗], role: 副C}
+  - {any_of: [菲谢尔], role: 副C}
+  - {any_of: [行秋, 夜兰], role: 副C}
+  - {any_of: [砂糖, 枫原万叶], role: 加伤}
+rotation:
+  - {slot: 3, do: [skill], time: 1.0}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 0, do: [burst, skill], time: 2.0}
+  - {slot: 1, do: [skill], time: 1.0}
+  - {slot: 3, do: [burst, skill], time: 2.0}
+  - {slot: 3, do: ["attack(8)"], time: 9.0, note: 风位普攻带出剑雨和北斗雷暴, procs: {2: 8}}
+transformative:
+  # 水雷共存时感电约 1 秒跳一次，循环里有效约 10 跳；伤害按菲谢尔精通算（奥兹 / 北斗谁触发都差不多）
+  - {reaction: 感电, by: 1, count: 10}
+  # 砂糖 E/Q 扩散雷和水，各约 2 次
+  - {reaction: 扩散, by: 3, element: 雷, count: 2}
+  - {reaction: 扩散, by: 3, element: 水, count: 2}
+note: 约 17.5 秒一轮；全员后台输出，站场的风位只负责普攻触发协同和扩散。
+sources:
+  - https://keqingmains.com/beidou/
+  - https://keqingmains.com/fischl/
+  - https://keqingmains.com/sucrose/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions

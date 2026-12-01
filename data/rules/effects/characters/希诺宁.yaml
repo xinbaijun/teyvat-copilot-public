@@ -1,0 +1,85 @@
+# 希诺宁：岩辅助，E 进入夜魂加持后「源音采样」按队伍里的火 / 水 / 冰 / 雷元素降低敌人对应抗性（不足时降岩抗）；治疗。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核。
+# 采样器按队友元素转化，正好对应我们减抗的 element: swirled（队里有的火水雷冰元素）；GO 里按元素展开的写法没能自动转换，这里手写。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 减抗
+build: {stat: def, er: 1.4}
+actions:
+  skill: [{talent: skill, label: 突进伤害}]
+  burst: [{talent: burst, label: 技能伤害}]
+effects:
+  - id: xilonen_e_shred
+    text: skill
+    target: enemy
+    stat: res
+    element: swirled  # 转化成队友元素的采样器：队里有哪种火水雷冰，就降哪种
+    talent: {kind: skill, label: 元素抗性降低}
+    uptime: 0.8  # E 后夜魂加持期间采样器持续激活，切人后还有 15 秒激活时间
+  - id: xilonen_e_geo
+    text: skill
+    target: enemy
+    stat: res
+    element: 岩
+    talent: {kind: skill, label: 元素抗性降低}
+    uptime: 0.8
+    review: draft
+    note: 只有没被转化的岩元素采样才降岩抗（队里火水雷冰角色少于 3 个），按队伍组成变化，暂不计入
+  - id: xilonen_p1
+    passive: 1
+    stat: [normal_dmg_, plunging_dmg_]
+    value: 0.3
+    uptime: 0.8
+    review: draft
+    note: 只在经过元素转化的采样少于两枚时生效（岩队），按队伍组成变化
+  - id: xilonen_p2
+    passive: 2
+    stat: def_
+    value: 0.2
+    uptime: 0.6  # 队友触发夜魂迸发后 15 秒
+  - id: xilonen_c2_pyro
+    cons: 2
+    target: team
+    only: {element: [火]}
+    stat: atk_
+    value: 0.45
+    uptime: 0.8
+  - id: xilonen_c2_hydro
+    cons: 2
+    target: team
+    only: {element: [水]}
+    stat: hp_
+    value: 0.45
+    uptime: 0.8
+  - id: xilonen_c2_cryo
+    cons: 2
+    target: team
+    only: {element: [冰]}
+    stat: critDMG_
+    value: 0.6
+    uptime: 0.8
+  - id: xilonen_c2_geo
+    cons: 2
+    target: team
+    only: {element: [岩]}
+    stat: all_dmg_
+    value: 0.5
+    uptime: 0.8
+  - id: xilonen_c2_electro
+    cons: 2
+    note: 雷元素队友回 25 点能量、大招冷却缩短 6 秒，只影响充能
+  - id: xilonen_c4
+    cons: 4
+    target: team
+    only: {attack: [normal, charged, plunging]}
+    stat: flat_dmg
+    from: {stat: def, of: owner, ratio: 0.65}
+    hits_cap: 6  # 每个角色生效 6 次或 15 秒
+  - id: xilonen_c6
+    cons: 6
+    stat: flat_dmg
+    only: {attack: [normal, plunging]}
+    from: {stat: def, of: self, ratio: 3.0}
+    review: draft
+    note: 「永夜的祝福」5 秒内希诺宁自己的普攻 / 下落加伤；希诺宁一般不站场，覆盖率取决于打法
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Xilonen/index.tsx",
+          "Snap.Metadata Avatar/10000103.json", "https://keqingmains.com/xilonen/"]

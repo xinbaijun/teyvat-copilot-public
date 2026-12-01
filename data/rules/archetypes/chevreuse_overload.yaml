@@ -1,0 +1,23 @@
+# 夏沃蕾超载：全队只有火、雷角色时，夏沃蕾在超载后降火雷抗 40%、按生命值给火雷角色加攻；雷 C 站场，杜林 / 尼可补火。
+# 社区参考：KQM gcsim 库 dGhjfDBq8p8z（克洛琳德 夏沃蕾 尼可 杜林）、wHnjMk9JrBdg（阿蕾奇诺 菲谢尔 杜林 夏沃蕾）。
+id: chevreuse_overload
+name: 夏沃蕾超载
+reactions: [超载]
+slots:
+  - {any_of: [克洛琳德, 刻晴, 雷电将军], role: 主C}
+  - {any_of: [夏沃蕾], role: 加攻}
+  - {any_of: [杜林, 香菱], role: 副C}
+  - {any_of: [尼可, 菲谢尔, 班尼特, 北斗], role: 加攻}
+rotation:
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 1, do: ["skill(hold)", burst], time: 2.5, note: 超载后长按发射超量装药弹头}
+  - {slot: 0, do: [skill, "attack(8)", burst], time: 11.0}
+transformative:
+  # 杜林的龙 / 香菱后台持续挂火，雷 C 普攻挂雷，按 ICD 约 2.5 秒一次超载
+  - {reaction: 超载, by: 0, count: 5}
+note: 约 18.5 秒一轮；夏沃蕾的固有天赋要求全队只有火、雷角色。
+sources:
+  - https://keqingmains.com/chevreuse/
+  - https://keqingmains.com/clorinde/
+  - "KQM gcsim 库 dGhjfDBq8p8z、wHnjMk9JrBdg，见 game/bundled/community/kqm_teams.json"

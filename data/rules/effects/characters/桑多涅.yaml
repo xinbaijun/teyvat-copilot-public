@@ -1,0 +1,55 @@
+# 桑多涅：冰主C（7.x），队伍的超导转为星超导；重击召出法洁欧进入「解算」模式扫射、周期性发射冷凝射线，
+# 辉映·星超导（处于极星辉域）时冷凝射线、第二枚棱晶弹、大招的负温聚能光束都转为视为星超导伤害（冰元素）。
+# 自动审核（按 GO 公式 + 元数据技能文本估覆盖率和命中次数，未经人工复核）：
+# - 一轮（stellar_conduct 原型约 17.5 秒）桑多涅站场 burst → skill → charge ×2 → skill；
+#   每次重击估计扫射 3 段、冷凝射线 2 发（解算模式下射线周期发射，间隔没查到，按约 1.5 秒估）；
+# - 天赋 1：解算功率 > 50 时第二枚棱晶弹 ×400%——两次 E 里按一次满足（平均每次额外 1.5 倍）；
+#   改进战术层数让光束 ×(1 + 层数×10%)，按每轮约 6 层估计（每降低 10 点功率一层，E 维修降得快）；
+# - 视为星超导的段只在辉映·星超导（队伍打星超导）时成立；引擎的伤害段不能按队伍反应切换，
+#   这份表只用在星超导原型里（stellar_conduct、mitya_superconduct），放进不打星超导的队会高估。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17", reviewed: "2026-11-17",
+         review_source: 自动审核}
+role: 主C
+actions:
+  skill:  # 搭乘悬浮机关：两枚棱晶弹，第二枚视为星超导
+    - {talent: skill, label: 棱晶弹伤害}
+    - {talent: skill, label: 棱晶弹星超导伤害, reaction: 星超导, element: 冰}
+    - {talent: skill, label: 棱晶弹星超导伤害, reaction: 星超导, element: 冰, passive: 1, n: 1.5}  # 天赋 1：功率 > 50 时 ×400%
+  charge:  # 解算模式
+    - {talent: auto, label: 重击扫射伤害, type: charged, n: 3}
+    - {talent: auto, label: 重击冷凝射线星超导伤害, reaction: 星超导, element: 冰, n: 2}
+    - {value: 1.25, stat: atk, cons: 4, reaction: 星超导, element: 冰, n: 2}  # 4 命：星烁伤害命中时协同攻击，每 4 秒一次
+    - {value: 0.8, stat: atk, cons: 6, reaction: 星超导, element: 冰, n: 2}  # 6 命：集束射线额外 4 段（一轮一次解算）
+  burst:
+    - {talent: burst, label: 轰炸伤害}
+    - {talent: burst, label: 聚能光束星超导伤害, reaction: 星超导, element: 冰}
+    - {talent: burst, label: 聚能光束星超导伤害, reaction: 星超导, element: 冰, passive: 1, n: 0.6}  # 天赋 1：改进战术约 6 层
+effects:
+  - id: sandrone_p2
+    panel: true
+    passive: 2
+    stat: eleMas
+    from: {stat: atk, of: self, ratio: 0.08, cap: 160}  # 每 100 攻击力 8 点，至多 160
+    check: ["8", "160"]
+  - id: sandrone_p3
+    passive: 3
+    target: team
+    stat: [stellarconduct_baseDmg_, stellarswirl_baseDmg_]
+    from: {stat: atk, of: owner, ratio: 0.00007, cap: 0.14}  # 每 100 攻击力 0.7%，至多 14%
+    check: ["0.7%", "14%"]
+  - id: sandrone_c1
+    cons: 1
+    target: team
+    stat: [stellarconduct_dmg_, stellarswirl_dmg_]
+    value: 0.3
+    uptime: 0.6  # 法洁欧处于解算模式时；桑多涅站场重击期间，约一轮的六成
+  - id: sandrone_c2
+    cons: 2
+    unmodeled: 辉映·星烁时冷凝射线暴击伤害 +40%、每发再 +20%（至多 3 层）：只对冷凝射线，引擎的暴击加成不能按伤害段区分，没算
+  - id: sandrone_c6
+    cons: 6
+    stat: [stellarconduct_specialDmg_, stellarswirl_specialDmg_]
+    value: 0.2
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Sandrone/index.tsx",
+          "Snap.Metadata Avatar/10000133.json", "Snap.Metadata HyperLinkName.json（解算、解算功率、辉映·星烁）",
+          "胡桃数据库深渊快照（game/bundled/community/homa_teams.json）：常见队伍"]

@@ -1,0 +1,80 @@
+# 米提亚：雷主C（7.2 UP），队伍的超导转为星超导，E 的侦测炉心分「稳态 / 过载」两种模式，递变信标供重击「递变聚爆」消耗。
+# 主要伤害是星超导（递变聚爆每消耗一枚信标打一次视为星超导的伤害、4 命）。
+# 2026-11-17 补星超导（calc 支持星烁后）：按「过载炉心」打法写——长按 E 创造过载炉心，大招给 3 枚信标，
+# 星超导持续触发时每 1.5 秒再得一枚（天赋 1），重击递变聚爆消耗。一轮（原型约 17.5 秒）按 3 次递变聚爆、共约 10 枚信标估计。
+# 稳态炉心（消耗 / 引爆信标的星超导段、天赋 1 稳态的精通）和过载互斥，保留为草稿。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17", reviewed: "2026-11-17",
+         lunar_patch: "2026-11-17"}
+role: 主C
+build: {stat: eleMas, er: 1.2}
+actions:
+  skill: [{talent: skill, label: 长按技能伤害}]  # 长按：过载炉心
+  charge:  # 递变聚爆：一次雷伤 + 每消耗一枚信标一次视为星超导的伤害（按精通）
+    - {talent: auto, label: 递变聚爆伤害}
+    - {talent: auto, label: 递变聚爆星超导伤害, reaction: 星超导, n: 3.3}  # 一轮约 10 枚信标分 3 次重击
+    - {value: 3, stat: eleMas, cons: 4, reaction: 星超导, n: 0.67}  # 4 命：每消耗 5 枚信标 300% 精通，一轮约 2 次
+  burst: [{talent: burst, param: 1, plus: [{param: 2, stat: eleMas}]}]
+effects:
+  - id: mitya_p2
+    passive: 2
+    stat: critRate_
+    value: 0.05
+    stacks: 4
+    uptime: 0.8  # 创造递变信标后 15 秒，星超导持续创造信标
+  - id: mitya_p1_steady
+    passive: 1
+    target: team
+    stat: eleMas
+    value: 30
+    stacks: 4
+    review: draft
+    note: 只在稳态炉心模式、按携带的信标数；和过载模式互斥，按打法而定
+  - id: mitya_p3
+    passive: 3
+    target: team
+    stat: stellarconduct_baseDmg_
+    from: {stat: eleMas, of: owner, ratio: 0.00028, cap: 0.14}  # 每点精通 0.028%，至多 14%
+  - id: mitya_c1
+    cons: 1
+    target: team
+    stat: critDMG_
+    value: 0.4
+    uptime: 0.9  # 侦测炉心存在期间的场上角色
+  - id: mitya_c2_cryo
+    cons: 2
+    target: enemy
+    stat: res
+    element: 冰
+    value: 0.2
+    uptime: 0.7  # 极星辉域内的敌人
+  - id: mitya_c2_electro
+    cons: 2
+    target: enemy
+    stat: res
+    element: 雷
+    value: 0.2
+    uptime: 0.7
+  - id: mitya_c2_steady
+    cons: 2
+    target: team
+    stat: eleMas
+    value: 123
+    review: draft
+    note: 稳态炉心模式；和过载模式（场上角色 +234）互斥
+  - id: mitya_c2_overload
+    cons: 2
+    stat: eleMas
+    value: 234
+    uptime: 0.9  # 过载炉心：给当前场上角色，按米提亚站场打递变聚爆时算（只给自己）
+  - id: mitya_stellar_core
+    text: skill
+    unmodeled: 稳态炉心模式消耗 / 引爆信标的星超导伤害：和过载炉心互斥，原型按过载写，没算
+  - {id: mitya_c4, cons: 4, note: 每消耗 5 枚信标的星超导伤害写在 actions.charge}
+  - id: mitya_c6
+    cons: 6
+    target: team
+    stat: stellarconduct_specialDmg_
+    value: 0.2  # 全队星超导伤害擢升 20%（稳态 ×115% / 过载返还信标的部分没算）
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Mitya/index.tsx",
+          "Snap.Metadata Avatar/10000136.json"]

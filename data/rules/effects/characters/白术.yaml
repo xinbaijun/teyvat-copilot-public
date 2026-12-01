@@ -1,0 +1,41 @@
+# 白术：大招护盾持续治疗，按生命值给受治疗的角色加剧变 / 激化伤害；4 命全队精通。
+role: 治疗
+build: {stat: hp, er: 1.6}  # 治疗量、固有天赋 2 都按生命值
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  burst: [{talent: burst, label: 灵气脉技能伤害, n: 5}]  # 14 秒，每 2.5 秒刷新护盾时一次
+effects:
+  - id: baizhu_p1
+    passive: 1
+    stat: dendro_dmg_
+    value: 0.25
+    uptime: 0.9  # 场上角色生命值 ≥ 50% 时
+  - id: baizhu_p2_reactions
+    passive: 2
+    target: team  # 只给受护盾治疗的场上角色；后台触发者（久岐忍草轮）实际吃不到，这里没区分
+    stat: [bloom_dmg_, hyperbloom_dmg_, burgeon_dmg_, burning_dmg_]
+    from: {stat: hp, of: owner, ratio: 0.00002, cap: 1.0}  # 每 1000 点 2%，生命值算到 50000 为止
+    uptime: 0.6  # 大招 14 秒 + 6 秒，循环约 20~25 秒，只给场上角色
+    check: ["2%", "50000"]
+  - id: baizhu_p2_quicken
+    passive: 2
+    target: team
+    stat: [aggravate_dmg_, spread_dmg_]
+    from: {stat: hp, of: owner, ratio: 0.000008, cap: 0.4}  # 每 1000 点 0.8%
+    uptime: 0.6
+    check: ["0.8%", "50000"]
+  - id: baizhu_c2
+    cons: 2
+    unmodeled: 场上角色命中时放出游丝徵灵·切（250% 攻击力，每 5 秒一次），倍率不在参数表里
+  - id: baizhu_c4
+    cons: 4
+    target: team
+    stat: eleMas
+    value: 80
+    uptime: 0.6  # 大招后 15 秒
+  - id: baizhu_c6
+    cons: 6
+    stat: flat_dmg
+    only: {attack: [burst]}
+    from: {stat: hp, of: self, ratio: 0.08}
+sources: ["Snap.Metadata Avatar/10000082.json", "https://keqingmains.com/baizhu/"]

@@ -1,0 +1,35 @@
+# 砂糖：扩散给队友分享元素精通（固有天赋），配翠绿之影减抗；后台挂风聚怪。
+role: 加伤
+build: {stat: eleMas, er: 1.4}
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  burst:
+    - {talent: burst, label: 持续伤害, n: 3}  # 6 秒，约 2 秒一次；吸收元素的附加伤害见 sucrose_q_absorb
+    - {talent: burst, label: 持续伤害, n: 1, cons: 2}  # 2 命延长 2 秒，多 1 次
+effects:
+  - id: sucrose_p1
+    passive: 1
+    target: others
+    only: {element: [火, 水, 雷, 冰]}  # 实际只给被扩散的那种元素的角色
+    stat: eleMas
+    value: 50
+    uptime: 0.8  # 扩散后 8 秒，E / Q 都会扩散
+  - id: sucrose_p2
+    passive: 2
+    target: others
+    stat: eleMas
+    from: {stat: eleMas, of: owner, ratio: 0.2}
+    uptime: 0.8  # E / Q 命中后 8 秒
+  - id: sucrose_q_absorb
+    text: burst
+    unmodeled: 大招吸收元素后的附加元素伤害（元素取决于队伍），actions 每段只能写固定元素
+  - id: sucrose_c2
+    cons: 2
+    note: 大招持续时间 +2 秒（多一次命中），已写进 actions.burst
+  - id: sucrose_c6
+    cons: 6
+    target: team
+    stat: [pyro_dmg_, hydro_dmg_, electro_dmg_, cryo_dmg_]
+    value: 0.2
+    uptime: 0.3  # 只加大招吸收的那一种元素（8 秒 / 约 20 秒）；引擎不知道吸收了哪种，四种都给、覆盖率压低
+sources: ["Snap.Metadata Avatar/10000043.json", "https://keqingmains.com/sucrose/"]

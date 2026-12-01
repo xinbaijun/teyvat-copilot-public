@@ -1,0 +1,48 @@
+# 夏沃蕾：火雷超载队的辅助。队伍只有火、雷角色时，超载后降低敌人火雷抗性 40%；发射「超量装药弹头」后按生命值上限给火雷角色加攻。
+# 效果由 tc meta effects 从 Genshin Optimizer 转换后人工审核；固有天赋 1 依赖队伍只有火雷角色，只放在超载原型（chevreuse_overload）里。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 加攻
+build: {stat: hp, er: 1.6}  # 加攻按生命值上限，每 1000 点 1%、至多 40%（约 40000 生命值）
+actions:
+  skill: [{talent: skill, label: 「超量装药弹头」伤害}]  # 超载后长按发射超量装药弹头
+  "skill(hold)": [{talent: skill, label: 「超量装药弹头」伤害}]
+  burst:
+    - {talent: burst, label: 爆轰榴弹伤害}
+    - {talent: burst, label: 二重毁伤弹伤害, n: 8}
+effects:
+  - id: chevreuse_p1_pyro
+    passive: 1
+    target: enemy
+    stat: res
+    element: 火
+    value: 0.4
+    uptime: 0.9  # 超载后 6 秒，超载队里几乎一直在触发
+    note: 要求队伍只有火、雷角色；原型之外的队伍不满足条件时会高估
+  - id: chevreuse_p1_electro
+    passive: 1
+    target: enemy
+    stat: res
+    element: 雷
+    value: 0.4
+    uptime: 0.9
+    note: 同上
+  - id: chevreuse_p2
+    passive: 2
+    target: team
+    only: {element: [火, 雷]}
+    stat: atk_
+    from: {stat: hp, of: owner, ratio: 0.00001, cap: 0.4}  # 每 1000 点生命值上限 1%
+    check: ["1%", "40%"]
+    uptime: 0.9  # 发射超量装药弹头后 30 秒
+  - id: chevreuse_c2
+    cons: 2
+    unmodeled: 长按射击命中后 2 次 120% 攻击力的连锁殉爆（每 10 秒一次），没写进 actions
+  - id: chevreuse_c6
+    cons: 6
+    target: team
+    stat: [pyro_dmg_, electro_dmg_]
+    value: 0.2
+    stacks: 3
+    uptime: 0.6  # 受到治疗后 8 秒，每层独立计时，平均约 2 层
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Chevreuse/index.tsx",
+          "Snap.Metadata Avatar/10000090.json", "https://keqingmains.com/chevreuse/"]

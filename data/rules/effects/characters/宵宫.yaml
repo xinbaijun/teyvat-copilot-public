@@ -1,0 +1,53 @@
+# 宵宫：火弓主C，E 期间普攻转火、按「炽焰箭伤害」倍率放大普攻伤害；固有天赋叠火伤，大招后给队友加攻。
+# GO 里宵宫没有增益节点（E 的倍率写在伤害公式里），效果由 tc meta effects 转换后人工补写，数值来自元数据文本。
+# 炽焰箭伤害是普攻倍率的独立乘数，引擎没有这个乘区：attack 的命中次数 n 乘上 9 级 E 的倍率 1.59 近似（天赋等级不同会有偏差）。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 主C
+actions:
+  attack:
+    time: 2.4
+    hits:
+      - {talent: auto, label: 一段伤害, n: 1.59}
+      - {talent: auto, label: 二段伤害, n: 1.59}
+      - {talent: auto, label: 三段伤害, n: 1.59}
+      - {talent: auto, label: 四段伤害, n: 1.59}
+      - {talent: auto, label: 五段伤害, n: 1.59}
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 琉金火光爆炸伤害, n: 4}  # 10 秒内其他角色攻击触发，约 2 秒一次（估计）
+effects:
+  - id: yoimiya_e_infusion
+    text: skill
+    stat: infusion
+    element: 火
+    check: false  # E 期间普攻转火；原型里宵宫普攻都在 E 期间
+  - id: yoimiya_p1
+    passive: 1
+    stat: pyro_dmg_
+    value: 0.02
+    stacks: 10
+    uptime: 0.8  # E 期间普攻命中叠层，3 秒内不断刷新
+  - id: yoimiya_p2
+    passive: 2
+    target: others
+    stat: atk_
+    value: 0.2  # 基础 10%，按固有天赋 1 满 10 层再 +10%
+    check: ["10%", "1%"]
+    uptime: 0.6  # 大招后 15 秒
+  - id: yoimiya_c1
+    cons: 1
+    stat: atk_
+    value: 0.2
+    uptime: 0.5  # 带琉金印记的敌人被击败后 20 秒；单体 Boss 不触发
+    check: ["20%"]
+  - id: yoimiya_c2
+    cons: 2
+    stat: pyro_dmg_
+    value: 0.25
+    uptime: 0.7  # 火伤暴击后 6 秒
+  - id: yoimiya_c6
+    cons: 6
+    unmodeled: E 期间普攻 50% 几率追加 60% 伤害的焰火矢，没写进 actions
+sources: ["Snap.Metadata Avatar/10000049.json 焰硝庭火舞、固有天赋、命座文本",
+          "https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Yoimiya/index.tsx",
+          "https://keqingmains.com/yoimiya/"]

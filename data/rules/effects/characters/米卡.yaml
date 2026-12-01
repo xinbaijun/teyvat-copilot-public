@@ -1,0 +1,29 @@
+# 米卡：GO 自动转换的草稿
+# 由 tc meta effects 从 Genshin Optimizer 转换（MIT License, Copyright (c) 2020-present frzyc）；review: draft 的条目不参与计算，
+# 人工确认覆盖率 / 条件后去掉 review。actions（出招和命中次数）GO 没有，要人工写，候选伤害段在文件末尾。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17"}
+review: draft  # 整份是草稿（没有出招、覆盖率没定），不参与计算；审核完删掉这一行
+role: 加伤  # 按培养方向（辅助、治疗）和给队友的效果推断
+effects:
+  - id: mika_e
+    note: teamBuff.atkSPD_（GO：skillInSoulwind_atkSPD_），引擎不建模
+  - id: mika_p1
+    passive: 1
+    unmodeled: "teamBuff.physical_dmg_ 没能自动转换（GO：equal(input.activeCharKey, target.charKey, greaterEq(input.asc, 1, equal(condInSoulwind, '）"
+  - id: mika_c6
+    cons: 6
+    target: team
+    only: {hit_element: [物理]}
+    stat: critDMG_
+    value: 0.6
+    uptime: 0.8
+    review: draft
+    note: GO 开关：inSoulwind、c6Crit；只给场上角色；覆盖率是草稿默认值，审核后改成实际覆盖率并去掉 review
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Mika/index.tsx"]
+# GO 的伤害段（actions 候选，按需挑选并写命中次数 n）：
+#   charged.dmg: {talent: auto, label: 重击伤害, type: charged}
+#   skill.arrowDmg: {talent: skill, label: 霜流矢伤害}
+#   skill.flareDmg: {talent: skill, label: 冰星信标伤害}
+#   skill.shardDmg: {talent: skill, label: 冰星破片伤害}
+# 没能自动转换的 GO 公式：
+#   teamBuff.physical_dmg_：equal(input.activeCharKey, target.charKey, greaterEq(input.asc, 1, equal(condInSoulwind, 'on', lookup(condA1DetectorStac（{ const totalPhysical_dmg_ = prod( stack, ）

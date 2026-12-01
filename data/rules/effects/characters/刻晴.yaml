@@ -1,0 +1,36 @@
+# 刻晴：雷主C，E 再次施放后雷附魔打普攻，大招后自身加暴击。
+role: 主C
+actions:
+  skill:  # 一次 skill 按「投雷楔 + 再次施放瞬移斩击」算，手法里 E-E 写一次 skill
+    - {talent: skill, label: 雷楔伤害}
+    - {talent: skill, label: 斩击伤害}
+  burst:
+    - {talent: burst, label: 技能伤害}
+    - {talent: burst, label: 连斩伤害}  # 参数表已是 ×8
+    - {talent: burst, label: 最后一击伤害}
+effects:
+  - id: keqing_p1_infusion
+    passive: 1
+    stat: infusion
+    element: 雷
+    check: false  # 只持续 5 秒，引擎的附魔没有覆盖率；刻晴的普攻基本都在 E-E 之后打
+  - id: keqing_p2
+    passive: 2
+    stat: critRate_
+    value: 0.15
+    uptime: 0.6  # 8 秒，循环约 12~15 秒
+  - id: keqing_c1
+    cons: 1
+    unmodeled: 再次施放 E 时两次 50% 攻击力的雷伤，固定倍率的额外伤害段没法写进 actions
+  - id: keqing_c4
+    cons: 4
+    stat: atk_
+    value: 0.25
+    uptime: 0.8  # 激化 / 感电队里很容易保持
+  - id: keqing_c6
+    cons: 6
+    stat: electro_dmg_
+    value: 0.06
+    stacks: 3  # 普攻、重击、E 三种来源常驻，大招那层只在爆发窗口
+    uptime: 0.9
+sources: ["Snap.Metadata Avatar/10000042.json", "https://keqingmains.com/keqing/"]

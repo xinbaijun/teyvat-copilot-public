@@ -1,0 +1,23 @@
+# 风 C 扩散：平藏 / 流浪者站场，挂元素位后台挂雷或水，班尼特加攻，生存位护盾 / 治疗。
+id: anemo_swirl
+name: 风C扩散
+reactions: [扩散]
+slots:
+  - {any_of: [鹿野院平藏, 流浪者], role: 主C}
+  - {element: [雷, 水, 冰], role: 挂元素}
+  - {any_of: [班尼特], role: 加攻}
+  - {tags: [护盾, 治疗], role: 护盾}
+rotation:
+  - {slot: 3, do: [skill], time: 1.5}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: [burst, skill], time: 2.0}
+  - {slot: 0, do: ["skill(hold)", "attack(4)", "skill(hold)", burst, "attack(3)"], time: 11.0,
+     note: 平藏蓄满势后长按 E，普攻穿插，开大引爆}
+transformative:
+  # 平藏 E、大招和普攻都会扩散后台元素；挂元素位附着够时约 6 次，元素按雷估（实际取决于挂元素位）
+  - {reaction: 扩散, by: 0, element: 雷, count: 6}
+note: 约 17 秒一轮；风 C 带翠绿套打扩散，挂元素位最好是菲谢尔 / 行秋这种后台持续挂元素的角色。
+sources:
+  - https://keqingmains.com/heizou/
+  - https://keqingmains.com/wanderer/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions

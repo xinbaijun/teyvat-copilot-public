@@ -1,0 +1,20 @@
+# 北斗菲谢尔激化：草位站场普攻挂草并触发北斗雷暴，奥兹和北斗雷暴打超激化。
+id: beidou_fischl_aggravate
+name: 北斗菲谢尔激化
+reactions: [超激化]
+slots:
+  - {any_of: [北斗], role: 副C, reactions: {超激化: 0.4}}  # 雷暴跳跃按 ICD 挂雷，单体约四成能吃激化
+  - {any_of: [菲谢尔], role: 副C, reactions: {超激化: 0.5}}  # 奥兹约 1 秒一发，ICD 下约一半挂雷
+  - {any_of: [纳西妲, 柯莱, 提纳里], role: 挂元素}
+  - {any_of: [钟离, 白术, 枫原万叶], role: 护盾}
+rotation:
+  - {slot: 3, do: ["skill(hold)"], time: 1.5}
+  - {slot: 1, do: [skill], time: 1.0}
+  - {slot: 0, do: [burst, skill], time: 2.0}
+  - {slot: 2, do: ["skill(hold)", burst], time: 3.0}
+  - {slot: 2, do: ["attack(10)"], time: 11.0, note: 草位普攻挂草，带出北斗雷暴（闪雷次数已写在北斗大招里）和纳西妲协同, procs: {2: 8}}
+note: 约 18.5 秒一轮；北斗大招靠站场角色普攻跳雷，奥兹后台补雷，都是后台超激化。
+sources:
+  - https://keqingmains.com/beidou/
+  - https://keqingmains.com/fischl/
+  - https://keqingmains.com/nahida/

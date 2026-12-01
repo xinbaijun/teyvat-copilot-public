@@ -1,0 +1,27 @@
+# 月绽放：队里有月兆的草角色（菈乌玛 / 奈芙尔）时绽放变成月绽放，不产生草原核，改为给队伍「草露」
+# （月绽放后 2.5 秒内每 2.5 秒一枚，上限 3；Snap.Metadata HyperLinkName「草露」、gcsim verdantdew.go）。
+# 反应本身没有伤害，伤害全在角色「视为月绽放」的直伤里：奈芙尔的幻戏、菈乌玛长按 E（消耗草露）、哥伦比娅的月露涤荡等。
+# 两个月兆角色凑满辉；菈乌玛大招的苍色祷歌给每段月绽放加算精通 400%。
+# 社区参考：BWIKI 奈芙尔攻略阵容；KQM gcsim 库里还没有 0 命奈芙尔的条目，菈乌玛常见于「伊涅芙 哥伦比娅 菈乌玛 + 水」。
+id: lunar_bloom
+name: 月绽放
+reactions: [月绽放]
+slots:
+  - {any_of: [奈芙尔], role: 主C}  # 菈乌玛的伤害主要是给队友的苍色祷歌，不当主C
+  - {any_of: [菈乌玛, 哥伦比娅, 爱诺, 雅珂达], role: 加伤}
+  - {any_of: [哥伦比娅, 夜兰, 芙宁娜, 珊瑚宫心海, 行秋, 妮露, 爱诺], role: 挂元素}
+  - {any_of: [纳西妲, 砂糖, 枫原万叶, 艾梅莉埃, 白术, 伊涅芙], role: 加伤}
+rotation:
+  - {slot: 1, do: ["skill(hold)", burst], time: 2.5, note: 菈乌玛长按 E 消耗草露、开圣域，Q 给苍色祷歌}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 0, do: [skill, burst, charge, charge, charge, skill, charge, charge, charge], time: 12.0,
+     note: 奈芙尔两次 E 进影舞，每次 3 个幻戏（每个消耗一枚草露）}
+transformative:
+  # 只声明这一队的月反应是月绽放（月绽放反应本身没有伤害）；水草后台持续绽放，草露约 2.5 秒一枚
+  - {reaction: 月绽放, count: 8}
+note: 约 19.5 秒一轮；需要月兆·满辉；草露不够时幻戏次数会变少（数值按一轮约 8 枚草露估计）。
+sources:
+  - "https://wiki.biligame.com/ys/奈芙尔/攻略"
+  - "Snap.Metadata HyperLinkName.json：草露、幻戏、苍色祷歌"
+  - "gcsim pkg/core/player/verdantdew.go（a284a499b336）：草露产出"

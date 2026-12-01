@@ -1,0 +1,45 @@
+# 恰斯卡：风弓主C，E 进入夜魂加持后长按「多重瞄准」连发 6 枚追影弹（算重击），队里火水雷冰角色让其中几枚转成对应元素的焕光追影弹。
+# GO 里恰斯卡没有增益节点（增伤写在伤害公式里），效果由 tc meta effects 转换后人工补写，数值来自元数据文本。
+# 原型写 attack(秒)：按一次多重瞄准（3 枚追影弹 + 3 枚焕光追影弹，三种元素队友）约 2.5 秒折算。
+# 焕光追影弹的元素取决于队友，这里按火元素写（纳塔火队最常见），水 / 雷 / 冰队友时元素会不同。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/1, date: "2026-11-17", reviewed: "2026-11-17"}
+role: 主C
+actions:
+  skill: [{talent: skill, label: 共鸣伤害}]
+  attack:
+    time: 2.5
+    hits:
+      - {talent: skill, label: 追影弹伤害, type: charged, n: 3}
+      - {talent: skill, label: 焕光追影弹伤害, type: charged, n: 3, element: 火}
+  charge:
+    - {talent: skill, label: 追影弹伤害, type: charged, n: 3}
+    - {talent: skill, label: 焕光追影弹伤害, type: charged, n: 3, element: 火}
+  burst:
+    - {talent: burst, label: 裂风索魂弹伤害}
+    - {talent: burst, label: 索魂弹伤害, n: 2}
+    - {talent: burst, label: 溢光索魂弹伤害, n: 4, element: 火}
+effects:
+  - id: chasca_p1
+    passive: 1
+    stat: all_dmg_
+    only: {hit_element: [火, 水, 雷, 冰]}  # 只加焕光追影弹（转化后的元素伤害）
+    value: 0.65  # 3 种元素队友时 65%
+    check: ["65%"]
+    note: 按队里有 3 种可转化元素算；1 / 2 种时 15% / 35%。溢光索魂弹也会被算上（略高估）
+  - id: chasca_p2
+    passive: 2
+    unmodeled: 队友触发夜魂迸发时的流焰追影弹（焕光追影弹的 150%），没写进 actions
+  - id: chasca_c2
+    cons: 2
+    unmodeled: 焕光追影弹命中时追加 400% 攻击力的元素范围伤害（每次多重瞄准一次），没写进 actions
+  - id: chasca_c4
+    cons: 4
+    unmodeled: 溢光索魂弹命中时追加 400% 攻击力的元素范围伤害，没写进 actions
+  - id: chasca_c6
+    cons: 6
+    stat: critDMG_
+    only: {attack: [charged]}
+    value: 1.2
+    uptime: 0.8  # 触发附灵转化后的下一次多重瞄准
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Chasca/index.tsx",
+          "Snap.Metadata Avatar/10000104.json", "https://keqingmains.com/chasca/"]

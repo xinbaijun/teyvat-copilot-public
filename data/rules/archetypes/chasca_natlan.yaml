@@ -1,0 +1,19 @@
+# 恰斯卡：队里的火 / 水 / 雷 / 冰角色让多重瞄准的部分追影弹转成焕光追影弹；第二、三位挑不同元素，第四位加攻或减抗。
+# 社区参考：KQM gcsim 库 CtDqBHDWFrrz（恰斯卡 菲谢尔 杜林 夏沃蕾）、jwNGFPL9GMHR（恰斯卡 尼可 茜特菈莉 杜林）。
+id: chasca_natlan
+name: 恰斯卡多元素
+reactions: [超载]
+slots:
+  - {any_of: [恰斯卡], role: 主C}
+  - {any_of: [杜林, 玛薇卡], role: 副C}
+  - {any_of: [茜特菈莉, 菲谢尔, 芙宁娜], role: 副C}
+  - {any_of: [尼可, 夏沃蕾, 希诺宁, 班尼特], role: 加攻}
+rotation:
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 0, do: [skill, "attack(10)", burst], time: 12.0, note: 夜魂加持下长按多重瞄准，约 4 轮}
+note: 约 19.5 秒一轮；焕光追影弹的元素按恰斯卡效果表写成火，雷 / 冰 / 水队友时会有出入。
+sources:
+  - https://keqingmains.com/chasca/
+  - "KQM gcsim 库 CtDqBHDWFrrz、jwNGFPL9GMHR，见 game/bundled/community/kqm_teams.json"

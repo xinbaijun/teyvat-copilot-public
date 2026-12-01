@@ -1,0 +1,56 @@
+# 阿罗夏：雷辅助（7.x 四星），E 给敌人施加弋猎印记，大招的图加林每 2 秒撕咬一次、激活印记，给场上角色「猎者之准」加攻击力；
+# 处于极星辉域时进入辉映·星超导，猎者之准还让场上角色的星超导伤害 +20%。轰霆猎场每 2 秒落雷，后台持续挂雷。
+# 自动审核（按 GO 公式 + 元数据技能文本估覆盖率和命中次数，未经人工复核）：
+# - 大招 14 秒：猎场和图加林各按 2 秒一次，一轮约 7 次；
+# - 猎者之准 15 秒、E 冷却 15 秒，要先 E 挂印记再被图加林激活，按覆盖率 0.8；「处于场上时」生效，这里按全队算（略高估后台段）；
+# - 天赋 2 的转化 GO 转出来上限写错了（cap 200 是充能 200%），这里改成伤害加成至多 70%。
+origin: {source: genshin-optimizer, commit: e7d56acb5cb0, converter: go-effects/2, date: "2026-11-17", reviewed: "2026-11-17",
+         review_source: 自动审核}
+role: 加攻
+actions:
+  skill: [{talent: skill, label: 点按伤害}]
+  burst:
+    - {talent: burst, label: 轰霆猎场伤害, n: 7}
+    - {talent: burst, label: 图加林伤害, n: 7}
+effects:
+  - id: alyosha_precision
+    text: skill
+    target: team
+    stat: atk_
+    talent: {kind: skill, label: 猎者之准攻击力提升}
+    uptime: 0.8  # 激活弋猎印记后 15 秒，只给场上角色
+  - id: alyosha_p3
+    passive: 3
+    target: team
+    stat: stellarconduct_dmg_
+    value: 0.2
+    uptime: 0.8  # 辉映·星超导时猎者之准附带，只给场上角色
+    team_reaction: 星超导
+  - id: alyosha_p2
+    passive: 2
+    stat: [skill_dmg_, burst_dmg_]
+    from: {stat: enerRech_, of: self, ratio: 0.35, cap: 0.7}  # 每 1% 充能 0.35%，至多 70%
+    check: ["0.35%", "70%"]
+  - id: alyosha_c6
+    cons: 6
+    target: team
+    stat: atk_
+    talent: {kind: skill, label: 猎者之准攻击力提升}
+    uptime: 0.5  # 6 命猎者之准可叠到 2 层：第二层按一半时间
+  - id: alyosha_c6_p3
+    cons: 6
+    target: team
+    stat: stellarconduct_dmg_
+    value: 0.2
+    uptime: 0.5
+    team_reaction: 星超导
+    check: false  # 第二层猎者之准的星超导加成，数值同天赋 3 的 20%
+  - id: alyosha_c6_em
+    cons: 6
+    target: team
+    stat: eleMas
+    value: 100
+    uptime: 0.5  # 叠到 2 层时场上角色精通 +100
+sources: ["https://github.com/frzyc/genshin-optimizer/blob/e7d56acb5cb0/libs/gi/sheets/src/Characters/Alyosha/index.tsx",
+          "Snap.Metadata Avatar/10000148.json", "Snap.Metadata HyperLinkName.json（弋猎印记、图加林）",
+          "胡桃数据库深渊快照（game/bundled/community/homa_teams.json）：常见队伍"]

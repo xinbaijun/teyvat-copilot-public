@@ -1,0 +1,19 @@
+# 纯冰：申鹤冰翎加冰伤害，重云附冰 + 减冰抗，冰护盾位生存；没有反应，靠冰共鸣暴击。
+id: pure_cryo
+name: 纯冰
+reactions: []
+slots:
+  - {any_of: [神里绫华, 甘雨, 莱欧斯利, 重云], role: 主C}  # 重云满命后大招是常见的纯冰主 C
+  - {any_of: [申鹤, 罗莎莉亚, 凯亚], role: 加伤}
+  - {any_of: [重云, 罗莎莉亚, 凯亚, 迪奥娜], role: 减抗}
+  - {any_of: [莱依拉, 迪奥娜, 夏洛蒂, 七七], role: 护盾}
+rotation:
+  - {slot: 3, do: [skill, burst], time: 2.0}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 1, do: ["skill(hold)", burst], time: 2.5}
+  - {slot: 0, do: [skill, burst, dash, "attack(6)"], time: 10.0}
+note: 约 17 秒一轮；冰共鸣加暴击，申鹤冰翎按次数加伤，主 C 在重云领域里打完一轮；没有冻结，单体伤害稳定但不高。
+sources:
+  - https://keqingmains.com/shenhe/
+  - https://keqingmains.com/chongyun/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-resonance

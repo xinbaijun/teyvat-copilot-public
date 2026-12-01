@@ -1,0 +1,24 @@
+# 烈绽放：纳西妲 + 水位产草原核，托马大招跟随普攻的炽火崩破把核打成烈绽放。
+id: burgeon
+name: 烈绽放
+reactions: [绽放, 烈绽放]
+slots:
+  - {any_of: [纳西妲], role: 挂元素}
+  - {any_of: [托马, 迪希雅, 班尼特], role: 副C}
+  - {any_of: [行秋, 夜兰, 芙宁娜], role: 挂元素}
+  - {any_of: [柯莱, 白术, 瑶瑶, 珊瑚宫心海], role: 治疗}
+rotation:
+  - {slot: 0, do: ["skill(hold)", burst], time: 3.0}
+  - {slot: 2, do: [skill, burst], time: 2.5}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: ["attack(8)"], time: 9.0, note: 水位普攻，同时触发托马炽火崩破和纳西妲协同, procs: {0: 8}}
+transformative:
+  # 炽火崩破 1 秒最多一次，普攻 9 秒约 8 次，每次带火打附近的核；再加托马 E/Q 的火，约 10 次烈绽放
+  - {reaction: 烈绽放, by: 1, count: 10}
+  - {reaction: 绽放, by: 0, count: 4}
+note: 约 19.5 秒一轮；草水打出草原核，托马的火把核引爆成范围烈绽放，核在附近爆炸，注意自身受伤。
+sources:
+  - https://keqingmains.com/thoma/
+  - https://keqingmains.com/nahida/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions

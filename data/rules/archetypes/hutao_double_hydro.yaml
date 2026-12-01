@@ -1,0 +1,39 @@
+# 胡桃双水蒸发：行秋、夜兰后台挂水，胡桃开 E 后一段普攻接重击打反向蒸发，钟离护盾减抗。
+# 胡桃的手法按命座分两套（BWIKI 胡桃攻略·角色定位）：0 命重击耗体力，上限约 9AZJ（或 8AAZJ+3A）；
+# 1 命重击不耗体力，改闪避取消，上限约 10~11AAZS。穿追忆之注连 4 件时基本舍弃大招（BWIKI 胡桃攻略·圣遗物）。
+id: hutao_double_hydro
+name: 胡桃双水蒸发
+reactions: [蒸发]
+slots:
+  - {any_of: [胡桃], role: 主C, reactions: {蒸发: 0.6}}  # 重击按 ICD 约 2.5 秒挂一次火，双水几乎常驻水附着，约六成伤害能蒸发
+  - {any_of: [行秋], role: 副C}
+  - {any_of: [夜兰, 芙宁娜, 珊瑚宫心海], role: 副C}
+  - {any_of: [钟离, 白术, 枫原万叶], role: 护盾}
+rotation:
+  - {slot: 3, do: ["skill(hold)"], time: 1.5, note: 长按 E 开盾}
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: [burst, skill], time: 2.5}
+  - slot: 0
+    when: {max_cons: 0}
+    do: [skill, "attack(0.3)", charge, jump, "attack(0.3)", charge, jump, "attack(0.3)", charge, jump, "attack(0.3)", charge,
+         jump, "attack(0.3)", charge, jump, "attack(0.3)", charge, jump, "attack(0.3)", charge, jump, "attack(0.3)", charge,
+         jump, "attack(0.3)", charge, jump]
+    time: 9.0
+    note: 重击耗体力：一段普攻 + 重击 + 跳跃取消循环 9 次（9AZJ）
+    procs: {1: 8, 2: 8}
+  - slot: 0
+    when: {min_cons: 1}
+    do: [skill, "attack(0.6)", charge, dash, "attack(0.6)", charge, dash, "attack(0.6)", charge, dash, "attack(0.6)", charge,
+         dash, "attack(0.6)", charge, dash, "attack(0.6)", charge, dash, "attack(0.6)", charge, dash, "attack(0.6)", charge,
+         dash, "attack(0.6)", charge, dash, "attack(0.6)", charge, dash]
+    time: 9.0
+    note: 重击不耗体力：两段普攻 + 重击 + 闪避取消循环 10 次（10AAZS）
+    procs: {1: 9, 2: 9}
+  - {slot: 0, do: [burst], time: 1.0, note: 收尾开大（追忆之注连 4 件的 E 会扣能量，穿追忆时基本不放大招）, when: {without_set: [追忆之注连]}}
+note: 约 16.5 秒一轮；胡桃 E 期间普攻接重击，普攻触发行秋剑雨和夜兰协同，持续挂水；0 命 / 1 命手法不同，穿追忆套不放大招。
+sources:
+  - https://wiki.biligame.com/ys/%E8%83%A1%E6%A1%83/%E6%94%BB%E7%95%A5
+  - https://keqingmains.com/hu-tao/
+  - https://keqingmains.com/yelan/
+  - https://keqingmains.com/xingqiu/
+  - https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-gauge-theory

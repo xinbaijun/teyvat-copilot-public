@@ -1,0 +1,30 @@
+# 行秋：大招跟随当前角色的普攻协同剑雨，后台挂水，国家队 / 蒸发队的副 C。
+role: 副C
+actions:
+  skill: [{talent: skill, label: 技能伤害}]
+  burst: []  # 放大招本身没有伤害，剑雨按主 C 的普攻在 rain 里算
+  proc:  # 后台协同：一轮剑雨 3 把，原型手法的 procs 写触发几轮
+    - {talent: burst, label: 剑雨伤害, n: 3}
+    - {talent: burst, label: 剑雨伤害, n: 1, cons: 6}  # 6 命每 2 轮有 1 轮 5 把，平均每轮多 1 把
+effects:
+  - id: xingqiu_p2
+    panel: true
+    passive: 2
+    stat: hydro_dmg_
+    value: 0.2
+  - id: xingqiu_c2
+    cons: 2
+    target: enemy
+    stat: res
+    element: 水
+    value: 0.15
+    uptime: 0.7
+  - id: xingqiu_c4
+    cons: 4
+    stat: skill_dmg_
+    value: 0.5
+    uptime: 0.5  # 只有大招期间放的 E 吃到
+  - id: xingqiu_c6
+    cons: 6
+    note: 每 2 次剑雨强化 1 次（5 把剑）已写进 actions.proc；回能不影响伤害，充能要求见原型的 needs
+sources: ["Snap.Metadata Avatar/10000025.json", "https://keqingmains.com/xingqiu/"]

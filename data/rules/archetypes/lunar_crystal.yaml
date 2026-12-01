@@ -1,0 +1,29 @@
+# 月结晶（兹白）：队里有月兆角色时水元素结晶变成月结晶，产生月笼；附近已有 3 个月笼时，每攒够 3 次月结晶反应
+# 触发一次「月笼谐奏」，打 3 段视为月结晶的岩伤，按参与的水 / 岩角色折算（0.6 / 0.3 / 0.05 / 0.05；
+# gcsim pkg/reactable/lunarcrystallize.go）。兹白站场按防御力打岩伤，灵驹飞踏第二段、大招第二段视为月结晶。
+# 哥伦比娅的引力涟漪跟随场上角色挂水，莉奈娅的露米降岩抗、打视为月结晶的加力重锤，叶洛亚的夜莺之歌给场上岩伤加算。
+# 谐奏次数估计：兹白普攻约每 2.5 秒挂一次岩、灵驹飞踏 4 次、大招、露米 / 叶洛亚的岩伤，一轮水上挂岩约 12~15 次，
+# 每 3 次一次谐奏，按 4 次估计（水附着靠哥伦比娅的涟漪，断水时会更少）。
+# 自动审核（按 GO 公式 + 元数据技能文本 + gcsim 机制估计，KQM gcsim 库快照里没有 0 命兹白的队伍，未经人工复核）。
+id: lunar_crystal
+name: 月结晶（兹白）
+reactions: [月结晶]
+slots:
+  - {any_of: [兹白], role: 主C}
+  - {any_of: [莉奈娅, 哥伦比娅, 爱诺, 叶洛亚], role: 副C}
+  - {any_of: [哥伦比娅, 芙宁娜, 夜兰, 行秋, 爱诺], role: 挂元素}
+  - {any_of: [叶洛亚, 钟离, 希诺宁, 伊涅芙], role: 加伤}
+rotation:
+  - {slot: 1, do: [skill, burst], time: 2.5}
+  - {slot: 2, do: [skill, burst], time: 2.5, note: 引力涟漪 / 后台挂水}
+  - {slot: 3, do: [skill, burst], time: 2.5}
+  - {slot: 0, do: [skill, burst, "attack(2.5)", skill, "attack(2.5)", skill, "attack(2.5)", skill, "attack(2.5)", skill],
+     time: 15.0, note: 进月转时隙后普攻攒浮光，4 次灵驹飞踏}
+transformative:
+  - {reaction: 月结晶, count: 4}  # 月笼谐奏次数，每次 3 段
+note: 约 22.5 秒一轮；需要月兆·满辉（队里两个月兆角色）。莉奈娅当主 C 的打法（露米为主）没写成原型。
+sources:
+  - "gcsim pkg/reactable/lunarcrystallize.go（a284a499b336）：月笼、谐奏、贡献者折算"
+  - "gcsim internal/characters/zibai/skill.go（a284a499b336）：月转时隙、时隙浮光"
+  - "https://wiki.biligame.com/ys/兹白/攻略"
+  - "GO libs/gi/sheets/src/Characters/Zibai、Linnea、Illuga（e7d56acb5cb0）"

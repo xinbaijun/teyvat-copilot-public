@@ -1,0 +1,25 @@
+# 早柚：大招治疗兼后台不倒貉貉打风伤，E 扩散挂风。
+role: 治疗
+build: {stat: eleMas, er: 1.6}
+actions:
+  skill:
+    - {talent: skill, label: 风风轮伤害}
+    - {talent: skill, label: 风风轮舞踢点按伤害}
+  "skill(hold)":
+    - {talent: skill, label: 风风轮伤害, n: 4}  # 滚动约 2 秒
+    - {talent: skill, label: 风风轮舞踢长按伤害}
+    # 吸收元素后的附带元素伤害随队伍元素而变，没写（见 sayu_absorb）
+  burst:
+    - {talent: burst, label: 技能发动伤害}
+    - {talent: burst, label: 不倒貉貉伤害, n: 5}  # 12 秒，约 2 秒一次，队友生命值都高于 70% 时才攻击
+effects:
+  - id: sayu_absorb
+    text: skill
+    unmodeled: 长按 E 吸收元素后的附带元素伤害（元素取决于队伍），actions 每段只能写固定元素
+  - id: sayu_c2
+    cons: 2
+    unmodeled: 风风轮舞踢伤害按长按时长提高（每 0.5 秒 3.3%，至多 66%），只对舞踢生效、依赖滚动时长
+  - id: sayu_c6
+    cons: 6
+    unmodeled: 不倒貉貉额外造成「元素精通 × 0.2% 攻击力」的伤害（至多 400% 攻击力），转模不能表达两个属性相乘
+sources: ["Snap.Metadata Avatar/10000053.json", "https://keqingmains.com/sayu/"]

@@ -1,0 +1,138 @@
+# 纳西妲（Nahida）的培养方向。由 `python -m teyvat_copilot.rating.extract` 生成，人工调整写在 _overrides.yaml（带理由）。
+# 字段说明见 docs/BUILD_TARGETS.md。
+# 许可：本文件里提取自原神 BWIKI 的事实性信息（套装、主词条、副词条优先级、武器、天赋顺序、阵容搭配表里的属性要求、定位）
+#   按 CC BY-NC-SA 4.0 提供（署名：原神 BWIKI 贡献者；非商业；相同方式共享），链接见 sources；
+#   weights_source 为 ReliquaryAffixWeight 的副词条权重来自 Snap.Metadata（MIT）。
+key: Nahida
+name: 纳西妲
+element: 草
+weapon_type: 法器
+status: complete
+game_version: '6.5'
+updated: '2026-11-09'
+roles:
+- 副C
+- 辅助
+- 治疗
+builds:
+- label: 输出
+  sets:
+  - pieces: 4
+    sets:
+    - 深林的记忆
+  - pieces: 4
+    sets:
+    - 饰金之梦
+  - pieces: 4
+    sets:
+    - 黄金剧团
+  main_stats:
+    sands:
+    - eleMas
+    goblet:
+    - dendro_dmg_
+    - eleMas
+    circlet:
+    - critRate_
+    - critDMG_
+    - eleMas
+  sub_weights:
+    eleMas: 0.6
+    critRate_: 0.75
+    critDMG_: 0.75
+    enerRech_: 0.25
+    atk_: 0.25
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.3
+    skill: 1.0
+    burst: 0.6
+  weapons:
+    best:
+    - 千夜浮梦
+    good:
+    - 流浪的晚星
+    - 神乐之真意
+    - 祭礼残章
+  weights_note: 元素精通（实战1000之前）按条件词条 ×0.6；元素精通（实战1000之后）按条件词条 ×0.6
+- label: 治疗
+  sets:
+  - pieces: 4
+    sets:
+    - 深林的记忆
+  - pieces: 4
+    sets:
+    - 千岩牢固
+  - pieces: 4
+    sets:
+    - 教官
+  main_stats:
+    sands:
+    - enerRech_
+    - eleMas
+    goblet:
+    - eleMas
+    circlet:
+    - eleMas
+    - heal_
+  sub_weights:
+    eleMas: 0.6
+    critRate_: 0.75
+    enerRech_: 0.75
+    critDMG_: 0.75
+    atk_: 0.25
+  weights_source: BWIKI 副词条优先级
+  talents:
+    auto: 0.0
+    skill: 1.0
+    burst: 0.6
+  weapons:
+    best:
+    - 千夜浮梦
+    good:
+    - 流浪的晚星
+    - 祭礼残章
+    - 西风秘典
+  weights_note: 元素精通（实战1000之前）按条件词条 ×0.6；元素精通（实战1000之后）按条件词条 ×0.6
+er:
+  median: 1.3
+  min: 1.15
+  max: 1.9
+  n: 7
+reference:
+  eleMas:
+    median: 800.0
+    min: 400.0
+    max: 950.0
+    n: 32
+  critRate_:
+    median: 0.45
+    min: 0.4
+    max: 0.6
+    n: 30
+  critDMG_:
+    median: 1.1
+    min: 1.0
+    max: 1.85
+    n: 27
+  atk:
+    median: 1200.0
+    min: 1200.0
+    max: 1200.0
+    n: 2
+links: []
+sources:
+- name: 原神 BWIKI「纳西妲/攻略」
+  url: https://wiki.biligame.com/ys/%E7%BA%B3%E8%A5%BF%E5%A6%B2/%E6%94%BB%E7%95%A5
+  license: CC BY-NC-SA 4.0
+  version: '6.5'
+  fetched: '2026-11-09'
+  used_for: 定位、套装、主词条、副词条优先级、武器、天赋顺序
+- name: 原神 BWIKI 角色攻略「阵容搭配」表（21 篇：八重神子、刻晴、卡维、哥伦比娅、奈芙尔、妮露、提纳里、早柚、梦见月瑞希、甘雨、神里绫人、纳西妲…）
+  url: https://wiki.biligame.com/ys/
+  license: CC BY-NC-SA 4.0
+  used_for: 充能要求、毕业参考线
+- name: Snap.Metadata
+  url: https://github.com/SnapHutaoRemasteringProject/Snap.Metadata
+  license: MIT
+  used_for: 角色、元素、武器类型；套装和武器名校验
