@@ -103,7 +103,8 @@ def test_fetch_1034_saves_and_reuses_challenge(monkeypatch, tmp_path):
     assert raw["current_resin"] == 150
     assert client.calls == [None, "c1"] and solved == [1]
     assert json.loads(path.read_text())["challenge"] == "c1"
-    assert oct(path.stat().st_mode)[-3:] == "600"
+    if sys.platform != "win32":  # Windows 没有 POSIX 权限位（chmod 只管只读属性）
+        assert oct(path.stat().st_mode)[-3:] == "600"
     _, client, solved = run_fetch(monkeypatch, path, "c1")  # 第二次直接带缓存，不用再验证
     assert client.calls == ["c1"] and solved == []
     _, client, solved = run_fetch(monkeypatch, path, "c2")  # 缓存失效：重新验证并更新缓存

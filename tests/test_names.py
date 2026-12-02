@@ -1,6 +1,7 @@
 import asyncio
 import json
 import stat
+import sys
 from types import SimpleNamespace
 
 import genshin
@@ -204,7 +205,8 @@ def test_challenge_cached_and_reused(monkeypatch, tmp_path):
     assert solved == [1] and client.calls == [None, "c1"]
     saved = json.loads(f.read_text())
     assert saved["challenge"] == "c1" and saved["obtained_at"] > 0
-    assert stat.S_IMODE(f.stat().st_mode) == 0o600
+    if sys.platform != "win32":  # Windows 没有 POSIX 权限位（chmod 只管只读属性）
+        assert stat.S_IMODE(f.stat().st_mode) == 0o600
     # 第二次直接带缓存，不用再验证
     _, client, solved = run_fetch(monkeypatch, f, "c1")
     assert solved == [] and client.calls == ["c1"]

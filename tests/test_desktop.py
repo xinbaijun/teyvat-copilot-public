@@ -165,6 +165,37 @@ def test_main_version_and_selftest(capsys):
     assert "自检通过" in capsys.readouterr().out
 
 
+def test_output_survives_legacy_console_encoding(tmp_path):
+    """Windows 输出被重定向时 stdout 是系统代码页（cp1252 等）：入口把 stdout / stderr 改成 UTF-8，打印中文不崩。
+    子进程里用 PYTHONIOENCODING=cp1252 模拟（关掉 UTF-8 模式）。"""
+    src = str(ROOT / "src")
+    e = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0", "TC_DATA_DIR": str(tmp_path / "数据"),
+         "PYTHONPATH": os.pathsep.join(filter(None, [src, os.environ.get("PYTHONPATH")]))}
+    for args in ([str(ROOT / "packaging" / "entry.py"), "--version"], ["-m", "teyvat_copilot.cli", "--help"]):
+        r = subprocess.run([sys.executable, *args], cwd=tmp_path, env=e, capture_output=True, timeout=120)
+        assert r.returncode == 0, r.stderr.decode("utf-8", "replace")
+        out = r.stdout.decode("utf-8")
+        assert ("数据目录" in out) if "--version" in args else ("米游社登录" in out)
+
+
+def test_utf8_stdio_reconfigures_cp1252(monkeypatch):
+    import io
+
+    from teyvat_copilot import utf8_stdio
+
+    out, err = (io.TextIOWrapper(io.BytesIO(), encoding="cp1252") for _ in range(2))
+    monkeypatch.setattr(sys, "stdout", out)
+    monkeypatch.setattr(sys, "stderr", err)
+    assert desktop.main(["--version"]) == 0
+    print("\U0001f600", file=sys.stderr)  # 不在 cp1252 里的字符也不报错
+    for s in (out, err):
+        s.flush()
+        assert s.encoding == "utf-8"
+    assert "数据目录" in out.buffer.getvalue().decode("utf-8")
+    monkeypatch.setattr(sys, "stdout", None)  # Windows GUI 模式没有控制台
+    utf8_stdio()
+
+
 def test_selftest_ocr_missing(monkeypatch, capsys):
     """没装 OCR 依赖：源码运行只提示，发行版（都带 OCR）算失败。"""
     monkeypatch.setitem(sys.modules, "rapidocr", None)  # import rapidocr 抛 ImportError

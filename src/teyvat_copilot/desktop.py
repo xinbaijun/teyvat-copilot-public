@@ -25,7 +25,7 @@ import time
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-from . import paths
+from . import paths, utf8_stdio
 
 log = logging.getLogger("teyvat_copilot.desktop")
 TITLE = "TeyvatCopilot"
@@ -432,7 +432,7 @@ def import_data(src: Path, dst: Path | None = None) -> tuple[int, list[str]]:
             continue
         target = dst / rel
         if target.exists():
-            skipped.append(str(rel))
+            skipped.append(rel.as_posix())  # 网页和命令行统一用 /，不随系统变
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(p, target)  # 连权限一起拷（凭证文件是 600）
@@ -454,6 +454,7 @@ def main(argv: list[str] | None = None) -> int:
     argv = [a for a in argv if not a.startswith("-psn_")]  # 老版本 macOS 从 Finder 启动时会带进程序列号
     if argv:
         _attach_console()
+    utf8_stdio()
     if not argv or argv[0] in ("--browser", "--port"):
         # --browser：不开独立窗口，直接用系统浏览器；--port N：指定端口
         port = int(argv[argv.index("--port") + 1]) if "--port" in argv else None

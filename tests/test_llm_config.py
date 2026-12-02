@@ -12,7 +12,8 @@ def test_config_file_roundtrip_mask_and_permissions():
     config.set_value("llm.provider", "openai")
     config.set_value("llm.base_url", "http://llm.test/v1")
     config.set_value("llm.model", "m")
-    assert stat.S_IMODE(f.stat().st_mode) == 0o600
+    if sys.platform != "win32":  # Windows 没有 POSIX 权限位（chmod 只管只读属性）
+        assert stat.S_IMODE(f.stat().st_mode) == 0o600
     s = config.settings()["llm"]
     assert (s["provider"], s["base_url"], s["model"]) == ("openai", "http://llm.test/v1", "m")
     rows = {k: (v, src) for k, v, src in config.show()}
@@ -59,6 +60,11 @@ def test_default_bin_for_cli_providers():
 
 # ---------- CLI 后端 ----------
 
+# 假命令是带 #! 的 Python 脚本，Windows 不能直接执行（WinError 193）；包成 .cmd 又会引入 cmd.exe 的参数转义和超时杀进程的差异，
+# 测的就不是后端逻辑了。这几个测试只在 macOS / Linux 上跑
+posix_only = pytest.mark.skipif(sys.platform == "win32", reason="假 CLI 是 #! 脚本，Windows 不能直接执行")
+
+
 def fake_cli(tmp_path, name: str, body: str):
     """写一个假的可执行文件（Python 脚本），模拟 claude / codex。"""
     f = tmp_path / name
@@ -77,6 +83,7 @@ print(json.dumps({"type": "result", "is_error": False, "result": "```json\\n" + 
 """
 
 
+@posix_only
 def test_claude_cli_backend_strips_wrapper_line(tmp_path, monkeypatch):
     exe = fake_cli(tmp_path, "claude", CLAUDE_OK)
     monkeypatch.chdir(tmp_path)
@@ -89,6 +96,7 @@ def test_claude_cli_backend_strips_wrapper_line(tmp_path, monkeypatch):
     assert out["cwd"] != str(tmp_path) and "tc-llm-" in out["cwd"]  # 在临时目录里运行
 
 
+@posix_only
 def test_claude_cli_errors(tmp_path):
     s = {"provider": "claude-cli", "bin": str(tmp_path / "nope"), "model": "", "timeout": 5}
     with pytest.raises(llm.LLMError, match="找不到命令"):
@@ -117,6 +125,7 @@ with open(args[args.index("-o") + 1], "w") as f:
 """
 
 
+@posix_only
 def test_codex_cli_backend(tmp_path, monkeypatch):
     exe = fake_cli(tmp_path, "codex", CODEX_OK)
     monkeypatch.setenv("TC_LLM_PROVIDER", "codex-cli")

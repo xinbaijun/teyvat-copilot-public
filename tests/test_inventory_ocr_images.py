@@ -58,7 +58,7 @@ def test_recognize_crops_panel(cat):
 def test_scan_skips_repeated_frames(cat, tmp_path):
     for i in range(3):
         screenshot().save(tmp_path / f"{i}.png")
-    (tmp_path / "notes.txt").write_text("忽略")
+    (tmp_path / "notes.txt").write_text("忽略", encoding="utf-8")
     recs = ocr.scan(tmp_path, cat, FakeEngine(WITCH_FLOWER))
     assert len(recs) == 1 and recs[0].image == "0.png"
 

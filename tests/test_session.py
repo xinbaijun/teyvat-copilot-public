@@ -138,7 +138,8 @@ def test_lifetime_recorded_on_rejection_and_estimate(fake, tmp_path, monkeypatch
     assert data["lifetimes"] == [{"obtained_at": T0, "rejected_at": T0 + 1500, "last_ok_at": T0 + 300}]
     assert set(data) == {"challenge", "obtained_at", "last_ok_at", "lifetimes"}  # 只存 challenge 和时间
     assert session.lifetimes(cache) == [(300, 1500)] and session.estimate(cache) == 1500
-    assert oct(cache.stat().st_mode)[-3:] == "600"
+    if sys.platform != "win32":  # Windows 没有 POSIX 权限位（chmod 只管只读属性）
+        assert oct(cache.stat().st_mode)[-3:] == "600"
 
     # 新 challenge 再被拒一次：统计累加，估计取中位数
     s = RecordSession({}, challenge_file=cache, clock=lambda: T0 + 40 * 60)

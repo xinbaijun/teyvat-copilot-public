@@ -143,8 +143,9 @@ def _env() -> dict:
 
 def _run(cmd: list[str], stdin: str, cwd: str, timeout: float) -> subprocess.CompletedProcess:
     try:
-        return subprocess.run(cmd, input=stdin, capture_output=True, text=True, cwd=cwd, env=_env(),
-                              timeout=timeout)
+        # 显式 UTF-8：claude / codex 都按 UTF-8 读写，Windows 上默认的系统代码页（cp1252、GBK）会解码出错
+        return subprocess.run(cmd, input=stdin, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                              cwd=cwd, env=_env(), timeout=timeout)
     except FileNotFoundError as e:
         raise LLMError(f"找不到命令 {cmd[0]}：确认已安装并在 PATH 里，或用 tc config set llm.bin 指定") from e
     except subprocess.TimeoutExpired as e:

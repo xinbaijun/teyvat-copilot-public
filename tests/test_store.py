@@ -48,8 +48,9 @@ def test_migrate_legacy_layout(store):
     msg = store.migrate()
     assert "米游社账号 1001，UID 100000001" in msg and "9 个文件" in msg
     acc = store.root / "accounts/1001"
-    assert oct((acc / "account.json").stat().st_mode)[-3:] == "600"  # 权限跟着文件走
-    assert oct((acc / "challenge.json").stat().st_mode)[-3:] == "600"
+    if sys.platform != "win32":  # Windows 没有 POSIX 权限位（chmod 只管只读属性）
+        assert oct((acc / "account.json").stat().st_mode)[-3:] == "600"  # 权限跟着文件走
+        assert oct((acc / "challenge.json").stat().st_mode)[-3:] == "600"
     assert (store.root / "device.json").exists()
     for name in ("mihoyo.good.json", "inventory.good.json", "inventory.merged.good.json", "gacha_100000001.uigf.json",
                  "advice/abyss_local.json"):
@@ -157,7 +158,8 @@ def test_login_adds_or_updates_account(store, monkeypatch):
     monkeypatch.setattr(passport, "fetch_game_roles", lambda a: ROLES)
     run(monkeypatch, "login", answer="1")
     f = store.accounts_dir / "1001/account.json"
-    assert oct(f.stat().st_mode)[-3:] == "600"
+    if sys.platform != "win32":  # Windows 没有 POSIX 权限位（chmod 只管只读属性）
+        assert oct(f.stat().st_mode)[-3:] == "600"
     assert [p.uid for p in store.profiles()] == ["100000001", "500000001"] and store.current().uid == "500000001"
     p = store.resolve("100000001")
     p.remark = "主号"

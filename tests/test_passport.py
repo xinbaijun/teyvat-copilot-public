@@ -1,5 +1,6 @@
 import hashlib
 import json
+import sys
 from urllib.parse import parse_qs, urlparse
 
 import httpx
@@ -64,7 +65,8 @@ def test_account_roundtrip(tmp_path):
     f = tmp_path / "a.json"
     passport.Account(aid="1", mid="m", stoken="s", game_uid="9").save(f)
     assert passport.Account.load(f).game_uid == "9"
-    assert oct(f.stat().st_mode)[-3:] == "600"
+    if sys.platform != "win32":  # Windows 没有 POSIX 权限位（chmod 只管只读属性）
+        assert oct(f.stat().st_mode)[-3:] == "600"
 
 
 def test_mobile_captcha_retries_with_aigis_after_user_solves_geetest():

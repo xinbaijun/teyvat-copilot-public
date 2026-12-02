@@ -1,4 +1,5 @@
 import json
+import sys
 import time
 
 import httpx
@@ -43,7 +44,8 @@ def test_register_payload_persistence_and_cache(tmp_path):
         assert calls[1]["device_fp"] == "server-fp"
         assert calls[1]["device_id"] == payload["device_id"]
         assert calls[1]["seed_id"] == payload["seed_id"]
-    assert path.stat().st_mode & 0o777 == 0o600
+    if sys.platform != "win32":  # Windows 没有 POSIX 权限位（chmod 只管只读属性）
+        assert path.stat().st_mode & 0o777 == 0o600
 
 
 @pytest.mark.parametrize("body", [response(retcode=-1), {"retcode": 0, "data": {"code": 403}},

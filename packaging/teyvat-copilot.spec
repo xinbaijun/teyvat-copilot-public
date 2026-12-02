@@ -97,8 +97,10 @@ pyz = PYZ(a.pure)  # noqa: F821
 
 icon = str(ROOT / ("packaging/icon.ico" if sys.platform == "win32" else "packaging/icon.icns"))
 # Windows：输出被重定向（管道、文件、CI 的冒烟测试）时 Python 默认按系统代码页（cp1252、GBK）编码，中文会报 UnicodeEncodeError
-# 或乱码；打开 UTF-8 模式（PEP 540）。直接在控制台里运行不受影响（控制台走 UTF-16）
-options = [("X utf8_mode=1", None, "OPTION")] if sys.platform == "win32" else []
+# 或乱码；打开 UTF-8 模式（PEP 540）。直接在控制台里运行不受影响（控制台走 UTF-16）。
+# 写法同 python -X utf8：bootloader 只认 "X utf8" / "X utf8=1"（以前写的 "X utf8_mode=1" 不认，UTF-8 模式没开）。
+# 入口另有 utf8_stdio() 兜底（teyvat_copilot/__init__.py）
+options = [("X utf8", None, "OPTION")] if sys.platform == "win32" else []
 # Windows：GUI 子系统，双击不弹黑窗口；Linux 没有这个区分，用控制台程序
 gui = EXE(  # noqa: F821
     pyz, a.scripts, options, exclude_binaries=True, name="teyvat-copilot", icon=icon,

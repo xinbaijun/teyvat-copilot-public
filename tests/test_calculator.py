@@ -106,7 +106,8 @@ def test_1034_runs_challenge_and_caches_it(tmp_path, monkeypatch):
     assert [u for u, _ in calls] == [calculator.BATCH_COMPUTE, mihoyo.CREATE_VERIFICATION,
                                      mihoyo.VERIFY_VERIFICATION, calculator.BATCH_COMPUTE]
     assert calls[-1][1] == "passed" and mihoyo.load_challenge(cache) == "passed"
-    assert oct(cache.stat().st_mode)[-3:] == "600"
+    if sys.platform != "win32":  # Windows 没有 POSIX 权限位（chmod 只管只读属性）
+        assert oct(cache.stat().st_mode)[-3:] == "600"
 
     # 下次直接带缓存的 challenge，不再验证
     calls.clear()

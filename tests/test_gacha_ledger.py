@@ -162,7 +162,7 @@ def test_ledger_income_and_fallback(tmp_path):
     inc, v = svc.ledger_income(p, use_ledger=False)
     assert v.source == "estimate" and v.note == "你选了按估算算收入" and v.months
 
-    p.ledger_file.write_text("{坏的")
+    p.ledger_file.write_text("{坏的", encoding="utf-8")
     assert svc.ledger_income(p)[1].source == "estimate"
     p.ledger_file.write_text(json.dumps({"fetched_at": "x", "months": [dict(RAW[0], date="2026-11-03")]}))
     _, v = svc.ledger_income(p)

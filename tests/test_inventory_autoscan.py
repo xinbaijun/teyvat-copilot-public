@@ -187,7 +187,9 @@ def frame(i):
 
 
 def test_unique_frames():
-    a, b = frame(1), frame(2)
+    # 两件的星级也不同：没装中文字体的机器（如 CI 的 Linux）上合成图的字是默认的小号字体，只差文字时两帧差别太小，
+    # 切换中间的混合帧会被当成噪声
+    a, b = frame(1), item_screenshot({"name": "#2", "subs": ["暴击率+2.1%"]}, rarity=4)
     blend = Image.blend(a, b, 0.5)  # 切换动画中间的一帧
     noisy = b.copy()
     noisy.putpixel((1500, 700), (0, 0, 0))  # 一两个像素的噪声不算变化

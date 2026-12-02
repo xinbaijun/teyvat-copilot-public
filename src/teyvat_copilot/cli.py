@@ -14,7 +14,7 @@ from pathlib import Path
 
 import httpx
 
-from . import llm
+from . import llm, utf8_stdio
 from .account import gacha_log, passport
 from .account.store import LOCAL, AccountError, AccountStore, GameProfile
 from .cultivation.plan import PlanError
@@ -2009,6 +2009,7 @@ def cmd_ui(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
+    utf8_stdio()
     p = argparse.ArgumentParser(prog="tc")
     sub = p.add_subparsers(required=True)
     # 读写账号数据的命令共用：--account 临时指定账号

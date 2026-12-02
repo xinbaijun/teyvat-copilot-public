@@ -174,8 +174,20 @@ def test_browser_page_success_and_no_token():
     ui = qr_login.BrowserUI(linger=2)
     assert ui.start(lambda url: True)
     url = ui.url
-    states, codes = set(), []
+    pushed, seen, codes = [], [], []
+    cond = threading.Condition()
     stop = threading.Event()
+
+    # 每次 status 都等页面查到这个状态才继续轮询：不依赖时序，慢机器上也不会漏掉 scanned 这类中间状态
+    status = ui.status
+
+    def status_seen(state, text):
+        status(state, text)
+        pushed.append(state)
+        with cond:
+            assert cond.wait_for(lambda: seen and seen[-1] == state, timeout=10), (state, seen)
+
+    ui.status = status_seen
 
     def watch():  # 模拟页面每隔一会查一次状态
         while not stop.is_set():
@@ -183,7 +195,9 @@ def test_browser_page_success_and_no_token():
                 s = _get(url + "/status").json()
             except httpx.HTTPError:
                 return
-            states.add(s["state"])
+            with cond:
+                seen.append(s["state"])
+                cond.notify_all()
             codes.append("TOKEN" in json.dumps(s))
             if s["state"] == "success":
                 return
@@ -196,7 +210,9 @@ def test_browser_page_success_and_no_token():
     stop.set()
     t.join(5)
     assert acc.stoken == "v2_STOKEN"
-    assert "success" in states and "scanned" in states
+    dedup = [x for i, x in enumerate(seen) if i == 0 or x != seen[i - 1]]
+    assert dedup == ["waiting", "scanned", "confirmed", "success"]  # 每个状态都看到了，按顺序推进
+    assert pushed[-1] == "success" and set(pushed) == set(dedup)
     assert codes and not any(codes)
     with pytest.raises(httpx.HTTPError):  # 结束后服务关掉
         _get(url + "/status")
