@@ -1,0 +1,1 @@
+import{m as s,p as i,A as a}from"./index-b2An84uV.js";function f(e,u=320,n=640){const r=a(n);let t=null;return s(()=>{if(!e.value)return;const o=()=>{r.value=Math.max(u,Math.floor(e.value?.clientWidth||n))};o(),typeof ResizeObserver<"u"&&(t=new ResizeObserver(o),t.observe(e.value))}),i(()=>t?.disconnect()),r}let c=0;function h(e="chart"){return`${e}-${++c}`}export{h as c,f as u};

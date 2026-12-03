@@ -130,7 +130,7 @@ const exploreDesc = computed(() => {
 
       <!-- 拉到了这一期，但本人没有挑战记录 -->
       <div v-else-if="data && !data.has_data" class="card-like" data-testid="record-no-data">
-        <EmptyState :icon="Trophy" :title="`${data.title}：这一期没有挑战记录`" body="米游社返回了这一期，但里面没有你的挑战数据（还没打或者还没解锁）。打过之后再同步就能看到。">
+        <EmptyState :icon="Trophy" :title="`${data.title}：这一期没有挑战记录`" body="这期你还没打（或者还没解锁），打完再同步就有了。">
           <button v-if="periods.length > 1" type="button" class="btn" @click="period = periods[1].value">看上一期</button>
         </EmptyState>
       </div>

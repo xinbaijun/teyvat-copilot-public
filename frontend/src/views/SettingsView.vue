@@ -128,7 +128,7 @@ function revert(name: string) {
   if (k) { newKey[k] = ''; changingKey[k] = false }
 }
 async function clearKey(k: string) {
-  const ok = await useConfirm().ask({ title: '清除这个 API Key？', body: '会从配置文件里删掉这个 Key，之后 AI 推荐会用不了，直到你重新填写。本地计算不受影响。', confirmText: '清除 API Key', danger: true })
+  const ok = await useConfirm().ask({ title: '清除这个 API Key？', body: '会从配置文件里删掉这个 Key，重新填之前 AI 推荐用不了，本地计算不受影响。', confirmText: '清除 API Key', danger: true })
   if (!ok) return
   try {
     items.value = await Api.setConfig(k, '')
@@ -148,7 +148,7 @@ async function toggleHoma() {
   if (!homaOn.value) {
     const ok = await useConfirm().ask({
       title: '打开胡桃数据库全服统计？',
-      body: '胡桃数据库没有公开允许第三方调用，这项功能默认关闭。打开后会向胡桃的统计接口请求深境螺旋和剧诗的全服出场率、持有率，只用来给配队和抽卡建议加标注，不改打分；不会上传你的账号数据。你可以随时关掉。',
+      body: '胡桃没公开说允许第三方调用，所以默认关着。打开后会去胡桃的统计接口拉深渊和剧诗的全服出场率、持有率，只在配队和抽卡建议旁边标一下，不影响打分，也不会上传你的账号数据。随时能关。',
       confirmText: '打开全服统计',
     })
     if (!ok) return

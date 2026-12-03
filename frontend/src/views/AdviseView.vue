@@ -221,7 +221,7 @@ const sceneSummary = computed(() => {
       </template>
     </PageBar>
 
-    <EmptyState v-if="noChars" :icon="Users" title="还没同步角色" body="还没同步角色，配队推荐不知道你有哪些角色。登录后同步，或者导入 GOOD 文件、读取角色展柜。">
+    <EmptyState v-if="noChars" :icon="Users" title="还没同步角色" body="不知道你有哪些角色就没法配队。登录米游社同步一下，或者导入 GOOD 文件、读角色展柜都行。">
       <RefreshButton label="从米游社刷新" />
       <RouterLink to="/inventory?tab=import" class="btn">导入 GOOD</RouterLink>
       <RouterLink to="/inventory?tab=import" class="btn">导入 GOOD 文件</RouterLink>
@@ -302,7 +302,7 @@ const sceneSummary = computed(() => {
       <div v-if="job && job.status !== 'done'" class="jobcard"><JobProgress :job="job" /></div>
 
       <Card v-if="kind === 'stygian' && (err?.code === 'no_data' || !local)" title="幽境危战">
-        <EmptyState compact title="源数据没有怪物" body="源数据没有怪物，补全需要你本人本期的战绩。同步战绩后再生成推荐。">
+        <EmptyState compact title="源数据没有怪物" body="怪物信息要从你本期的战绩里补，先同步战绩再生成推荐。">
           <RefreshButton label="从米游社刷新" />
           <button type="button" class="btn" @click="generate">重新生成</button>
         </EmptyState>

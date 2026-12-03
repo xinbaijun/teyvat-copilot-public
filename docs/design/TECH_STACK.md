@@ -1,7 +1,7 @@
 # 前端技术栈与后端 API 草案
 
-> 2026-11-09 · 只写方案，不含实现。配套文档：`DESIGN_SYSTEM_PROMPT.md`（视觉与组件规范）、`PAGE_PROMPTS.md`（逐页需求）、`DESIGN_RESEARCH.md`（调研出处）。
-> **前提（用户已决定）**：先做**本地网页版**。Python 后端只监听 `127.0.0.1`，用户在自己的浏览器里打开。桌面打包是以后的事，本文只在第 6 节说明怎么平滑过渡，它**不约束**当前方案。
+2026-11-09 定方案时写的，配着 `DESIGN_SYSTEM_PROMPT.md`（视觉和组件）、`PAGE_PROMPTS.md`（逐页需求）看。
+先做本地网页版：Python 后端只监听 `127.0.0.1`，在自己的浏览器里打开。桌面打包是后来的事，第 6 节讲怎么过渡，不影响这里的方案。
 
 ## 1. 约束清单
 
@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | A. 服务端渲染 + HTMX | FastAPI + Jinja2 + HTMX（约 14 KB gzip）+ Alpine.js | 不需要 Node 构建链；所有逻辑在 Python | 图表（抽卡分布、时间线、概率曲线）、极验嵌入、SSE 进度、多账号切换后局部刷新都要写大量手工 JS，最后变成「没有框架的 SPA」；模板里很难做到组件化和类型检查 | C5 勉强；交互重的页面（抽卡规划、配队对比）实现成本高 |
 | B. **FastAPI + Vite + Vue 3 + TypeScript（推荐）** | 后端 FastAPI/uvicorn；前端 Vue 3 SFC + vue-router + Pinia，Vite 构建成静态文件，由 FastAPI 托管 | 组件化，适合「卡片 + 表格 + 图表」的数据密集界面；pydantic → OpenAPI → TS 类型自动生成，前后端字段对齐；构建产物是纯静态文件，以后 Tauri / pywebview 直接加载；中文社区同类工具（TeyvatGuide）用的也是 Vue，资料多 | 需要 Node 构建链（只在开发和发版时需要，用户运行时不需要 Node） | 全部满足 |
-| C. FastAPI + Vite + Svelte 5 | 同 B，前端换 Svelte | 运行时最小（编译后几乎无框架代码） | 生态和组件示例少于 Vue/React；实现 agent 生成 Svelte 5（runes 语法）代码的稳定性不如 Vue | 满足，但实现风险高一点 |
+| C. FastAPI + Vite + Svelte 5 | 同 B，前端换 Svelte | 运行时最小（编译后几乎无框架代码） | 生态和组件示例少于 Vue/React；Svelte 5（runes 语法）的写法较新，示例和踩坑记录比 Vue 少 | 满足，但实现风险高一点 |
 | D. FastAPI + Vite + React 18 | 同 B，前端换 React | 生态最大 | 运行时比 Vue 大（react + react-dom 约 45 KB gzip，Vue 约 34 KB gzip）；状态管理选择多、容易不统一 | 满足 |
 
 **结论：选 B。** 理由按权重排：
@@ -30,7 +30,7 @@
 1. **数据密集 + 交互重**：抽卡规划、配队本地/AI 对比、养成计划都需要筛选、排序、展开、联动，组件化框架比 HTMX 省事得多。
 2. **类型对齐**：后端已经全部是 pydantic 模型。FastAPI 自动产出 OpenAPI，`openapi-typescript` 生成 `src/api/schema.d.ts`，前端字段名和 Python 一一对应，模型一改，前端编译就会报错。
 3. **静态产物**：`vite build` 产出 `index.html + assets/`，由 FastAPI 的 `StaticFiles` 托管；以后桌面打包时，同一份产物交给 pywebview 或 Tauri 即可（见第 6 节）。
-4. **Vue 优于 Svelte/React 的边际理由**：实现 agent 写 Vue 3 `<script setup>` 的稳定性高；TeyvatGuide 是 Vue 3 项目，可参考它的米游社相关交互（只读参考，不复制代码）。
+4. **Vue 优于 Svelte/React 的边际理由**：Vue 3 `<script setup>` 资料多、写起来稳；TeyvatGuide 是 Vue 3 项目，可参考它的米游社相关交互（只读参考，不复制代码）。
 
 ## 3. 选型细节（实现时照做）
 

@@ -80,7 +80,7 @@ describe('CaptchaBanner', () => {
     await nextTick()
     expect(w.find('[role="region"]').attributes('aria-label')).toBe('人机验证')
     expect(w.text()).toContain('米游社战绩接口')
-    expect(w.text()).toContain('本工具不会自动识别验证码')
+    expect(w.text()).toContain('验证码要你自己过')
     expect(w.text()).toContain('剩余 5:00')
     const start = w.find('[data-captcha-start]')
     expect(start.text()).toBe('开始验证')

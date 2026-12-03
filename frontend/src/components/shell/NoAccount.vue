@@ -6,7 +6,7 @@ import EmptyState from '../EmptyState.vue'
 
 <template>
   <div class="na">
-    <EmptyState :icon="UserPlus" title="还没有账号" body="登录米游社，或者输入 UID 读取角色展柜。关卡信息、攻略问答、抽卡规划和设置不需要账号，照常可用。">
+    <EmptyState :icon="UserPlus" title="还没有账号" body="登录米游社，或者输入 UID 读取角色展柜。关卡信息、攻略问答、抽卡规划和设置不登录也能用。">
       <RouterLink to="/login" class="btn btn-primary">登录米游社</RouterLink>
       <RouterLink to="/inventory?tab=enka" class="btn">用 UID 读取展柜</RouterLink>
     </EmptyState>

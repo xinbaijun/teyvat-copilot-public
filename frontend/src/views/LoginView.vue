@@ -382,7 +382,7 @@ const stateLabel: Record<string, string> = {
       <div v-else class="sec">
         <Card title="从胡桃工具箱导入" :icon="ClipboardPaste">
           <form class="stack-sm" novalidate @submit.prevent="importCookie">
-            <p class="t2 prose">在胡桃工具箱的账号列表里点「复制 Cookie」，粘贴到下面。内容只发到本机后端，提交后输入框会立即清空，页面不会再显示它。</p>
+            <p class="t2 prose">在胡桃工具箱的账号列表里点「复制 Cookie」，粘贴到下面。只发给本机后端，提交后输入框马上清空。</p>
             <div class="field">
               <label for="ck">Cookie</label>
               <textarea
@@ -414,7 +414,7 @@ const stateLabel: Record<string, string> = {
       </div>
 
       <Banner v-if="method !== 'cookie'" tone="info" class="sec" title="人机验证由你本人完成">
-        本工具不会自动识别验证码。需要验证时页面顶部会出现提示条，点「开始验证」后才会加载极验。
+        验证码要你自己过。需要验证时页面顶部会出提示条，点「开始验证」才加载极验，由你自己完成。
       </Banner>
     </template>
   </div>

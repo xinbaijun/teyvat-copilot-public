@@ -408,7 +408,7 @@ async function onFile(e: Event) {
     </template>
 
     <BaseDialog :open="urlOpen" title="粘贴祈愿历史链接拉取" @close="urlOpen = false">
-      <p class="t2">没有登录米游社时，可以把游戏里祈愿历史页面的链接粘贴到这里单独拉取抽卡记录。登录了的直接点「刷新」。</p>
+      <p class="t2">没登录米游社的话，把游戏里祈愿历史页的链接贴进来也能拉记录。登录了直接点「刷新」。</p>
       <div class="field">
         <label for="gr-url">祈愿历史链接</label>
         <input id="gr-url" v-model="url" class="input" type="url" autocomplete="off" spellcheck="false" aria-describedby="gr-url-note" placeholder="https://…getGachaLog…" />

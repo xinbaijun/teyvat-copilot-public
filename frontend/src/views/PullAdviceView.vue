@@ -165,7 +165,7 @@ function planNumbers(p: AdvicePlan): string {
 
 <template>
   <div>
-    <PageBar summary="当期、下期 UP 的角色和武器：该不该抽、为什么、不抽会怎样。按你的角色、保底和原石本地计算。">
+    <PageBar summary="这期和下期 UP 的角色、武器值不值得抽，不抽会怎样。按你的角色、保底和原石在本地算。">
       <template #actions>
         <RouterLink to="/gacha/plan?tab=calc" class="btn btn-sm"><Calculator :size="16" aria-hidden="true" />概率计算器</RouterLink>
         <RouterLink to="/systems" class="btn btn-sm"><Network :size="16" aria-hidden="true" />体系规划</RouterLink>

@@ -1,1 +1,0 @@
-import{T as a}from"./Tag-FNnGE7t4.js";import{d as o,f as r,u as n,ap as s,w as i,g as p,o as c}from"./index-DCxvbf0R.js";const d=o({__name:"InvalidTag",props:{reason:{}},setup(t){return(l,e)=>(c(),r(a,{tone:"danger",icon:n(s),title:t.reason},{default:i(()=>[...e[0]||(e[0]=[p("未通过校验",-1)])]),_:1},8,["icon","title"]))}});export{d as _};

@@ -146,7 +146,7 @@ const tabs = [
       </template>
 
       <EmptyState v-else-if="status === 'empty'" :icon="Search" title="没有找到" :body="error?.message ?? '换个关键词再试。'" />
-      <EmptyState v-else-if="kind === 'domain' && !scene && status !== 'error'" :icon="MapIcon" title="搜索一个秘境" body="输入秘境名或圣遗物套装名，可以看到怪物、地脉异常、官方推荐元素和掉落。" />
+      <EmptyState v-else-if="kind === 'domain' && !scene && status !== 'error'" :icon="MapIcon" title="搜索一个秘境" body="输入秘境名或圣遗物套装名，查怪物、地脉异常、官方推荐元素和掉落。" />
 
       <template v-else-if="scene">
         <!-- 秘境：结果列表 -->

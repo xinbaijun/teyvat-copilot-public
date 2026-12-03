@@ -161,14 +161,14 @@ function tierAria(t: { label: string; p: CultivationProposal | null }) {
           </button>
         </div>
       </div>
-      <p class="caption t2 lede">按培养方向给出<strong class="strong">轻度 / 中度 / 深度</strong>三档目标：要练到多少级、所需材料和体力、养成评分能提升多少，每档都能一键加入养成计划。</p>
+      <p class="caption t2 lede">每个培养方向分轻度、中度、深度三档：练到多少级、要多少材料和体力、评分能涨多少。看中哪档直接加进养成计划。</p>
     </header>
 
     <div v-if="needAi" class="ai-cta" role="group" aria-labelledby="cp-ai-t">
       <Sparkles :size="20" class="ai-icon" aria-hidden="true" />
       <div class="stack-xs grow">
         <p id="cp-ai-t" class="strong">{{ mode === 'both' ? '本地和 AI 方案并排对比' : '让 AI 挑方向、定目标' }}</p>
-        <p class="caption t2">会调用你在设置里配置的对话模型（按你的服务商计费），要几秒到几十秒；目标里的数字仍由本地重新计算。{{ local ? '生成前下面先显示本地计算的结果。' : '' }}</p>
+        <p class="caption t2">会调你在设置里填的对话模型（按服务商计费），等几秒到几十秒；目标里的数字还是本地重算。{{ local ? '生成前下面先显示本地计算的结果。' : '' }}</p>
       </div>
       <button type="button" class="btn btn-primary" :disabled="busy" @click="generateAi">
         <component :is="jobActive ? Loader2 : Sparkles" :size="16" :class="{ spin: jobActive }" aria-hidden="true" />{{ jobActive ? '生成中…' : '生成 AI 方案' }}

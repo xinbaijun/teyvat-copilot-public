@@ -1,16 +1,16 @@
 # 公开数据源调研：全服统计和展柜导入
 
-> 2026-11-09 · 对应 GAP_ANALYSIS 推荐项 6「全服使用率数据」和推荐项 10「Enka 展柜导入」。
-> 只调研不需要登录、不经过米游社的第三方服务。所有请求都带项目 User-Agent、限速，遇到 4xx/5xx 直接停止。
+2026-11-09 调研，为的是加「全服使用率」和「Enka 展柜导入」两个功能。这里只看不用登录、不走米游社的第三方服务；
+所有请求都带项目 User-Agent、限速，遇到 4xx/5xx 直接停。
 
 ## 0. 结论
 
 | 来源 | 内容 | 条款 | 能不能给第三方程序调用 | 本项目怎么用 |
 |---|---|---|---|---|
-| 胡桃数据库（Snap Hutao Remastered 的 homa 服务） | 深渊：出场率、使用率、持有率和命座分布、每层上下半的队伍；剧诗：角色备选率 | 网站有《用户使用协议和法律声明》，但没有针对接口的条款；开放平台写明开发者要**申请许可** | **没有明确允许**，按「需要征得维护者同意」处理 | `tc stats sync / show` 已实现，**默认关闭**，用户 `tc config set community.homa on` 后才请求；询问信草稿见 [outreach/hutao_homa.md](outreach/hutao_homa.md)（未发送）。2026-11-11 起体系规划默认用一份**随包的聚合快照**（只有 12 层队伍和出场次数，见 §1.5） |
-| KQM gcsim 库（db.kqm.gg） | 社区提交、KQM 审核的 gcsim 模拟：队伍、配置、模拟 DPS | 查不到任何使用条款或许可证 | 没有明确许可 | 开发者生成的**随包快照**，只有成员、命座、DPS、提交者、链接，不含配置（见 §6）；体系规划推「社区模拟」体系，可以关掉 |
-| Enka.Network | 按 UID 读游戏内角色展柜（最多 8 个角色和身上的装备） | 官方 API 文档公开邀请第三方使用（提供多语言文档、列出社区封装库），要求自定义 User-Agent、按 ttl 缓存、不枚举 UID；没有许可证和署名要求 | **可以**，按文档要求使用 | `tc inventory enka <UID>` 已实现，默认可用；国服 UID 实测可查 |
-| Akasha（akasha.cv） | 配装排行 | 查不到条款；之前接口返回 403（Cloudflare 挑战） | 没有明确许可 | **不用** |
+| 胡桃数据库（Snap Hutao Remastered 的 homa 服务） | 深渊：出场率、使用率、持有率和命座分布、每层上下半的队伍；剧诗：角色备选率 | 网站有《用户使用协议和法律声明》，但没有针对接口的条款；开放平台写明开发者要申请许可 | 没有明确允许，按「需要征得维护者同意」处理 | `tc stats sync / show` 已实现，默认关闭，用户 `tc config set community.homa on` 后才请求；给维护者的询问信写了还没发。体系规划可以用一份聚合快照（只有 12 层队伍和出场次数，见 §1.5），快照用 `tc meta community` 在本机生成，发行版不带 |
+| KQM gcsim 库（db.kqm.gg） | 社区提交、KQM 审核的 gcsim 模拟：队伍、配置、模拟 DPS | 查不到任何使用条款或许可证 | 没有明确许可 | 本机用 `tc meta community` 生成的快照（发行版不带），只有成员、命座、DPS、提交者、链接，不含配置（见 §6）；体系规划推「社区模拟」体系，可以关掉 |
+| Enka.Network | 按 UID 读游戏内角色展柜（最多 8 个角色和身上的装备） | 官方 API 文档公开邀请第三方使用（提供多语言文档、列出社区封装库），要求自定义 User-Agent、按 ttl 缓存、不枚举 UID；没有许可证和署名要求 | 可以，按文档要求使用 | `tc inventory enka <UID>` 已实现，默认可用；国服 UID 实测可查 |
+| Akasha（akasha.cv） | 配装排行 | 查不到条款；之前接口返回 403（Cloudflare 挑战） | 没有明确许可 | 不用 |
 
 ### 游戏元数据（随程序发布，运行时不联网）
 
@@ -41,15 +41,15 @@
 | `/Statistics/Avatar/AvatarCollocation` | 角色的常见队友、武器、圣遗物 | `[{AvatarId, Avatars, Weapons, Reliquaries}]` | `AvatarCollocation.cs`（本项目没用） |
 | `/Statistics/Weapon/WeaponCollocation` | 武器的常见使用者 | — | `WeaponCollocation.cs`（本项目没用） |
 | `/Statistics/Team/Combination` | 每层上下半的队伍和出场次数 | `[{Floor, Up: [{Item: "id,id,id,id", Rate: 次数}], Down: […]}]` | `TeamAppearance.cs`、`ViewModel/Complex/Team.cs:16-22` |
-| `/RoleCombat/Statistics` | 剧诗角色备选率（**没有队伍**） | `{ScheduleId, RecordTotal, Timestamp, BackupAvatarRates: [{Item, Rate}]}` | `Web/Hutao/RoleCombat/RoleCombatStatisticsItem.cs` |
+| `/RoleCombat/Statistics` | 剧诗角色备选率（没有队伍） | `{ScheduleId, RecordTotal, Timestamp, BackupAvatarRates: [{Item, Rate}]}` | `Web/Hutao/RoleCombat/RoleCombatStatisticsItem.cs` |
 
-外层统一是 `{data, retcode, code, message}`（`Web/Hutao/Response/HutaoResponse.cs`）。另有 `Record/Upload`、`Record/Rank`、`RoleCombat/Upload` 等写接口，本项目**不调用**。
+外层统一是 `{data, retcode, code, message}`（`Web/Hutao/Response/HutaoResponse.cs`）。另有 `Record/Upload`、`Record/Rank`、`RoleCombat/Upload` 等写接口，本项目不调用。
 
 ### 1.2 口径、更新频率、样本量
 
 胡桃文档 https://snaphutaorp.org/zh/features/hutao-API （页面没有更新日期）：
 
-> 所有计算基于**上传至胡桃数据库的玩家数据**，可能无法代表全体原神玩家的平均数据，仅供参考。
+> 所有计算基于上传至胡桃数据库的玩家数据，可能无法代表全体原神玩家的平均数据，仅供参考。
 
 - 使用率 = 这一层的出场次数 ÷ 持有该角色的玩家在这一层的记录数；出场率 = 出场次数 ÷ 这一层的记录数；持有率 = 拥有该角色的玩家 ÷ 全部玩家；同一角色在同一层多次出现只计一次。
 - 队伍只给出场次数。本项目显示的「队伍出场率」= 次数 ÷ 本期有深渊数据的记录数（`SpiralAbyssTotal`）。一份记录一层有三间，同一支队伍的次数可能被计多次，所以这只是近似值。
@@ -67,15 +67,15 @@
 | 持有率 | 126 个角色 |
 | 剧诗期数 / 记录数 | 31（2026-11-01 ~ 2026-12-01） / 1726，122 个角色 |
 
-**样本很小**（几百份深渊记录），而且只来自愿意上传的胡桃用户，偏向深度玩家。只适合作为「主流程度」的参考，不适合当强度榜。
+样本很小（几百份深渊记录），而且只来自愿意上传的胡桃用户，偏向深度玩家。只适合作为「主流程度」的参考，不适合当强度榜。
 
 ### 1.3 条款
 
 | 文件 | 链接 | 相关原文 |
 |---|---|---|
-| 仓库许可证 | https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/blob/main/LICENSE | MIT，只覆盖**客户端源代码**，不涉及服务器和统计数据 |
+| 仓库许可证 | https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered/blob/main/LICENSE | MIT，只覆盖客户端源代码，不涉及服务器和统计数据 |
 | 用户使用协议和法律声明 | https://snaphutaorp.org/zh/statements/tos （没有更新日期） | 「本团队所开发的任意项目的统计数据全部来源于软件用户主动提交，经过对数据简单地筛选后进行展示」；「本团队所开发的任意项目（含网站），均以"学习开发知识"、"积累开发经验"为目的进行开发，仅供学习交流，严禁用于商业用途」；「请您在下载或进行查看学习后的 24 小时内自行删除全部相关信息」 |
-| 胡桃开放平台 | https://snaphutaorp.org/zh/development/platform | 胡桃 API 是「公开胡桃深渊数据库的接口服务」；开发者要通过开放平台**提交申请、取得开发者许可**。申请入口写的是 `homa.snapgenshin.com`（原版胡桃的域名，2026-11-09 TLS 握手失败） |
+| 胡桃开放平台 | https://snaphutaorp.org/zh/development/platform | 胡桃 API 是「公开胡桃深渊数据库的接口服务」；开发者要通过开放平台提交申请、取得开发者许可。申请入口写的是 `homa.snapgenshin.com`（原版胡桃的域名，2026-11-09 TLS 握手失败） |
 | 胡桃数据库文档 | https://snaphutaorp.org/zh/features/hutao-API | 「Snap Hutao 与其它开发者共同维护胡桃数据库」，列出的合作应用有 Miao-Plugin、原神披萨助手、Ysin |
 | 仓库 README | https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered | 「资源」一节列出 `API：https://api.snaphutaorp.org/`，但没有使用说明 |
 
@@ -83,9 +83,9 @@
 
 ### 1.4 判断和实现约束
 
-- 没有条款**明确允许**第三方程序调用统计接口；开放平台写明要申请许可，合作应用也是逐个列出的。所以按「需要征得维护者同意」处理：
+- 没有条款明确允许第三方程序调用统计接口；开放平台写明要申请许可，合作应用也是逐个列出的。所以按「需要征得维护者同意」处理：
   - 实现保留，但默认关闭（`community.homa`，环境变量 `TC_COMMUNITY_HOMA`）；关闭时 `tc stats sync` 直接拒绝，不发请求，配队和抽卡建议也不做标注；
-  - 给维护者的询问信草稿：[outreach/hutao_homa.md](outreach/hutao_homa.md)（**只写了，没有发**）。得到答复后再决定是否改成默认开启，并按答复补上署名、频率等要求。
+  - 给维护者的询问信：写了，还没发。得到答复后再决定是否改成默认开启，并按答复补上署名、频率等要求。
 - 用户打开开关后的约束：
   - 一次同步 6 个请求，每两个请求间隔 1.5 秒，User-Agent 写明项目名；
   - 2 小时内不重复同步（`--force` 除外）；
@@ -98,11 +98,11 @@
 
 用户决定体系规划默认用胡桃数据库的队伍数据推「社区统计」体系（TEAM_SYSTEM_PLANNER §11.10）。2026-11-11 复核了 §1.3 的三页，条款没有变化。做法取最保守的一种：
 
-- 只发布**聚合后的事实**：深渊 12 层上下半各前 40 支队伍（4 个角色 id）和出场次数、期数、样本数、统计时间，加上出处链接和一句条款说明（`game/bundled/community/homa_teams.json`，约 4 KB）；
+- 只发布聚合后的事实：深渊 12 层上下半各前 40 支队伍（4 个角色 id）和出场次数、期数、样本数、统计时间，加上出处链接和一句条款说明（`game/bundled/community/homa_teams.json`，约 4 KB）；
   不发布接口原始返回，不发布使用率、持有率、命座分布（这些仍只在开关打开后由 `tc stats sync` 拉到本机）；
 - 开发者发版前用 `tc meta community --only homa` 生成（2 个请求：Overview、Team/Combination），用户运行时不请求；
 - 非商业、署名；用户可以 `tc config set community.snapshots off`（或设置页的开关）不用；
-- **残余风险**：没有开发者许可；「24 小时内删除」如果适用于统计数据，长期随包与之冲突。维护者反对时删掉这个文件即可。建议把询问信发出去，并问清随包快照。
+- 残余风险：没有开发者许可；「24 小时内删除」如果适用于统计数据，长期随包与之冲突。维护者反对时删掉这个文件即可。建议把询问信发出去，并问清随包快照。
 
 ## 2. Enka.Network
 
@@ -121,7 +121,7 @@
 
 ### 2.2 国服 UID
 
-以前 Enka 不支持国服。**2026-11-09 实测现在支持**：
+以前 Enka 不支持国服。2026-11-09 实测现在支持：
 
 | 请求 | 结果 |
 |---|---|
@@ -166,7 +166,7 @@
 
 目前只做标注，不改打分（P1c 正在重写打分）。要接入时建议：
 
-- 用**使用率**（持有者里用了多少）而不是出场率作为先验，避免持有率低的新角色被压低；
+- 用使用率（持有者里用了多少）而不是出场率作为先验，避免持有率低的新角色被压低；
 - 先验只做小幅加分，比如 `score += w · log(1 + n / N₀)`，其中 n 是这支队伍的出场次数，N₀ 取样本量的 1%，w 不超过元素适配分的量级；样本小于 200 份时不加分；
 - 期数不一致（统计是上一期的）时权重减半；
 - 在结果里继续写明样本量和来源，让用户知道这是「大家怎么配」，不是「这样配最强」。
@@ -178,8 +178,8 @@
 | 项 | 情况 |
 |---|---|
 | 接口 | `GET https://db.kqm.gg/api/db?q=<JSON>`，`{"query":{},"limit":N,"skip":M}`，按提交时间从新到旧；返回 `{data:[{_id, config, description, submitter, create_date, is_db_valid, accepted_tags, summary:{team:[{name,...}], char_names, mean_dps_per_target, target_count, sim_duration, total_damage, mode}}]}`；一页 100 条约 0.5 MB（大部分是 `config` 原文）；条目页 `https://db.kqm.gg/db/<_id>`（gcsim 前端 `ui/packages/ui/src/features/dashboard/TeamCard.tsx`） |
-| 条款 | db.kqm.gg 是单页应用，`/terms`、`/about` 返回同一个壳；keqingmains.com 的条款页 404；KQM-git 组织里没有库数据的仓库；gcsim 程序 2026-09-19 起 AGPL-3.0（之前 MIT），只覆盖程序代码。**查不到任何关于库条目的条款** |
-| 做法 | 开发者用 `tc meta community --only kqm` 取最近 600 条，生成 `game/bundled/community/kqm_teams.json`（约 150 KB）：成员（gcsim key → 中文名，`game/names.py` 的 GOOD key 小写）、命座（从配置读一次）、每目标平均 DPS、目标数、提交者、日期、条目 id、说明的前 60 个字。**不存配置原文**。运行时不联网 |
+| 条款 | db.kqm.gg 是单页应用，`/terms`、`/about` 返回同一个壳；keqingmains.com 的条款页 404；KQM-git 组织里没有库数据的仓库；gcsim 程序 2026-09-19 起 AGPL-3.0（之前 MIT），只覆盖程序代码。查不到任何关于库条目的条款 |
+| 做法 | 开发者用 `tc meta community --only kqm` 取最近 600 条，生成 `game/bundled/community/kqm_teams.json`（约 150 KB）：成员（gcsim key → 中文名，`game/names.py` 的 GOOD key 小写）、命座（从配置读一次）、每目标平均 DPS、目标数、提交者、日期、条目 id、说明的前 60 个字。不存配置原文。运行时不联网 |
 | 残余风险 | 没有明确许可；说明摘录也是提交者写的文字（可以把 `KQM_NOTE` 设成 0 不存）。用户可以关掉（`community.snapshots off`） |
 
 2026-11-11 的请求：homa 文档 3 页、统计接口 2 个；db.kqm.gg 首页 / `/terms` / `/about` / `robots.txt` 各 1 次、`/api/db` 约 12 次（探查分页、跳页，加上两次生成快照各 6 页）；keqingmains.com 2 次（404）；GitHub API 3 次（KQM-git 仓库列表、gcsim 许可证）。

@@ -2010,7 +2010,7 @@ def cmd_ui(args: argparse.Namespace) -> None:
 
 def main() -> None:
     utf8_stdio()
-    p = argparse.ArgumentParser(prog="tc")
+    p = argparse.ArgumentParser(prog="tc", description="teyvat-copilot 的命令行。想用网页版就 tc ui；子命令后面加 -h 看具体用法。")
     sub = p.add_subparsers(required=True)
     # 读写账号数据的命令共用：--account 临时指定账号
     acc = argparse.ArgumentParser(add_help=False)
@@ -2104,7 +2104,7 @@ def main() -> None:
     pa.set_defaults(func=cmd_pull_advice)
 
     sa = sub.add_parser("systems-apply", parents=[acc],
-                        help="成型队伍的练度，并把队伍的练度提升（等级、天赋、武器）加入养成计划（先预览再确认）")
+                        help="看成型队伍还差多少练度，把要升的等级、天赋、武器加进养成计划（先预览再确认）")
     sa.add_argument("team", metavar="体系id|角色,角色", help="体系 id（如 hutao_vape，取你已有的成员）或用逗号分隔的已有角色")
     sa.add_argument("--tier", default="standard", choices=["standard", "graduate"], help="对照哪档练度：标准 / 毕业")
     sa.add_argument("--plan", help="加到哪个养成计划（默认当前计划）")

@@ -1,7 +1,7 @@
 # 发行版：打包、发版和第一次运行
 
-目标：在 GitHub Releases 下载一个文件，双击（或装好）就能用，不用装 Python、Node、uv。
-本文记录选型、数据目录、启动入口、打包和 CI、发版步骤，以及签名、许可证这些发版前要处理的事。
+想要的效果是：从 GitHub Releases 下一个文件，双击（或装好）就能用，不用装 Python、Node、uv。
+这里记的是怎么选的打包工具、数据放哪、怎么启动、本地和 CI 怎么打包、发版步骤，还有签名、许可证这些发版前要过一遍的事。
 
 ## 0. 产物一览
 
@@ -14,9 +14,9 @@
 | Linux x64（可选） | `TeyvatCopilot-<版本>-linux-x64.tar.gz` | 解压后运行 `teyvat-copilot`；没有 GTK/Qt WebView 时用系统浏览器 |
 | 校验 | `SHA256SUMS.txt`，Release 说明里也有 | `certutil -hashfile 文件 SHA256`（Windows）/ `shasum -a 256 文件`（macOS） |
 
-**只有一个版本，默认含背包 OCR**（识别截图 / 录屏，Windows 上还能自动扫描背包），不用选（见 §3）。Windows 的安装程序和 zip 是同一份程序。
+只有一个版本，默认含背包 OCR（识别截图 / 录屏，Windows 上还能自动扫描背包），不用选（见 §3）。Windows 的安装程序和 zip 是同一份程序。
 
-Release 在**公开仓库**（github.com/xinbaijun/teyvat-copilot-public）上出：公开仓库的 Actions 免费，私有仓库跑 macOS 构建机很贵；
+Release 在公开仓库（github.com/xinbaijun/teyvat-copilot-public）上出：公开仓库的 Actions 免费，私有仓库跑 macOS 构建机很贵；
 workflow 和 `packaging/` 随公开快照一起同步过去（§8）。
 
 打包配置都在 `packaging/`：`teyvat-copilot.spec`（PyInstaller）、`entry.py`（入口）、`make_dmg.sh`（macOS 安装包）、
@@ -31,15 +31,15 @@ workflow 和 `packaging/` 随公开快照一起同步过去（§8）。
 | 原理 | 收集字节码 + 依赖的动态库，自带启动器 | 把 Python 编译成 C 再编译成原生程序 | 把应用和独立 Python 放进各平台的标准安装包（MSI / .app / AppImage） | Rust 写的小启动器，第一次运行时下载 Python 和 wheel 装到用户目录 |
 | 体积（本项目，含 OCR） | 实测 .app 261 MB，dmg 125 MB（§3） | 相近或略小（同样要带 numpy、jieba 词典） | 更大（带完整的独立 Python 和 pip 安装的依赖） | 启动器几 MB，但第一次运行要下载 100 MB 以上 |
 | 启动速度 | onedir 实测从双击到页面可用 0.75 秒（M 系列）；onefile 每次要先解压，慢 2–5 秒 | 最快（编译过） | 和普通 Python 差不多 | 第一次很慢（下载安装），之后正常 |
-| onnxruntime / rapidocr / OpenCV | hooks-contrib 自带 onnxruntime、cv2、shapely 的 hook；rapidocr 的模型用 `collect_all` 带上，**实测可用** | 支持，但要手写数据文件规则，编译 OpenCV 绑定很慢 | 靠 pip 装 wheel，可以 | 可以（运行时 pip 装） |
+| onnxruntime / rapidocr / OpenCV | hooks-contrib 自带 onnxruntime、cv2、shapely 的 hook；rapidocr 的模型用 `collect_all` 带上，实测可用 | 支持，但要手写数据文件规则，编译 OpenCV 绑定很慢 | 靠 pip 装 wheel，可以 | 可以（运行时 pip 装） |
 | pywebview（pythonnet / pyobjc） | hooks-contrib 有 webview、clr、clr_loader 的 hook | 支持，社区反馈较少 | 可以 | 可以 |
-| 杀毒误报 | onefile + UPX 误报最多；**onedir、不用 UPX** 风险低很多，误报时向厂商提交白名单 | 也有误报（编译产物特征少见） | MSI 相对少 | 启动器会下载并执行代码，最容易被拦 |
+| 杀毒误报 | onefile + UPX 误报最多；onedir、不用 UPX 风险低很多，误报时向厂商提交白名单 | 也有误报（编译产物特征少见） | MSI 相对少 | 启动器会下载并执行代码，最容易被拦 |
 | 维护 | 非常活跃，每月发版 | 活跃，商业版另收费 | 活跃，但更偏向 Toga 应用 | 一人维护 |
-| 许可证 | GPL-2.0 + bootloader 例外：打出来的程序**不受 GPL 约束**，可以按任意许可证发布 | AGPL 编译器 + 运行时例外，打出来的程序不受限 | BSD-3 | Apache-2.0 / MIT |
-| 不用联网安装 | 是 | 是 | 是 | **否**（要下载 PyPI，国内网络不稳定） |
+| 许可证 | GPL-2.0 + bootloader 例外：打出来的程序不受 GPL 约束，可以按任意许可证发布 | AGPL 编译器 + 运行时例外，打出来的程序不受限 | BSD-3 | Apache-2.0 / MIT |
+| 不用联网安装 | 是 | 是 | 是 | 否（要下载 PyPI，国内网络不稳定） |
 | 构建要求 | 各平台各自构建 | 要 C 编译器，CI 一次 10–30 分钟 | 要各平台的打包工具链 | 简单 |
 
-**结论：PyInstaller，onedir 模式，不用 UPX。** 理由：本项目的重依赖（numpy、jieba、onnxruntime、OpenCV、pywebview）
+结论：PyInstaller，onedir 模式，不用 UPX。 理由：本项目的重依赖（numpy、jieba、onnxruntime、OpenCV、pywebview）
 都有现成 hook，实测一次就打通；onedir 启动快、误报少；许可证没有限制。Windows 把 onedir 目录做成 Inno Setup 安装程序，
 同时发 zip（解压即用），macOS 用 dmg 发 .app。Nuitka 留作以后启动速度或误报成问题时的备选。
 
@@ -51,13 +51,13 @@ workflow 和 `packaging/` 随公开快照一起同步过去（§8）。
 
 `packaging/teyvat-copilot.iss`：
 
-- **默认装给当前用户**（`%LOCALAPPDATA%\Programs\TeyvatCopilot`，`PrivilegesRequired=lowest`），不弹 UAC；向导里可以选「所有用户」装进 Program Files（要管理员）；
-- **数据目录和安装位置无关**：发行版的数据、日志、实例锁都在 `%APPDATA%\teyvat-copilot`（`paths.user_data_dir()`，§4），程序运行时不往安装目录写任何东西
+- 默认装给当前用户（`%LOCALAPPDATA%\Programs\TeyvatCopilot`，`PrivilegesRequired=lowest`），不弹 UAC；向导里可以选「所有用户」装进 Program Files（要管理员）；
+- 数据目录和安装位置无关：发行版的数据、日志、实例锁都在 `%APPDATA%\teyvat-copilot`（`paths.user_data_dir()`，§4），程序运行时不往安装目录写任何东西
   （RapidOCR 的模型随包带着，不会运行时下载到包目录），装进只读的 Program Files 也能用。多个 Windows 用户各用各的数据目录；
 - 开始菜单快捷方式，可选桌面快捷方式；安装完可以直接打开；`tc.exe` 在安装目录里，不加进 PATH（命令行用户用 zip 或写全路径）；
-- **升级**：直接运行新版本的安装程序覆盖。`AppId` 固定，Windows 认得是同一个程序；先删旧的 `_internal\`，不留下旧版本的依赖文件；
+- 升级：直接运行新版本的安装程序覆盖。`AppId` 固定，Windows 认得是同一个程序；先删旧的 `_internal\`，不留下旧版本的依赖文件；
   程序在运行时提示先关闭（Restart Manager）；
-- **卸载**不删数据目录（重装后数据还在），说明里告诉用户要彻底清掉就手动删 `%APPDATA%\teyvat-copilot`；
+- 卸载不删数据目录（重装后数据还在），说明里告诉用户要彻底清掉就手动删 `%APPDATA%\teyvat-copilot`；
 - 文件属性里的版本号只能是数字，`0.2.0-rc.1` 这种由 workflow 去掉后缀传给 `NumVersion`；
 - 官方 Inno Setup 带简体中文翻译时用中文界面，没有时用英文（`.iss` 里 `#if FileExists(...)`），自己写的几句提示都是中文；
 - 没有签名：SmartScreen 会拦安装程序本身（放行方法同 §9）；以后接签名时安装程序也要签（§10）。
@@ -71,10 +71,10 @@ workflow 和 `packaging/` 随公开快照一起同步过去（§8）。
 | 体积 | 0 | macOS 约 +5 MB（pyobjc），Windows 约 +3 MB（pythonnet） |
 | 风险 | 无 | WebView2 缺失时 pywebview 会退回 IE 内核，页面跑不了；Linux 常常没有 GTK WebKit |
 
-**建议并已实现：独立窗口，起不来就退回系统浏览器**（`desktop.Shell.run_window`）：
+建议并已实现：独立窗口，起不来就退回系统浏览器（`desktop.Shell.run_window`）：
 
 - 没装 pywebview、创建窗口抛异常、Linux 没有 GTK/Qt → 用浏览器；
-- Windows 上**先检查 WebView2**（`webview.platforms.winforms.is_chromium`），没有就直接用浏览器，不让它退回 IE 内核；
+- Windows 上先检查 WebView2（`webview.platforms.winforms.is_chromium`），没有就直接用浏览器，不让它退回 IE 内核；
 - 浏览器模式下 Windows 有托盘图标（pystray）：「打开界面」「退出」；其他平台可以用页面上的退出按钮（`POST /api/app/quit`，前端待接）或结束进程；
 - `teyvat-copilot --browser` 强制用浏览器。
 
@@ -124,18 +124,18 @@ onnxruntime 从 1.24 起不再发布 macOS x86_64 的 wheel（1.20–1.22 是 un
 
 做了的（spec 里的 `TRIM` 和 excludes；删错了 `--selftest` 会失败）：
 
-- **onnxruntime/capi/ 里单独的 `libonnxruntime`**（macOS 33 MB、Linux 29 MB、Windows 的 `onnxruntime.dll` 19 MB）：给 C API 用的；
+- onnxruntime/capi/ 里单独的 `libonnxruntime`（macOS 33 MB、Linux 29 MB、Windows 的 `onnxruntime.dll` 19 MB）：给 C API 用的；
   Python 走的 `onnxruntime_pybind11_state` 是静态链接的，三个平台 wheel 的导入表（`otool -L`、`llvm-objdump -p`）里都不依赖它；
-- **jieba 的 `posseg/`、`analyse/`、`lac_small/`**（约 23 MB）：本项目只用 `lcut_for_search`（`rag/search.py`，词典 + `finalseg`），
+- jieba 的 `posseg/`、`analyse/`、`lac_small/`（约 23 MB）：本项目只用 `lcut_for_search`（`rag/search.py`，词典 + `finalseg`），
   词性标注、关键词提取、paddle 模式用不到；
 - onnxruntime 的 `transformers`、`tools`、`quantization` 子包（Python 代码，几 MB，Intel 上还会拖进 sympy）。
 
 看过但没做的：
 
-- **OpenCV**（119 MB，最大的一块）：`cv2.abi3.so` 直接链接 26 个、间接链接共 99 个 `.dylibs`（FFmpeg、各种图像编解码库），
+- OpenCV（119 MB，最大的一块）：`cv2.abi3.so` 直接链接 26 个、间接链接共 99 个 `.dylibs`（FFmpeg、各种图像编解码库），
   删了任何一个模块加载就失败；录屏识别（`cv2.VideoCapture`）也要 FFmpeg。要更小只能自己编译精简的 OpenCV，不值得；
-- **OCR 模型**：rapidocr 3.10 的 wheel 里只有一套模型（检测 9.5 MB、识别 20 MB、方向分类 0.6 MB），都在用；
-- **pywebview / pyobjc、Pillow、numpy**：都在用。
+- OCR 模型：rapidocr 3.10 的 wheel 里只有一套模型（检测 9.5 MB、识别 20 MB、方向分类 0.6 MB），都在用；
+- pywebview / pyobjc、Pillow、numpy：都在用。
 
 ## 4. 数据目录
 
@@ -145,7 +145,7 @@ onnxruntime 从 1.24 起不再发布 macOS x86_64 的 wheel（1.20–1.22 是 un
 |---|---|
 | 设置了环境变量 `TC_DATA_DIR` | 就用它（两种运行方式都生效） |
 | 打包后的程序（`sys.frozen`） | Windows `%APPDATA%\teyvat-copilot`；macOS `~/Library/Application Support/teyvat-copilot`；Linux `$XDG_DATA_HOME/teyvat-copilot`（默认 `~/.local/share/teyvat-copilot`） |
-| 从源码运行（`uv run tc …`） | 当前目录下的 `data/`，**和以前完全一样**，已有数据、测试都不受影响 |
+| 从源码运行（`uv run tc …`） | 当前目录下的 `data/`，和以前完全一样，已有数据、测试都不受影响 |
 
 原来写死 `Path("data/...")` 的地方都改成从数据目录取（各模块导入时取一次，所以 `TC_DATA_DIR` 要在启动前设好）：
 
@@ -159,7 +159,7 @@ onnxruntime 从 1.24 起不再发布 macOS x86_64 的 wheel（1.20–1.22 是 un
 | `CONFIG`（扫描器路径） | `inventory/scanners.py` | `data_dir()/scanners.json` |
 | 日志、实例锁 | `desktop.py` | `data_dir()/logs/`、`instance.lock`、`instance.json`（只在发行版里出现） |
 
-**随程序发布的只读资源不算用户数据**：
+随程序发布的只读资源不算用户数据：
 
 - 规则表 `data/rules/`：`calc/effects.RULES_DIR = paths.resource("data", "rules")`，源码运行在仓库根目录，打包后在解包目录
   （Windows `_internal\data\rules`，macOS `Contents/Frameworks/data/rules`）；
@@ -171,7 +171,7 @@ onnxruntime 从 1.24 起不再发布 macOS x86_64 的 wheel（1.20–1.22 是 un
 ### 元数据快照（每次发版前更新）
 
 胡桃元数据（raw.githubusercontent.com / jsDelivr）和 genshin-db 秘境（genshin-db-api.vercel.app）都在境外，国内不挂代理连不上
-（2026-11-10 实测：GitHub、jsDelivr 连接失败，vercel 连接超时 16 秒）。所以程序运行时**不再下载**，数据随程序发布：
+（2026-11-10 实测：GitHub、jsDelivr 连接失败，vercel 连接超时 16 秒）。所以程序运行时不再下载，数据随程序发布：
 
 | 内容 | 来源 | 许可证 |
 |---|---|---|
@@ -207,7 +207,7 @@ uv run tc meta bundle --ref <提交>     # 固定某个提交
 都拿不到时页面显示名字首字。超时 8 秒（连接 4 秒）、不重试；失败的地址 30 分钟内不再请求，连不上的域名 5 分钟内整个跳过。
 新角色上线后不用发版：观测枢有了就有图（名字对不上时列表超过 1 小时会提前刷新）。
 
-`uv run tc meta avatars` 改成可选的预下载：把元数据里的全部角色和观测枢列表里的角色一次下进**当前数据目录**的缓存，打印没取到的角色。发版不需要跑。
+`uv run tc meta avatars` 改成可选的预下载：把元数据里的全部角色和观测枢列表里的角色一次下进当前数据目录的缓存，打印没取到的角色。发版不需要跑。
 
 ### 社区队伍快照（`game/bundled/community/`）
 
@@ -231,7 +231,7 @@ uv run tc meta community --only kqm --kqm-limit 800
 
 ### 新版本出新角色时：效果表和原型（`data/rules/`）
 
-基础数据（属性、成长、技能倍率、材料）随元数据快照自动有；体系规划的**数值层**还要效果表和原型，这两样是人工审核过的规则表
+基础数据（属性、成长、技能倍率、材料）随元数据快照自动有；体系规划的数值层还要效果表和原型，这两样是人工审核过的规则表
 （docs/TEAM_SYSTEM_PLANNER.md §12）。新角色发布后按这个顺序补：
 
 1. 先更新元数据快照（`tc meta bundle`），新角色出现在 `Avatar.json` 里；
@@ -243,7 +243,7 @@ uv run tc meta community --only kqm --kqm-limit 800
    ```
 
    直连 raw.githubusercontent.com 不通时自动换 jsDelivr；还不通就用 `HTTPS_PROXY`。文件头 `origin` 记 GO 的提交和转换器版本。
-3. **人工审核**（每个角色约 15~30 分钟），对着文件末尾 GO 的伤害段候选、元数据技能文本和 KQM 攻略：
+3. 人工审核（每个角色约 15~30 分钟），对着文件末尾 GO 的伤害段候选、元数据技能文本和 KQM 攻略：
    - `role` 改对（转换器按培养方向推断）；写 `actions`（出招对应哪些伤害段、命中几次，参数表里的标签或 `param`）；
    - 每条 `review: draft` 的效果定覆盖率（`uptime`，一轮按原型的循环时长算），确认后删掉这一条的 `review` 和 `note`；
      拿不准的（取决于打法、队伍组成）保留草稿；`unmodeled` 的照旧；月反应 / 星烁的伤害段写 `reaction`、月兆角色写顶层 `moonsign: true`（见 TEAM_SYSTEM_PLANNER.md §13.3）；主要机制还没法建模的写顶层 `unmodeled_main: 原因`；
@@ -270,7 +270,7 @@ tc.exe --import-data D:\code\teyvat-copilot\data
 /Applications/TeyvatCopilot.app/Contents/MacOS/teyvat-copilot --import-data ~/code/teyvat-copilot/data
 ```
 
-- 把旧 `data/` 里的账号、凭证、配置、缓存拷到数据目录，**已存在的文件不覆盖**（列出来），保留文件权限（凭证是 600）；
+- 把旧 `data/` 里的账号、凭证、配置、缓存拷到数据目录，已存在的文件不覆盖（列出来），保留文件权限（凭证是 600）；
 - `rules/` 是程序自带的，不拷；`logs/`、实例锁不拷；
 - 源目录里没有 `accounts/`、`account/`、`device.json`、`config.json` 任何一个时拒绝（防止拷错目录）；
 - 迁移前先退出正在运行的程序。拷完后源码版的 `data/` 原样保留，可以自己删。
@@ -295,20 +295,20 @@ tc.exe --import-data D:\code\teyvat-copilot\data
 | `--import-data <目录>` | 见上 |
 | 其他 | 原样交给 `tc`，如 `teyvat-copilot.exe sync`、`tc.exe login` |
 
-**同一时间只运行一个实例**：数据目录下的 `instance.lock`（系统文件锁，进程退出自动释放，不会残留）。再次双击时新进程读
+同一时间只运行一个实例：数据目录下的 `instance.lock`（系统文件锁，进程退出自动释放，不会残留）。再次双击时新进程读
 `instance.json`（端口和随机实例密钥，权限 600），`POST /api/instance` 通知已有实例：窗口模式把窗口提到最前；浏览器模式换一个新的
 一次性 token，新进程用浏览器打开。实例密钥只在本机文件里，网页拿不到；这个接口不需要会话 cookie，但要密钥和本机 Origin。
 macOS 上从 Finder / 启动台重复打开时，系统本身就只激活已有的 App。
 
-**退出**：关窗口、窗口菜单「文件 → 退出」、macOS 的 ⌘Q、浏览器模式下托盘「退出」（Windows），或者页面调 `POST /api/app/quit`
+退出：关窗口、窗口菜单「文件 → 退出」、macOS 的 ⌘Q、浏览器模式下托盘「退出」（Windows），或者页面调 `POST /api/app/quit`
 （和其他 `/api` 一样要会话 cookie 和 `X-TC-Token`，前端可以在设置页加一个「退出程序」按钮，只在发行版里有这个接口）。
 
-**Windows 不弹黑窗口**：`teyvat-copilot.exe` 是 GUI 子系统程序。没有控制台时日志写到 `%APPDATA%\teyvat-copilot\logs\teyvat-copilot.log`
+Windows 不弹黑窗口：`teyvat-copilot.exe` 是 GUI 子系统程序。没有控制台时日志写到 `%APPDATA%\teyvat-copilot\logs\teyvat-copilot.log`
 （1 MB 轮转 3 份，凭证打码），`print` 和未捕获的异常写到同目录的 `stdout.log`；启动失败弹一个错误框，告诉用户日志在哪。
 
-**Windows 上当命令行用**：GUI 程序在 cmd / PowerShell 里运行时没有输出，两层方案：
+Windows 上当命令行用：GUI 程序在 cmd / PowerShell 里运行时没有输出，两层方案：
 
-1. **主方案：同目录的 `tc.exe`**（控制台子系统，和 `teyvat-copilot.exe` 共用 `_internal\`，只多十几 MB）。所有命令行用法、要输入的命令（登录、确认）都用它；
+1. 主方案：同目录的 `tc.exe`（控制台子系统，和 `teyvat-copilot.exe` 共用 `_internal\`，只多十几 MB）。所有命令行用法、要输入的命令（登录、确认）都用它；
 2. 兜底：`teyvat-copilot.exe` 带参数运行时调用 `AttachConsole(ATTACH_PARENT_PROCESS)` 挂到父进程的控制台输出。
    缺点是 shell 不等它结束、提示符会和输出交错、不适合交互输入，所以只作为「不小心用了主程序」时还能看到输出的兜底。
 
@@ -338,16 +338,16 @@ arch -x86_64 /tmp/venv-x64/bin/pyinstaller packaging/teyvat-copilot.spec --nocon
 sh packaging/make_dmg.sh dist/TeyvatCopilot-0.1.0-macos-x86_64.dmg dist-x64/TeyvatCopilot.app
 ```
 
-**排除规则**（spec 里写明，`--selftest` 再检查一遍）：包里只带 `data/rules/*.yaml`、`web/static/`、元数据快照 `game/bundled/`、`packaging/icon.png`、
-`build_info.json`（版本、提交）和 Python 依赖；**不带** `reference/`、`data/` 下除 `rules` 以外的任何东西
+排除规则（spec 里写明，`--selftest` 再检查一遍）：包里只带 `data/rules/*.yaml`、`web/static/`、元数据快照 `game/bundled/`、`packaging/icon.png`、
+`build_info.json`（版本、提交）和 Python 依赖；不带 `reference/`、`data/` 下除 `rules` 以外的任何东西
 （accounts、account、device.json、config.json、rag、meta、raw、advice、bettergi、guides…）、`*.cookie`、`.env`、`*.uigf.json`、`*.good.json`。
 不用 UPX。
 
-**版本号**：`pyproject.toml` 的 `version`；CI 从 `v*` 标签取，并检查和 pyproject 一致（不一致直接失败）；手动构建是 `<版本>+<提交>`。
+版本号：`pyproject.toml` 的 `version`；CI 从 `v*` 标签取，并检查和 pyproject 一致（不一致直接失败）；手动构建是 `<版本>+<提交>`。
 
 ### 2026-11-30 用公开快照在开发机（Apple 芯片 Mac）上的实测
 
-按 workflow 的步骤，用 `scripts/publish_public.py` 生成到临时目录的**公开快照**构建（没有社区队伍快照、没有内部文档）：
+按 workflow 的步骤，用 `scripts/publish_public.py` 生成到临时目录的公开快照构建（没有社区队伍快照、没有内部文档）：
 新建虚拟环境 `uv sync --frozen --extra web --extra desktop --extra ocr --group package` → `npm run build`（4 秒）→
 PyInstaller（53 秒）→ `make_dmg.sh`（21 秒）。
 
@@ -379,12 +379,12 @@ onnxruntime 1.31.1（Intel 1.23.2）、OpenCV 5.0、rapidocr 3.10。
 
 ## 7. GitHub Actions：`.github/workflows/release.yml`
 
-在**公开仓库**上运行（§8）。公开快照里没有社区队伍快照、没有内部文档，workflow 不依赖它们：依赖社区快照的测试自动跳过，
+在公开仓库上运行（§8）。公开快照里没有社区队伍快照、没有内部文档，workflow 不依赖它们：依赖社区快照的测试自动跳过，
 spec 只要求元数据快照 `game/bundled/MANIFEST.json`（公开版里有）；版本号来自 `pyproject.toml`，更新说明来自 `CHANGELOG.md`，两个都随快照同步。
 
 | 触发 | 做什么 |
 |---|---|
-| 推送 `v*` 标签 | 矩阵构建 → 建**草稿** Release，附更新说明和 SHA256，检查后在网页上点 Publish |
+| 推送 `v*` 标签 | 矩阵构建 → 建草稿 Release，附更新说明和 SHA256，检查后在网页上点 Publish |
 | 手动（Actions → release → Run workflow） | 同样构建，只上传 artifact（保留 14 天），不建 Release；可以选择不跑测试，先试打包 |
 
 矩阵：`windows-latest`、`macos-latest`（arm64）、`macos-15-intel`（x86_64）、`ubuntu-latest`（可选，失败不影响发版），都含 OCR。
@@ -394,7 +394,7 @@ GitHub 已经下线 `macos-13`，Intel 用 `macos-15-intel`；这个标签以后
 
 1. checkout → `astral-sh/setup-uv` → 读版本号（标签和 pyproject 必须一致，不一致直接失败）；
 2. `uv sync --frozen --extra web --extra desktop --extra ocr --group package`；
-3. `uv run pytest -q`。**Windows 上失败暂时只标黄、不挡发版**（`continue-on-error`）：测试套件还没在 Windows 上跑过，
+3. `uv run pytest -q`。Windows 上失败暂时只标黄、不挡发版（`continue-on-error`）：测试套件还没在 Windows 上跑过，
    文件权限、路径相关的断言可能要调整；打好的包仍由下面的自检和试装把关。Windows 上全过一次后去掉这个例外；
 4. 前端：有 `frontend/package.json` 就 `npm ci && npm run build`（Node 22）；没有就用已提交的 `web/static/`；两者都没有直接失败（不发只有占位页的包）；
 5. `pyinstaller packaging/teyvat-copilot.spec`（Windows 上打开 Python 的 UTF-8 模式，输出被重定向时中文不出错）；
@@ -407,7 +407,7 @@ GitHub 已经下线 `macos-13`，Intel 用 `macos-15-intel`；这个标签以后
 
 release 这一步：下载所有 artifact → 合成 `SHA256SUMS.txt` → `CHANGELOG.md` 里这个版本的一节 + `packaging/release_notes.md`（下载哪个、第一次打开、数据和升级）+ SHA256
 → `softprops/action-gh-release` 建草稿（标签带 `-` 的标成 Pre-release）。
-workflow 里**没有任何自定义密钥**，只用 GitHub 自动提供的 `GITHUB_TOKEN`，并且只有 release 这一步有 `contents: write`。
+workflow 里没有任何自定义密钥，只用 GitHub 自动提供的 `GITHUB_TOKEN`，并且只有 release 这一步有 `contents: write`。
 
 预计耗时（GitHub 托管的构建机，并行）：macOS 每个 10~15 分钟、Windows 15~25 分钟（测试和 PyInstaller 都比 Mac 慢），整体 20~30 分钟。
 公开仓库免费；私有仓库的 macOS 分钟按 10 倍计费，所以不在私有仓库上打标签。
@@ -416,7 +416,7 @@ workflow 里**没有任何自定义密钥**，只用 GitHub 自动提供的 `GIT
 
 私有仓库开发，公开仓库只发快照，Release 在公开仓库上出（快照的生成和检查见私有仓库的 docs/PUBLIC_RELEASE.md）。
 
-**在私有仓库：**
+在私有仓库：
 
 1. 确认 `main` 上 `uv run pytest` 全过，前端已合并并能构建（`web/static/` 是最新的构建产物）；
 2. 更新元数据快照：`uv run tc meta bundle`（见 §4「元数据快照」），跑一遍 `uv run pytest`，`git diff --stat src/teyvat_copilot/game/bundled` 看一眼改动，
@@ -428,14 +428,14 @@ workflow 里**没有任何自定义密钥**，只用 GitHub 自动提供的 `GIT
 6. 生成公开快照：`python scripts/publish_public.py --dry-run` 预览，再 `python scripts/publish_public.py`
    （同步到 `../teyvat-copilot-public` 并提交「v0.2.0 发布」，不 push）。
 
-**在公开仓库（`../teyvat-copilot-public`）：**
+在公开仓库（`../teyvat-copilot-public`）：
 
 7. `git push origin main`；
 8. （建议）先在公开仓库的 Actions → release → Run workflow 手动跑一次，下载 artifact 在 Windows 和 Mac 上试：
    安装程序能装能卸、双击能打开、能登录同步；
 9. 打标签并推送：`git tag v0.2.0 && git push origin v0.2.0`，触发 workflow；
 10. 等 workflow 跑完（约 20~30 分钟），到公开仓库的 Releases 页面打开草稿：核对文件齐全（Windows `setup.exe` 和 zip、macOS 两个 dmg、可选 Linux、
-    `SHA256SUMS.txt`）、说明无误，点 **Publish**；
+    `SHA256SUMS.txt`）、说明无误，点 Publish；
 11. 预发布用 `v0.2.0-rc.1` 这样的标签（带 `-` 自动标成 Pre-release），pyproject 的版本写 `0.2.0-rc.1`。
 
 workflow 失败要改代码时：在私有仓库修好 → 重新 `publish_public.py`（同一版本会生成一个补充提交）→ 推送 →
@@ -464,15 +464,15 @@ workflow 失败要改代码时：在私有仓库修好 → 重新 `publish_publi
 
 ## 9. 第一次打开（未签名）
 
-程序**没有代码签名**，第一次打开会被系统拦（Release 说明里也有同样的说明，见 `packaging/release_notes.md`）：
+程序没有代码签名，第一次打开会被系统拦（Release 说明里也有同样的说明，见 `packaging/release_notes.md`）：
 
-- **Windows SmartScreen**：运行安装程序（或免安装版的 `teyvat-copilot.exe`）时「Windows 已保护你的电脑」→ 点「更多信息」→「仍要运行」。之后不再提示。
+- Windows SmartScreen：运行安装程序（或免安装版的 `teyvat-copilot.exe`）时「Windows 已保护你的电脑」→ 点「更多信息」→「仍要运行」。之后不再提示。
   如果浏览器下载时提示「不常下载」，选「保留」。解压时有的杀毒软件会隔离 `.exe`，到杀毒软件里恢复并加信任；
   可以先用 `certutil -hashfile 文件 SHA256` 对照 Release 里的 SHA256。
-- **macOS Gatekeeper**：双击提示「无法验证开发者」或「Apple 无法检查其是否包含恶意软件」时：
-  - 在「应用程序」里**右键（或按住 Control 点按）TeyvatCopilot →「打开」→ 再点「打开」**；
-  - macOS 15 以后右键打开不再出现放行按钮：先双击一次（被拦），然后到「**系统设置 → 隐私与安全性**」，页面下方有
-    「已阻止打开 TeyvatCopilot」，点「**仍要打开**」，输入密码；
+- macOS Gatekeeper：双击提示「无法验证开发者」或「Apple 无法检查其是否包含恶意软件」时：
+  - 在「应用程序」里右键（或按住 Control 点按）TeyvatCopilot →「打开」→ 再点「打开」；
+  - macOS 15 以后右键打开不再出现放行按钮：先双击一次（被拦），然后到「系统设置 → 隐私与安全性」，页面下方有
+    「已阻止打开 TeyvatCopilot」，点「仍要打开」，输入密码；
   - 提示「已损坏，无法打开」（下载时带了隔离属性且签名校验失败）时，终端运行
     `xattr -dr com.apple.quarantine /Applications/TeyvatCopilot.app` 再打开。
 
@@ -500,19 +500,19 @@ workflow 失败要改代码时：在私有仓库修好 → 重新 `publish_publi
 ## 11. 发版前的注意事项
 
 - 项目用 MIT 许可证（`LICENSE`），第三方组件和数据的许可证见 `THIRD_PARTY_NOTICES.md`。
-- **公开仓库目前还是私有可见性**：Release 和里面的文件只有对仓库有读权限的人能下载；改成公开后普通用户才能从 Releases 页下载。
+- 公开仓库目前还是私有可见性：Release 和里面的文件只有对仓库有读权限的人能下载；改成公开后普通用户才能从 Releases 页下载。
 - 包里第三方组件的许可证（汇总在 `THIRD_PARTY_NOTICES.md`）：
   Python（PSF）、PyInstaller 启动器（GPL-2.0 + 例外，不影响本程序）、pywebview（BSD-3）、pyobjc（MIT）、pythonnet（MIT）、
   pystray（LGPL-3.0，作为独立模块动态导入，用户可以替换）、FastAPI / Starlette / uvicorn / pydantic（MIT / BSD）、httpx（BSD-3）、numpy（BSD-3）、
   jieba（MIT）、genshin.py（MIT）、PyYAML（MIT）、qrcode（BSD）、rsa（Apache-2.0）、onnxruntime（MIT）、RapidOCR 和 PP-OCR 模型（Apache-2.0）、
   OpenCV（Apache-2.0，wheel 里带的 FFmpeg 是 LGPL）、shapely（BSD-3）、pyclipper（MIT）。
-- 包里**带**胡桃元数据和 genshin-db 秘境的快照（都是 MIT，许可证全文在 `game/bundled/LICENSE-*.txt`，发版说明里也要写上署名），
-  **没有**任何游戏美术素材（角色头像运行时下载、只缓存在用户本机，见 §4「角色头像」；立绘、技能 / 武器 / 材料图标等都没有）、BWIKI 攻略（CC BY-NC-SA，只在用户本机按需下载）、用户数据和凭证；`--selftest` 每次 CI 都会检查。
+- 包里带胡桃元数据和 genshin-db 秘境的快照（都是 MIT，许可证全文在 `game/bundled/LICENSE-*.txt`，发版说明里也要写上署名），
+  没有任何游戏美术素材（角色头像运行时下载、只缓存在用户本机，见 §4「角色头像」；立绘、技能 / 武器 / 材料图标等都没有）、BWIKI 攻略（CC BY-NC-SA，只在用户本机按需下载）、用户数据和凭证；`--selftest` 每次 CI 都会检查。
 - 程序只监听 127.0.0.1；数据目录里的凭证文件权限 600（Windows 上靠用户目录本身的 ACL）。
 
 ## 12. 只能在 CI / Windows 上验证的部分
 
-本地只验证了 macOS（arm64 和 Rosetta 下的 x86_64）。下面这些写好了但**还没在 Windows 上跑过，只能在 Actions 上验证**，第一次手动运行 workflow 时重点看：
+本地只验证了 macOS（arm64 和 Rosetta 下的 x86_64）。下面这些写好了但还没在 Windows 上跑过，只能在 Actions 上验证，第一次手动运行 workflow 时重点看：
 
 - Inno Setup 安装程序：`iscc` 编译（构建机上有没有自带、简体中文翻译在不在）、静默安装、开始菜单快捷方式、装好的 `tc.exe --selftest`、静默卸载（workflow 里都自动检查）；
   再在真机上手动装一次：向导界面、桌面快捷方式、选「所有用户」装进 Program Files 后能正常运行（数据仍在 `%APPDATA%`）、覆盖安装升级；

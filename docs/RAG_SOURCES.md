@@ -1,25 +1,22 @@
 # 攻略 RAG 的语料来源调研
 
-调研日期：2026-11-09。目标：给 `tc ask` / AI 配队补上配队、配装、手法、命座取舍这类攻略内容，同时守住 REQUIREMENTS 里的版权约束（只收允许转载的内容，否则只存「标题 + 链接 + 元数据」）。
+2026-11-09 调研。`tc ask` 和 AI 配队想用上配队、配装、手法、命座取舍这些攻略，但只收许可证允许转载的；不允许的最多存「标题 + 链接 + 元数据」。
 
-结论分三档：
-
-- **可以全文收录**：许可证允许复制和改编，照许可证要求署名、标明许可证、相同方式共享；
-- **只存链接**：只存标题、链接和结构化元数据（角色、版本、作者），不存正文，也不让大模型改写正文；
-- **不能用**：条款禁止，或者被访问限制拦住（按约定不绕过）。
+结论分三档。可以全文收录：许可证允许复制和改编，照要求署名、标明许可证、相同方式共享。只存链接：只存标题、链接和角色、版本、作者这些元数据，
+不存正文，也不让大模型改写正文。不能用：条款禁止，或者被访问限制拦住（拦住就不绕）。
 
 ## 总表
 
 | 来源 | 许可 / 条款 | robots.txt | API | 内容和中文覆盖 | 结论 |
 |---|---|---|---|---|---|
-| 原神 BWIKI（wiki.biligame.com/ys） | 页脚：内容按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 提供 | 不禁止 `/ys/api.php`；禁止 `index.php?`、`模板:`、`特殊:`、`File:`、`User` 等 | MediaWiki 1.37 api.php | 中文；每个角色有「角色/攻略」子页（定位、配装、配队、命座…） | **可以全文收录**（非商业、署名、相同方式共享）；见下文「实际访问」 |
-| Genshin Impact Fandom wiki | api.php siteinfo：`CC-BY-SA`，指向 fandom.com/licensing（Fandom 默认 CC BY-SA 3.0） | 被 Cloudflare 质询页挡住，读不到 | api.php 可访问 | 英文；角色页有 Gameplay Notes、Change History，没有配队/配装攻略 | 许可证允许全文收录，但 **robots.txt 读不到，暂不实现** |
-| 米游社观测枢 wiki、米游社「原神」官方攻略 | 米游社用户协议第二条第 15 款第 (4) 项禁止未经书面许可用爬虫等自动程序获取信息；第四条：用户内容知识产权归作者 | — | 只有 App 私有接口 | 中文，质量高 | **不能用**（不能自动抓）。用户可以自己整理笔记用 `tc guides add` 导入 |
-| KQM（keqingmains.com 快速指南、library.keqingmains.com TCL） | 没有开放许可证；快速指南写「Please link this guide if you use it as a reference… Unofficial translations must also link to the original」；页脚 © HoYoverse / © 2026 KQM；TCL 的 GitHub 仓库（KQM-git/TCL）没有 LICENSE 文件 | keqingmains.com 不禁止；library 带 Cloudflare Content-Signals 声明但没给具体取值 | 无 | 英文，理论质量最高；部分快速指南停在 3.x | **只存链接**（没有许可证 = 保留所有权利） |
-| genshin.gg | 页脚「© GENSHIN.GG 2026」，没有许可证，没找到条款页 | 全部允许 | 无 | 英文，配装/配队/榜单 | **只存链接**（实际没做，理由见下） |
-| game8.co | [条款](https://game8.co/terms) 第 7 条：服务内容的权利归公司，用户只能在服务内浏览，禁止复制、修改；第 5 条第 9 款禁止转发、分发 | 禁止 GPTBot、Google-Extended | 无 | 英文/日文 | **不能用** |
-| 萌娘百科 | api.php：知识共享 署名-非商业性使用-相同方式共享 4.0 | — | api.php | 中文，但只有角色设定和剧情，没有攻略 | 许可证允许，但内容不是攻略，**不收** |
-| 灰机 wiki（原神） | — | api.php 被 Cloudflare 质询页挡住 | — | — | **不能用**（被拦） |
+| 原神 BWIKI（wiki.biligame.com/ys） | 页脚：内容按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 提供 | 不禁止 `/ys/api.php`；禁止 `index.php?`、`模板:`、`特殊:`、`File:`、`User` 等 | MediaWiki 1.37 api.php | 中文；每个角色有「角色/攻略」子页（定位、配装、配队、命座…） | 可以全文收录（非商业、署名、相同方式共享）；见下文「实际访问」 |
+| Genshin Impact Fandom wiki | api.php siteinfo：`CC-BY-SA`，指向 fandom.com/licensing（Fandom 默认 CC BY-SA 3.0） | 被 Cloudflare 质询页挡住，读不到 | api.php 可访问 | 英文；角色页有 Gameplay Notes、Change History，没有配队/配装攻略 | 许可证允许全文收录，但 robots.txt 读不到，暂不实现 |
+| 米游社观测枢 wiki、米游社「原神」官方攻略 | 米游社用户协议第二条第 15 款第 (4) 项禁止未经书面许可用爬虫等自动程序获取信息；第四条：用户内容知识产权归作者 | — | 只有 App 私有接口 | 中文，质量高 | 不能用（不能自动抓）。用户可以自己整理笔记用 `tc guides add` 导入 |
+| KQM（keqingmains.com 快速指南、library.keqingmains.com TCL） | 没有开放许可证；快速指南写「Please link this guide if you use it as a reference… Unofficial translations must also link to the original」；页脚 © HoYoverse / © 2026 KQM；TCL 的 GitHub 仓库（KQM-git/TCL）没有 LICENSE 文件 | keqingmains.com 不禁止；library 带 Cloudflare Content-Signals 声明但没给具体取值 | 无 | 英文，理论质量最高；部分快速指南停在 3.x | 只存链接（没有许可证 = 保留所有权利） |
+| genshin.gg | 页脚「© GENSHIN.GG 2026」，没有许可证，没找到条款页 | 全部允许 | 无 | 英文，配装/配队/榜单 | 只存链接（实际没做，理由见下） |
+| game8.co | [条款](https://game8.co/terms) 第 7 条：服务内容的权利归公司，用户只能在服务内浏览，禁止复制、修改；第 5 条第 9 款禁止转发、分发 | 禁止 GPTBot、Google-Extended | 无 | 英文/日文 | 不能用 |
+| 萌娘百科 | api.php：知识共享 署名-非商业性使用-相同方式共享 4.0 | — | api.php | 中文，但只有角色设定和剧情，没有攻略 | 许可证允许，但内容不是攻略，不收 |
+| 灰机 wiki（原神） | — | api.php 被 Cloudflare 质询页挡住 | — | — | 不能用（被拦） |
 | Snap.Metadata（已在用） | MIT；游戏文本版权归米哈游 | — | GitHub raw | 中文技能、命座、套装、武器文本 | 已收录（`tc rag build`） |
 
 ## 各来源的原文摘录
@@ -27,7 +24,7 @@
 ### 原神 BWIKI
 
 - 页脚（每页都有，含攻略子页 `胡桃/攻略`）：
-  > 本WIKI由旅行者酒馆于2020年03月14日申请开通，**内容按 CC BY-NC-SA 4.0 协议提供**，编辑权限开放。
+  > 本WIKI由旅行者酒馆于2020年03月14日申请开通，内容按 CC BY-NC-SA 4.0 协议提供，编辑权限开放。
 
   链接指向 https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans 。
 - `api.php?action=query&meta=siteinfo&siprop=rightsinfo` 返回空的 rightsinfo（站点没在 MediaWiki 配置里填），以页脚为准。
@@ -55,7 +52,7 @@
 | 相同方式共享（SA） | 切块和去标记属于改编，块上保留原许可证；不用大模型改写后入库 |
 | 标明修改 | 出处说明「去除 wiki 标记、按小节切块」（docs 和 README） |
 
-例外：角色培养方向 `data/rules/builds/`（评分用，见 BUILD_TARGETS.md）**进 git、随程序发布**。它只含从攻略「配装推荐」「阵容搭配」
+例外：角色培养方向 `data/rules/builds/`（评分用，见 BUILD_TARGETS.md）进 git、随程序发布。它只含从攻略「配装推荐」「阵容搭配」
 提取的事实性字段（套装名、词条、武器名、天赋顺序、属性要求数字），不含正文；每个文件头写明按 CC BY-NC-SA 4.0 提供（署名
 原神 BWIKI 贡献者、非商业、相同方式共享），`sources` 带页面链接、版本和抓取日期。发行版仍是免费的非商业分发。
 
@@ -95,7 +92,7 @@
 2. 想自动收集 KQM / genshin.gg 的标题和链接，仍然要抓它们的页面；它们没有开放许可，最多是 robots 允许，收益不值得。
 3. 用户自己读过的攻略，可以写一份笔记（自己的话）配上原文链接，用现有的 `tc guides add` 导入，front matter 里写 `url` 和 `author`，效果比纯链接好。
 
-授权申请：给 KQM 和 genshin.gg 的申请信草稿在 [docs/outreach/](outreach/)（含查到的联系方式和出处），**没有发送**，由用户决定。拿到书面授权之前仍然只存链接。
+授权申请：给 KQM 和 genshin.gg 的申请信写了草稿，还没发。拿到书面授权之前仍然只存链接。
 
 ## 实际访问记录
 
@@ -142,7 +139,7 @@
 | 摸清命名规律 | 6 | robots.txt 1；几个样例页的分类 1；三个分类的成员 3；样例页正文（护摩之杖、追忆之注连、祭礼剑、深境螺旋、幻想真境剧诗）1 |
 | `tc rag fetch bwiki --all --kinds character,weapon,artifact,challenge` | 20 | robots.txt 1、分类成员 3、正文 16（角色 20 页一批 ×7，武器/圣遗物 50 页一批 ×6+2，深渊剧诗 1），耗时 50.5 秒 |
 | `tc rag fetch bwiki --kinds weapon,artifact`（改了武器页切块后重抓） | 11 | robots.txt 1、分类成员 2、正文 8，耗时 26.2 秒 |
-| 合计 | **37** | |
+| 合计 | 37 | |
 
 ### 抓取规模
 

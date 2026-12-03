@@ -129,7 +129,7 @@ const title = computed(() => {
         </span>
       </p>
       <p v-if="['pending', 'loading', 'verifying'].includes(s.phase)" class="line2">
-        验证由你本人完成，本工具不会自动识别验证码。<template v-if="req.event.hint">{{ req.event.hint }}</template>
+        验证码要你自己过，工具不会替你点。<template v-if="req.event.hint">{{ req.event.hint }}</template>
         <template v-if="s.queue.length">另外还有 {{ s.queue.length }} 个任务在排队等验证（通常验证一次就够）。</template>
       </p>
       <p v-if="s.phase === 'success'" class="line2">{{ s.message }}</p>

@@ -260,7 +260,7 @@ const EXAMPLES = ['胡桃深渊怎么配队？', '夜兰的输出手法', '胡�
       <Banner v-if="phase === 'error' && error" tone="danger" :title="error.title">{{ error.message }}</Banner>
 
       <Card v-if="phase === 'idle'" title="怎么问" :icon="BookOpen" class="section-gap">
-        <p class="t2">问具体的角色、关卡或配装问题，回答会标出引用的资料 [n]，点编号可以跳到右侧原文。没配置对话模型时只列出检索到的资料。</p>
+        <p class="t2">问得越具体越好，比如某个角色怎么配装、某间深渊怎么打。回答里的 [n] 是引用，点一下跳到右边原文。没配对话模型时只列出搜到的资料。</p>
         <div class="row examples">
           <button v-for="ex in EXAMPLES" :key="ex" type="button" class="btn btn-sm" @click="q = ex; submit()">{{ ex }}</button>
         </div>

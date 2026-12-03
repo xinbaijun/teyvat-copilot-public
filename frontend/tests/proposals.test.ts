@@ -64,7 +64,7 @@ describe('CultivationProposals', () => {
     const w = mount(CultivationProposals, { props: { name: '胡桃' }, global: { plugins: [router()] } })
     // 计算中：三档标签照常显示（骨架），区域 aria-busy
     expect(spy).toHaveBeenCalledWith('胡桃', { mode: 'local' })
-    expect(w.text()).toContain('轻度 / 中度 / 深度')
+    expect(w.text()).toContain('轻度、中度、深度三档')
     expect(w.findAll('.ov-ph').map((li) => li.find('.ov-tier').text())).toEqual(['轻度', '中度', '深度'])
     expect(w.find('.cp-body').attributes('aria-busy')).toBe('true')
     expect(w.findAll('article')).toHaveLength(0)
@@ -120,7 +120,7 @@ describe('CultivationProposals', () => {
     await flushPromises()
     await w.findAll('[role="radio"]')[2].trigger('click')
     expect(run).not.toHaveBeenCalled()
-    expect(w.text()).toContain('会调用你在设置里配置的对话模型')
+    expect(w.text()).toContain('会调你在设置里填的对话模型')
     expect(w.findAll('article')).toHaveLength(3) // 生成前先显示本地结果
     await w.findAll('button').find((b) => b.text() === '生成 AI 方案')!.trigger('click')
     await flushPromises()

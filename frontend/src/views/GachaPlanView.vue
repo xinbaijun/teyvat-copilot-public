@@ -386,7 +386,7 @@ const rerunDesc = computed(() => {
 
 <template>
   <div>
-    <PageBar summary="这期抽不抽、想要的角色什么时候复刻、到时候有多少把握。概率由本地计算，卡池可信度分四档标注。" />
+    <PageBar summary="这期抽不抽、想要的角色什么时候复刻、到时候攒的够不够。概率在本地算，卡池按可信度分四档标出来。" />
     <Tabs v-model="tab" :tabs="TABS" label="抽卡规划" />
     <p class="sr-only" aria-live="polite">{{ live }}</p>
 
@@ -415,7 +415,7 @@ const rerunDesc = computed(() => {
           <template v-if="aiErr.code === 'llm_not_configured'" #actions><RouterLink to="/settings" class="btn btn-sm">去设置</RouterLink></template>
         </Banner>
         <Banner tone="info" title="想知道「该抽谁、不抽会怎样」">
-          「该抽谁」页把这里的概率和体系规划的配队价值合在一起：每个 UP 给结论、理由、不抽会怎样、数据可信度，还有多期方案。
+          想直接看结论就去「该抽谁」：那边把这里的概率和体系规划的配队价值放一起算，每个 UP 都说抽不抽、为什么、不抽会怎样，还给多期方案。
           这里的建议只按账号缺口判断，保留作对照（和 AI 推荐比较）。
           <template #actions><RouterLink to="/pull-advice" class="btn btn-sm">去「该抽谁」</RouterLink></template>
         </Banner>

@@ -2,7 +2,7 @@
 
 Vue 3 + Vite + TypeScript。设计规范见 `docs/design/`（`DESIGN_SYSTEM_PROMPT.md`、`PAGE_PROMPTS.md`、`TECH_STACK.md`）。
 
-构建产物输出到 `src/teyvat_copilot/web/static/`，**已经提交进仓库**，由 FastAPI 托管：用户只要 `tc ui`，不需要安装 Node。只有改前端代码时才需要下面这些命令。
+构建产物输出到 `src/teyvat_copilot/web/static/`，已经提交进仓库，由 FastAPI 托管：只用的话 `tc ui` 就行，不用装 Node。改前端代码才用得上下面这些命令。
 
 ## 命令
 
@@ -66,4 +66,4 @@ cd frontend && npm run gen:api && npm run typecheck && npx vitest run
 
 开发依赖（不进产物）：vite 7.3.7（MIT）、@vitejs/plugin-vue 6.0.10（MIT）、typescript 5.9.3（Apache-2.0）、vue-tsc 3.0.11（MIT）、vitest 3.2.7（MIT）、@vue/test-utils 2.4.6（MIT）、jsdom 26.1.0（MIT）、openapi-typescript 7.13.0（MIT）、playwright-core 1.55.0（Apache-2.0，只给端到端测试用，驱动系统 Chrome）、@types/d3-*（MIT）。
 
-不使用 UI 组件库、不加载任何 Web 字体；游戏美术只有角色头像（随包附带，经本机 `/api/assets/avatar/…` 取，见 DESIGN_SYSTEM_PROMPT §5.7）。页面唯一允许加载的外部脚本是用户点「开始验证」后动态插入的极验脚本（`static.geetest.com`）。
+不使用 UI 组件库、不加载任何 Web 字体；游戏美术只有角色头像（运行时下载、缓存在本机，页面经本机 `/api/assets/avatar/…` 取，见 DESIGN_SYSTEM_PROMPT §5.7）。页面唯一允许加载的外部脚本是用户点「开始验证」后动态插入的极验脚本（`static.geetest.com`）。
